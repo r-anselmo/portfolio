@@ -1,4 +1,10 @@
-export type { CaseData, CaseSection, LocalizedCaseData } from "./types";
+export type {
+  CaseData,
+  CaseSection,
+  CaseProcessPhase,
+  CaseResultMetric,
+  LocalizedCaseData,
+} from "./types";
 export { localizeCase } from "./localize";
 
 import georgiapro from "./georgiapro";
