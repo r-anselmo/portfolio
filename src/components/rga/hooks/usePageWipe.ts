@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -13,24 +13,25 @@ export function usePageWipe() {
       wipe.style.display = "none";
       return;
     }
+    let revealTimeout: ReturnType<typeof setTimeout>;
     let hideTimeout: ReturnType<typeof setTimeout>;
     const raf = requestAnimationFrame(() => {
-      const revealTimeout = setTimeout(() => {
+      revealTimeout = setTimeout(() => {
         wipe.style.transition = "transform 720ms cubic-bezier(0.76,0,0.24,1)";
         wipe.style.transform = "translateY(-100%)";
         hideTimeout = setTimeout(() => {
           wipe.style.display = "none";
         }, 760);
       }, 240);
-      return () => clearTimeout(revealTimeout);
     });
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(revealTimeout);
       clearTimeout(hideTimeout);
     };
   }, []);
 
-  function navigateWithWipe(run: () => void) {
+  const navigateWithWipe = useCallback((run: () => void) => {
     const wipe = wipeRef.current;
     const reduce = window.matchMedia(REDUCE_QUERY).matches;
     if (!wipe || reduce) {
@@ -45,7 +46,7 @@ export function usePageWipe() {
       wipe.style.transform = "translateY(0)";
     });
     setTimeout(run, 640);
-  }
+  }, []);
 
   return { wipeRef, navigateWithWipe };
 }

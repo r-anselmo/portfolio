@@ -41,21 +41,22 @@ export function useCustomCursor() {
       scale = 1;
       dot.style.background = "#B8220E";
     };
-    const targets = document.querySelectorAll<HTMLElement>(
-      '[data-cursor-link="1"], a, button',
-    );
-    targets.forEach((el) => {
-      el.addEventListener("mouseenter", grow);
-      el.addEventListener("mouseleave", shrink);
-    });
+    const isTarget = (el: EventTarget | null) =>
+      el instanceof Element && el.closest('[data-cursor-link="1"], a, button');
+    const onOver = (e: MouseEvent) => {
+      if (isTarget(e.target)) grow();
+    };
+    const onOut = (e: MouseEvent) => {
+      if (isTarget(e.target)) shrink();
+    };
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
 
     return () => {
       window.removeEventListener("mousemove", move);
       cancelAnimationFrame(raf);
-      targets.forEach((el) => {
-        el.removeEventListener("mouseenter", grow);
-        el.removeEventListener("mouseleave", shrink);
-      });
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
     };
   }, []);
 
