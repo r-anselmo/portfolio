@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { usePageWipe } from "./hooks/usePageWipe";
 import { useCustomCursor } from "./hooks/useCustomCursor";
 import { useScrollProgress } from "./hooks/useScrollProgress";
@@ -25,9 +25,13 @@ export function RgaChrome({
   const { wipeRef, navigateWithWipe } = usePageWipe();
   const cursorRef = useCustomCursor();
   const scrollPct = useScrollProgress();
+  const contextValue = useMemo(
+    () => ({ navigateWithWipe }),
+    [navigateWithWipe],
+  );
 
   return (
-    <RgaChromeContext.Provider value={{ navigateWithWipe }}>
+    <RgaChromeContext.Provider value={contextValue}>
       <div
         ref={wipeRef}
         style={{
