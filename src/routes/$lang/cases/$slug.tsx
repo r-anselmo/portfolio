@@ -1,13 +1,25 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, useRouter, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { MonolithNav } from "@/components/MonolithNav";
-import { LivingBackground } from "@/components/LivingBackground";
+import {
+  RgaChrome,
+  Reveal,
+  ImageReveal,
+  useRgaNavigate,
+  Eyebrow,
+  Button,
+} from "@/components/rga";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { cases, localizeCase } from "@/data/cases";
-import type { CaseData, CaseSection } from "@/data/cases";
-import { useIsMobile } from "@/hooks/use-mobile";
+import type {
+  CaseData,
+  CaseSection,
+  CaseProcessPhase,
+  CaseResultMetric,
+} from "@/data/cases";
 import { useI18n, useLocale } from "@/i18n/context";
 import { isLocale, OG_LOCALES, SITE_ORIGIN } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/types";
 
 export const Route = createFileRoute("/$lang/cases/$slug")({
   loader: ({ params }) => {
@@ -24,7 +36,10 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
       meta: [
         { title: `${loaderData.title} — Rodrigo Anselmo` },
         { name: "description", content: loaderData.summary },
-        { property: "og:title", content: `${loaderData.title} — Rodrigo Anselmo` },
+        {
+          property: "og:title",
+          content: `${loaderData.title} — Rodrigo Anselmo`,
+        },
         { property: "og:description", content: loaderData.summary },
         { property: "og:locale", content: OG_LOCALES[locale] },
         { property: "og:url", content: `${base}/${locale}/cases/${slug}` },
@@ -32,16 +47,24 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
       ],
       links: [
         { rel: "canonical", href: `${base}/${locale}/cases/${slug}` },
-        { rel: "alternate", hreflang: "pt-BR", href: `${base}/pt/cases/${slug}` },
+        {
+          rel: "alternate",
+          hreflang: "pt-BR",
+          href: `${base}/pt/cases/${slug}`,
+        },
         { rel: "alternate", hreflang: "en", href: `${base}/en/cases/${slug}` },
         { rel: "alternate", hreflang: "es", href: `${base}/es/cases/${slug}` },
-        { rel: "alternate", hreflang: "x-default", href: `${base}/pt/cases/${slug}` },
+        {
+          rel: "alternate",
+          hreflang: "x-default",
+          href: `${base}/pt/cases/${slug}`,
+        },
       ],
     };
   },
   component: CasePage,
   notFoundComponent: () => (
-    <div className="flex h-dvh items-center justify-center text-ivory/50">
+    <div className="flex h-dvh items-center justify-center bg-rga-cream-light font-rga-body text-rga-navy/50">
       Case não encontrado.
     </div>
   ),
@@ -50,121 +73,226 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
 function CasePage() {
   const c = Route.useLoaderData();
   const locale = useLocale();
+  const { lang } = Route.useParams();
+  const t = useI18n();
+
   useEffect(() => {
     document.title = `${c.title} — Rodrigo Anselmo`;
-    return () => { document.title = "Rodrigo Anselmo — Builder of Digital Legacies"; };
+    return () => {
+      document.title = "Rodrigo Anselmo — Builder of Digital Legacies";
+    };
   }, [c.title]);
+
+  const localizedCases = cases.map((x) => localizeCase(x, locale));
+  const idx = localizedCases.findIndex((x) => x.slug === c.slug);
+  const next = localizedCases[(idx + 1) % localizedCases.length];
+
   return (
-    <div className="relative min-h-dvh bg-navy">
-      <LivingBackground />
-      <MonolithNav />
-      <main className="relative">
-        <CaseHero case={c} />
-        <CaseMetadata case={c} />
-        <div
-          style={{ maxWidth: "clamp(540px, 60vw, 860px)", margin: "0 auto" }}
-          className="px-6 md:px-0"
-        >
-          <CaseSummary summary={c.summary} />
-          {c.sections.map((section, i) => (
-            <CaseSectionBlock key={i} section={section} slug={c.slug} />
-          ))}
-        </div>
-        <CaseFooter cases={cases.map(x => localizeCase(x, locale))} current={c} />
-      </main>
-    </div>
+    <RgaChrome key={c.slug} wipeLabel={c.title}>
+      <div className="relative w-full overflow-x-clip bg-rga-cream-light font-rga-body text-rga-navy">
+        <TopBar
+          lang={lang}
+          caseData={c}
+          index={idx}
+          total={localizedCases.length}
+          t={t}
+        />
+        <Cover caseData={c} t={t} />
+        <CoverImage caseData={c} />
+        <MetaBar caseData={c} t={t} />
+        <Narrative caseData={c} />
+        {c.process && c.process.length > 0 && (
+          <ProcessSection process={c.process} title={t.case.processTitle} />
+        )}
+        {c.resultMetrics && c.resultMetrics.length > 0 && (
+          <ResultMetrics metrics={c.resultMetrics} />
+        )}
+        <Cta t={t} />
+        <NextCaseStrip lang={lang} next={next} label={t.case.nextCaseLabel} />
+        <PageFooter t={t} lang={lang} />
+      </div>
+    </RgaChrome>
   );
 }
 
-function CaseHero({ case: c }: { case: CaseData }) {
-  const t = useI18n();
-  const { lang } = Route.useParams();
-  const coverSrc = `${import.meta.env.BASE_URL}cases/${c.slug}/${c.cover}`;
+function TopBar({
+  lang,
+  caseData,
+  index,
+  total,
+  t,
+}: {
+  lang: string;
+  caseData: CaseData;
+  index: number;
+  total: number;
+  t: Dictionary;
+}) {
+  const navigateWithWipe = useRgaNavigate();
+  const router = useRouter();
+
+  return (
+    <header
+      className="fixed left-0 right-0 top-0 z-[100]"
+      style={{ mixBlendMode: "difference" }}
+    >
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
+        <a
+          href={`/${lang}#projects`}
+          data-cursor-link="1"
+          className="inline-flex items-center gap-2.5 text-rga-cream no-underline"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            navigateWithWipe(() =>
+              router.navigate({
+                to: "/$lang",
+                params: { lang },
+                hash: "projects",
+              }),
+            );
+          }}
+        >
+          <span className="text-[17px]">←</span>
+          <span className="text-[11px] uppercase tracking-[0.16em]">
+            {t.case.backToPortfolio}
+          </span>
+        </a>
+        <div className="flex items-center gap-6">
+          <span className="tabular-nums text-[11px] uppercase tracking-[0.16em] text-rga-cream opacity-60">
+            {t.case.caseLabel} {String(index + 1).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
+          </span>
+          <LanguageSwitcher
+            activeClassName="text-rga-blood"
+            inactiveClassName="text-rga-cream/50 hover:text-rga-cream transition-colors"
+            separatorClassName="text-rga-cream/30"
+          />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Cover({ caseData, t }: { caseData: CaseData; t: Dictionary }) {
   return (
     <section
-      className="relative flex min-h-[60vh] flex-col items-center justify-end pb-10 md:min-h-dvh"
+      className="relative bg-rga-cream-light px-4 sm:px-6 md:px-10"
       style={{
-        backgroundImage: `url(${coverSrc})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
+        paddingTop: "clamp(120px,20vh,200px)",
+        paddingBottom: "clamp(40px,6vh,64px)",
       }}
     >
-      {/* gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 via-navy/40 to-transparent" />
-
-      {/* top accent line */}
-      <div
-        className="absolute left-0 right-0 top-0 h-px"
-        style={{
-          background:
-            "linear-gradient(to right, transparent 10%, var(--bronze) 50%, transparent 90%)",
-        }}
-      />
-
-      {/* back link */}
-      <Link
-        to="/$lang"
-        hash="projects"
-        params={{ lang }}
-        className="label-eyebrow absolute right-8 top-8 z-10 opacity-60 transition-opacity hover:opacity-100"
-      >
-        {t.case.backToArchive}
-      </Link>
-
-      {/* centered title block */}
-      <div className="relative z-10 text-center">
-        <p className="label-eyebrow mb-4">
-          {t.case.caseLabel} {c.n}&nbsp;&nbsp;·&nbsp;&nbsp;
-          {c.roles.join(" · ")}
-        </p>
-        <h1 className="heading-display text-3xl md:text-7xl lg:text-8xl">
-          {c.title}
+      <div className="mx-auto w-full max-w-[1440px]">
+        <Reveal className="mb-6">
+          <Eyebrow>
+            {t.case.caseLabel} {caseData.n} · {caseData.roles.join(" · ")}
+          </Eyebrow>
+        </Reveal>
+        <h1
+          className="m-0 max-w-[16ch] font-rga-display font-semibold text-rga-navy"
+          style={{
+            lineHeight: 1.04,
+            letterSpacing: "-0.015em",
+            fontSize: "clamp(40px,7vw,104px)",
+          }}
+        >
+          <Reveal>
+            <span className="inline-block">{caseData.title}</span>
+          </Reveal>
         </h1>
+        <div style={{ marginTop: "clamp(28px,5vh,52px)" }}>
+          <Reveal>
+            <p
+              className="m-0 max-w-[52ch] text-rga-navy-mid"
+              style={{ fontSize: "clamp(16px,1.6vw,20px)", lineHeight: 1.6 }}
+            >
+              {caseData.summary}
+            </p>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-function CaseMetadata({ case: c }: { case: CaseData }) {
-  const t = useI18n();
+function CoverImage({ caseData }: { caseData: CaseData }) {
+  const src = `${import.meta.env.BASE_URL}cases/${caseData.slug}/${caseData.cover}`;
+  return (
+    <section
+      className="bg-rga-cream-light px-4 sm:px-6 md:px-10"
+      style={{ paddingBottom: "clamp(56px,9vh,96px)" }}
+    >
+      <ImageReveal className="mx-auto max-w-[1600px] overflow-hidden">
+        <div className="aspect-video w-full bg-rga-navy">
+          <img
+            src={src}
+            alt={caseData.title}
+            className="h-full w-full object-cover"
+            loading="eager"
+          />
+        </div>
+      </ImageReveal>
+    </section>
+  );
+}
+
+function MetaBar({ caseData, t }: { caseData: CaseData; t: Dictionary }) {
   const items = [
-    { label: t.case.client, value: c.client },
-    { label: t.case.tools, value: c.tools.join(" · ") },
-    { label: t.case.year, value: c.year },
-    { label: t.case.role, value: c.roles.join(" · ") },
+    { label: t.case.client, value: caseData.client },
+    { label: t.case.role, value: caseData.roles.join(" · ") },
+    { label: t.case.year, value: caseData.year },
+    ...(caseData.platform
+      ? [{ label: t.case.platform, value: caseData.platform }]
+      : []),
   ];
 
   return (
-    <div className="border-b border-bronze/20 bg-navy py-5">
+    <section
+      className="bg-rga-navy text-rga-cream"
+      style={{ padding: "clamp(44px,7vh,72px) clamp(16px,4vw,40px)" }}
+    >
       <div
-        style={{ maxWidth: "clamp(540px, 60vw, 860px)", margin: "0 auto" }}
-        className="px-6 md:px-0"
+        className="mx-auto grid max-w-[1440px] gap-6 md:gap-14"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))" }}
       >
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-5 md:flex md:divide-x md:divide-bronze/20">
-          {items.map(({ label, value }) => (
-            <div
-              key={label}
-              className="md:flex-1 md:px-5 md:text-center md:first:pl-0 md:last:pr-0"
-            >
-              <dt className="label-eyebrow mb-1">{label}</dt>
-              <dd className="font-sans text-xs text-ivory">{value}</dd>
+        {items.map((item) => (
+          <Reveal key={item.label}>
+            <div className="mb-3 text-[11px] uppercase tracking-[0.18em] text-rga-cream opacity-50">
+              {item.label}
             </div>
-          ))}
-        </dl>
+            <div
+              className="font-rga-display text-rga-cream"
+              style={{ fontSize: "clamp(20px,2vw,26px)" }}
+            >
+              {item.value}
+            </div>
+          </Reveal>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-function CaseSummary({ summary }: { summary: string }) {
+function Narrative({ caseData }: { caseData: CaseData }) {
   return (
-    <p className="py-12 font-display text-xl font-light leading-relaxed text-ivory/75 md:text-2xl">
-      {summary}
-    </p>
+    <section
+      className="bg-rga-cream-light px-4 sm:px-6 md:px-10"
+      style={{
+        paddingTop: "clamp(72px,12vh,140px)",
+        paddingBottom: "clamp(24px,4vh,40px)",
+      }}
+    >
+      <div className="mx-auto w-full max-w-[1000px]">
+        {caseData.sections.map((section, i) => (
+          <NarrativeSection key={i} section={section} slug={caseData.slug} />
+        ))}
+      </div>
+    </section>
   );
 }
 
-function CaseSectionBlock({
+function NarrativeSection({
   section,
   slug,
 }: {
@@ -172,144 +300,288 @@ function CaseSectionBlock({
   slug: string;
 }) {
   return (
-    <div className="mb-16">
-      <div className="mb-6 border-l-2 border-bronze/55 pl-4">
-        <h2 className="font-display text-2xl font-normal text-ivory md:text-3xl">
-          {section.title}
-        </h2>
+    <div style={{ marginBottom: "clamp(56px,9vh,96px)" }}>
+      <div
+        className="border-l-2 border-rga-blood"
+        style={{ paddingLeft: "clamp(20px,3vw,32px)", marginBottom: 28 }}
+      >
+        <Reveal>
+          <h2
+            className="m-0 font-rga-display font-semibold text-rga-navy"
+            style={{ fontSize: "clamp(30px,4vw,52px)", lineHeight: 1.05 }}
+          >
+            {section.title}
+          </h2>
+        </Reveal>
         {section.subtitle && (
-          <p className="label-eyebrow mt-1">{section.subtitle}</p>
+          <Reveal className="mt-3.5">
+            <div className="text-[12px] uppercase tracking-[0.18em] text-rga-text-muted">
+              {section.subtitle}
+            </div>
+          </Reveal>
         )}
       </div>
-      <p
-        className="font-display text-lg font-light leading-relaxed text-ivory/65 md:text-xl"
-        style={{ display: "-webkit-box", WebkitLineClamp: 5, WebkitBoxOrient: "vertical", overflow: "hidden" }}
-      >
-        {section.body}
-      </p>
+      <Reveal>
+        <p
+          className="m-0 max-w-[66ch] text-rga-navy-mid"
+          style={{ fontSize: "clamp(16px,1.4vw,19px)", lineHeight: 1.75 }}
+        >
+          {section.body}
+        </p>
+      </Reveal>
       {section.image && (
-        <CaseSectionImage src={`/cases/${slug}/${section.image}`} alt={section.title} />
+        <ImageReveal className="my-14 overflow-hidden md:my-24">
+          <div className="aspect-video w-full border border-rga-border bg-rga-cream">
+            <img
+              src={`/cases/${slug}/${section.image}`}
+              alt={section.title}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </ImageReveal>
       )}
     </div>
   );
 }
 
-function CaseSectionImage({ src, alt }: { src: string; alt: string }) {
-  const isMobile = useIsMobile();
+function ProcessSection({
+  process,
+  title,
+}: {
+  process: CaseProcessPhase[];
+  title: string;
+}) {
   return (
-    <div
-      className="relative my-10 border-b border-t border-bronze/10 md:my-12"
-      style={
-        isMobile
-          ? { marginLeft: "-1.25rem", marginRight: "-1.25rem" }
-          : { marginLeft: "calc(clamp(540px, 60vw, 860px) / -2 + 50%)", width: "100vw" }
-      }
+    <section
+      className="bg-rga-navy text-rga-cream"
+      style={{ padding: "clamp(72px,12vh,140px) clamp(16px,4vw,40px)" }}
     >
-      <img
-        src={src}
-        alt={alt}
-        className="h-[240px] w-full object-cover md:h-[480px]"
-        loading="lazy"
-      />
-    </div>
+      <div className="mx-auto w-full max-w-[1000px]">
+        <div
+          className="border-l-2 border-rga-blood"
+          style={{
+            paddingLeft: "clamp(20px,3vw,32px)",
+            marginBottom: "clamp(28px,4vh,48px)",
+          }}
+        >
+          <Reveal>
+            <h2
+              className="m-0 font-rga-display font-semibold text-rga-cream"
+              style={{ fontSize: "clamp(30px,4vw,52px)", lineHeight: 1.05 }}
+            >
+              {title}
+            </h2>
+          </Reveal>
+        </div>
+        <div>
+          {process.map((phase, i) => (
+            <div
+              key={i}
+              className="grid items-baseline gap-4 border-t border-rga-cream/[16%] py-6 sm:grid-cols-[56px_0.85fr_1.15fr] sm:gap-8 md:gap-12"
+              style={
+                i === process.length - 1
+                  ? { borderBottom: "1px solid rgba(237,232,220,0.16)" }
+                  : undefined
+              }
+            >
+              <span className="tabular-nums text-[13px] tracking-[0.12em] text-rga-cream opacity-55">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3
+                className="m-0 font-rga-display font-medium text-rga-cream"
+                style={{ fontSize: "clamp(22px,2.6vw,32px)", lineHeight: 1.1 }}
+              >
+                {phase.phase}
+              </h3>
+              <p
+                className="m-0 max-w-[52ch] text-rga-cream/[72%]"
+                style={{ fontSize: "clamp(15px,1.3vw,17px)", lineHeight: 1.7 }}
+              >
+                {phase.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
-function CaseFooter({
-  cases,
-  current,
+function ResultMetrics({ metrics }: { metrics: CaseResultMetric[] }) {
+  return (
+    <section
+      className="bg-rga-cream-light px-4 sm:px-6 md:px-10"
+      style={{ paddingBottom: "clamp(72px,12vh,140px)" }}
+    >
+      <div
+        className="mx-auto grid w-full max-w-[1000px] gap-10 md:gap-16"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}
+      >
+        {metrics.map((metric, i) => (
+          <Reveal key={i}>
+            <div
+              className="font-rga-display font-semibold"
+              style={{
+                fontSize: "clamp(52px,7vw,92px)",
+                lineHeight: 0.95,
+                letterSpacing: "-0.01em",
+                color: metric.color === "navy" ? "#0F1A2E" : "#B8220E",
+              }}
+            >
+              {metric.value}
+            </div>
+            <div className="mt-3.5 max-w-[24ch] text-[14px] leading-[1.5] text-rga-navy-mid">
+              {metric.label}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Cta({ t }: { t: Dictionary }) {
+  return (
+    <section
+      className="border-t border-rga-border bg-rga-cream-light"
+      style={{ padding: "clamp(80px,14vh,160px) clamp(16px,4vw,40px)" }}
+    >
+      <div className="mx-auto w-full max-w-[1000px]">
+        <Reveal className="mb-6">
+          <Eyebrow>{t.case.ctaEyebrow}</Eyebrow>
+        </Reveal>
+        <h2
+          className="m-0 max-w-[18ch] font-rga-display font-semibold text-rga-navy"
+          style={{
+            fontSize: "clamp(34px,5vw,72px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.015em",
+          }}
+        >
+          <Reveal>
+            <span className="inline-block">{t.case.ctaTitle}</span>
+          </Reveal>
+        </h2>
+        <Reveal className="mt-6">
+          <p
+            className="m-0 max-w-[46ch] text-rga-navy-mid"
+            style={{ fontSize: "clamp(16px,1.5vw,20px)", lineHeight: 1.6 }}
+          >
+            {t.case.ctaLead}
+          </p>
+        </Reveal>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Button
+            variant="primary"
+            data-cursor-link="1"
+            href="mailto:rodrigoanselmodasilva@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"
+          >
+            {t.case.ctaEmail}
+          </Button>
+          <Button
+            variant="secondary"
+            data-cursor-link="1"
+            href="https://wa.me/5548991304511"
+          >
+            {t.case.ctaWhatsapp}
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function NextCaseStrip({
+  lang,
+  next,
+  label,
 }: {
-  cases: CaseData[];
-  current: CaseData;
+  lang: string;
+  next: CaseData;
+  label: string;
 }) {
-  const t = useI18n();
-  const { lang } = Route.useParams();
-  const idx = cases.findIndex((c) => c.slug === current.slug);
-  const prev = idx > 0 ? cases[idx - 1] : null;
-  const next = idx < cases.length - 1 ? cases[idx + 1] : null;
+  const navigateWithWipe = useRgaNavigate();
+  const router = useRouter();
 
   return (
-    <div
-      className="border-t border-bronze/20 px-5 pb-28 pt-12 md:px-0 md:pb-16"
-      style={{ maxWidth: "clamp(540px, 60vw, 860px)", margin: "0 auto" }}
+    <a
+      href={`/${lang}/cases/${next.slug}`}
+      data-cursor-link="1"
+      className="group block bg-rga-navy text-rga-cream no-underline"
+      style={{ padding: "clamp(28px,5vh,48px) clamp(16px,4vw,40px)" }}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        navigateWithWipe(() =>
+          router.navigate({
+            to: "/$lang/cases/$slug",
+            params: { lang, slug: next.slug },
+          }),
+        );
+      }}
     >
-      {/* Mobile: stacked vertical */}
-      <div className="flex flex-col gap-3 md:hidden">
-        {prev && (
-          <Link
-            to="/$lang/cases/$slug"
-            params={{ slug: prev.slug, lang }}
-            className="group flex min-h-[56px] items-center gap-4 rounded-sm border border-bronze/20 px-4 py-3 transition-colors hover:border-bronze/50"
-          >
-            <span className="label-eyebrow opacity-60">←</span>
-            <div>
-              <span className="label-eyebrow block opacity-60">{t.case.previous}</span>
-              <span className="font-display text-lg text-ivory">{prev.title}</span>
-            </div>
-          </Link>
-        )}
-        <Link
-          to="/$lang"
-          hash="projects"
-          params={{ lang }}
-          className="label-eyebrow flex min-h-[44px] items-center justify-center rounded-sm border border-bronze/10 px-4 py-2 opacity-60 transition-opacity hover:opacity-100"
-        >
-          {t.case.archive}
-        </Link>
-        {next && (
-          <Link
-            to="/$lang/cases/$slug"
-            params={{ slug: next.slug, lang }}
-            className="group flex min-h-[56px] items-center justify-end gap-4 rounded-sm border border-bronze/20 px-4 py-3 text-right transition-colors hover:border-bronze/50"
-          >
-            <div>
-              <span className="label-eyebrow block opacity-60">{t.case.next}</span>
-              <span className="font-display text-lg text-ivory">{next.title}</span>
-            </div>
-            <span className="label-eyebrow opacity-60">→</span>
-          </Link>
-        )}
-      </div>
-
-      {/* Desktop: side by side */}
-      <div className="hidden items-center justify-between md:flex">
-        {prev ? (
-          <Link
-            to="/$lang/cases/$slug"
-            params={{ slug: prev.slug, lang }}
-            className="group flex flex-col"
-          >
-            <span className="label-eyebrow mb-1 opacity-60">← {t.case.previous}</span>
-            <span className="font-display text-xl text-ivory transition-colors group-hover:text-bronze">
-              {prev.title}
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        <Link
-          to="/$lang"
-          hash="projects"
-          params={{ lang }}
-          className="label-eyebrow opacity-60 transition-opacity hover:opacity-100"
-        >
-          {t.case.archive}
-        </Link>
-        {next ? (
-          <Link
-            to="/$lang/cases/$slug"
-            params={{ slug: next.slug, lang }}
-            className="group flex flex-col items-end"
-          >
-            <span className="label-eyebrow mb-1 opacity-60">{t.case.next} →</span>
-            <span className="font-display text-xl text-ivory transition-colors group-hover:text-bronze">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-6">
+        <div>
+          <div className="mb-2.5 text-[11px] uppercase tracking-[0.2em] text-rga-cream opacity-50">
+            {label}
+          </div>
+          <div className="flex flex-wrap items-baseline gap-4">
+            <h3
+              className="m-0 font-rga-display font-semibold text-rga-cream transition-colors duration-[400ms] ease-out group-hover:text-rga-blood"
+              style={{
+                fontSize: "clamp(26px,3.4vw,44px)",
+                lineHeight: 1,
+                letterSpacing: "-0.01em",
+              }}
+            >
               {next.title}
+            </h3>
+            <span className="text-[12px] uppercase tracking-[0.14em] text-rga-text-muted">
+              {next.roles.join(" · ")}
             </span>
-          </Link>
-        ) : (
-          <span />
-        )}
+          </div>
+        </div>
+        <span
+          className="flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3"
+          style={{ fontSize: "clamp(26px,3.4vw,44px)" }}
+        >
+          →
+        </span>
       </div>
-    </div>
+    </a>
+  );
+}
+
+function PageFooter({ t, lang }: { t: Dictionary; lang: string }) {
+  const navigateWithWipe = useRgaNavigate();
+  const router = useRouter();
+
+  return (
+    <footer
+      className="border-t border-rga-cream/[14%] bg-rga-navy"
+      style={{ padding: "30px clamp(16px,4vw,40px)" }}
+    >
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-5">
+        <a
+          href={`/${lang}`}
+          data-cursor-link="1"
+          className="font-rga-display font-semibold text-rga-cream no-underline"
+          style={{ fontSize: 18 }}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            navigateWithWipe(() =>
+              router.navigate({ to: "/$lang", params: { lang } }),
+            );
+          }}
+        >
+          Rodrigo Anselmo
+        </a>
+        <span className="text-[12px] uppercase tracking-[0.12em] text-rga-cream opacity-50">
+          {t.case.footerLine}
+        </span>
+      </div>
+    </footer>
   );
 }
