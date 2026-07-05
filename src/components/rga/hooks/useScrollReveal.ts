@@ -15,17 +15,32 @@ export function useScrollReveal<T extends HTMLElement>() {
     el.style.transition = "transform 900ms cubic-bezier(0.16,1,0.3,1)";
     el.style.willChange = "transform";
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.style.transform = "translateY(0)";
-          io.unobserve(el);
-        }
-      },
-      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    let io: IntersectionObserver | undefined;
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    const reveal = () => {
+      el.style.transform = "translateY(0)";
+      io?.unobserve(el);
+      if (fallback) clearTimeout(fallback);
+    };
+
+    const raf = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        io = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) reveal();
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+        );
+        io.observe(el);
+        fallback = setTimeout(reveal, 1200);
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io?.disconnect();
+      if (fallback) clearTimeout(fallback);
+    };
   }, []);
 
   return ref;
