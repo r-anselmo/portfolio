@@ -86,5 +86,73 @@ export interface Dictionary {
     nextCaseLabel: string;
     footerLine: string;
   };
+  homeNav: {
+    process: string;
+    cases: string;
+    servicos: string;
+    sobre: string;
+    contato: string;
+    menuOpen: string;
+    menuClose: string;
+    location: string;
+  };
+  heroV2: {
+    eyebrowGrowth: string;
+    eyebrowLawDesign: string;
+    titlePrefix: string;
+    rotatorWords: string[];
+    lead: string;
+    locationLine: string;
+    scrollCue: string;
+  };
+  manifesto: {
+    eyebrow: string;
+    titlePlain: string;
+    titleItalic: string;
+    lead: string;
+    subtitlePlain: string;
+    subtitleItalic: string;
+  };
+  casesV2: {
+    eyebrow: string;
+    countLabel: string;
+  };
+  diferencial: {
+    eyebrow: string;
+    title: string;
+    body: string;
+  };
+  process: {
+    eyebrow: string;
+    title: string;
+    scrollLabel: string;
+    movementsLabel: string;
+    steps: { num: string; title: string; body: string }[];
+  };
+  servicos: {
+    eyebrow: string;
+    title: string;
+    countLabel: string;
+    items: { title: string; body: string; tags: string[] }[];
+  };
+  sobre: {
+    eyebrow: string;
+    paragraphs: string[];
+    quote: string;
+    photoLabel: string;
+  };
+  contatoV2: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    formName: string;
+    formEmail: string;
+    formMessage: string;
+    formSubmit: string;
+    whatsappLabel: string;
+  };
+  footerV2: {
+    tagline: string;
+  };
 }
 
