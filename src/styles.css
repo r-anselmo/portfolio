@@ -37,6 +37,18 @@
   --color-bronze: var(--bronze);
   --color-bronze-dark: var(--bronze-dark);
 
+  --color-rga-navy: var(--rga-navy);
+  --color-rga-navy-mid: var(--rga-navy-mid);
+  --color-rga-blood: var(--rga-blood);
+  --color-rga-blood-hover: var(--rga-blood-hover);
+  --color-rga-cream: var(--rga-cream);
+  --color-rga-cream-light: var(--rga-cream-light);
+  --color-rga-border: var(--rga-border);
+  --color-rga-text-muted: var(--rga-text-muted);
+
+  --font-rga-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-rga-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
   --font-display: "Cormorant Garamond", "Canela", ui-serif, Georgia, serif;
   --font-sans: "Geist", "Söhne", ui-sans-serif, system-ui, sans-serif;
 }
@@ -70,6 +82,15 @@
   --border: rgba(242, 239, 231, 0.1);
   --input: rgba(242, 239, 231, 0.15);
   --ring: #C58A4A;
+
+  --rga-navy: #0F1A2E;
+  --rga-navy-mid: #1E3050;
+  --rga-blood: #B8220E;
+  --rga-blood-hover: #9A1B0B;
+  --rga-cream: #EDE8DC;
+  --rga-cream-light: #F8F5EF;
+  --rga-border: #D4CFC6;
+  --rga-text-muted: #6B7A8D;
 }
 
 .dark {
