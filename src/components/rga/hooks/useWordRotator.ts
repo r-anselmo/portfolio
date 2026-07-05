@@ -11,17 +11,20 @@ export function useWordRotator(words: string[]) {
     ).matches;
     if (reduceRef.current || words.length <= 1) return;
 
+    let outTimeout: ReturnType<typeof setTimeout>;
     const interval = setInterval(() => {
       setPhase("out");
-      const outTimeout = setTimeout(() => {
+      outTimeout = setTimeout(() => {
         setIndex((i) => (i + 1) % words.length);
         setPhase("in");
         requestAnimationFrame(() => setPhase("idle"));
       }, 380);
-      return () => clearTimeout(outTimeout);
     }, 2200);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(outTimeout);
+    };
   }, [words.length]);
 
   return { word: words[index] ?? "", phase };
