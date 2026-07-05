@@ -126,6 +126,120 @@ const es: Dictionary = {
     nextCaseLabel: "Próximo caso",
     footerLine: "Growth Designer · Florianópolis, Brasil · 2025",
   },
+  homeNav: {
+    process: "Proceso",
+    cases: "Casos",
+    servicos: "Servicios",
+    sobre: "Sobre mí",
+    contato: "Contacto",
+    menuOpen: "Menú",
+    menuClose: "Cerrar",
+    location: "Florianópolis, Brasil",
+  },
+  heroV2: {
+    eyebrowGrowth: "Growth Designer",
+    eyebrowLawDesign: "· Derecho + Diseño",
+    titlePrefix: "Rodrigo Anselmo es un",
+    rotatorWords: ["diseñador", "estratega", "soñador", "humano"],
+    lead: "Dedicado a diseñar soluciones estratégicas donde negocio, narrativa y diseño se encuentran. Del problema a la ejecución.",
+    locationLine: "actualmente en Florianópolis, Brasil",
+    scrollCue: "desplazar",
+  },
+  manifesto: {
+    eyebrow: "Manifiesto",
+    titlePlain: "El trabajo extraordinario exige",
+    titleItalic: "estrategia.",
+    lead: "Sin ella, la diferencia entre tú y los demás es difícil de ver.",
+    subtitlePlain: "Estoy aquí para ayudarte a",
+    subtitleItalic: "destacar.",
+  },
+  casesV2: {
+    eyebrow: "Casos seleccionados",
+    countLabel: "Cuatro / cuatro",
+  },
+  diferencial: {
+    eyebrow: "La diferencia",
+    title: "Alguien trazó el mapa. Alguien calculó el tesoro. Nadie le preguntó al dragón.",
+    body: "Los buenos productos nacen de las preguntas correctas. Dirección y velocidad no deberían competir. Ese es el trabajo: usar la lógica de la experimentación, el descubrimiento y el desarrollo ágil, apoyado por IA para moverse rápido sin perder la lectura de comportamiento y negocio que decide hacia dónde ir.",
+  },
+  process: {
+    eyebrow: "Cómo trabajo",
+    title: "El Proceso",
+    scrollLabel: "desplazar",
+    movementsLabel: "cuatro movimientos",
+    steps: [
+      {
+        num: "01",
+        title: "La pregunta correcta",
+        body: "Kick-off con stakeholders, alineación de objetivos de negocio y definición de métricas de éxito. Mapeamos importancia vs. viabilidad de cada oportunidad, documentamos supuestos y establecemos alcance antes de cualquier decisión creativa.",
+      },
+      {
+        num: "02",
+        title: "El sistema detrás",
+        body: "Investigación de negocio y de usuarios en paralelo. Entrevistas, análisis de competencia, requisitos reales — lo que las personas dicen que necesitan, lo que realmente necesitan y lo que no saben que necesitan. Resultado: dirección documentada y priorización validada.",
+      },
+      {
+        num: "03",
+        title: "Lo que sale al aire",
+        body: "Arquitectura de información, definición de rutas de navegación, prototipado y pruebas con usuarios. Validamos cada flujo antes del lanzamiento — porque corregir después cuesta más que probar antes.",
+      },
+      {
+        num: "04",
+        title: "Lo que crece después",
+        body: "Después del lanzamiento es donde el Growth Design realmente comienza. Ciclos cortos de experimentación con IA, seguimiento de los KPIs definidos en el kick-off — LTV, CAC, retención, ticket promedio — e identificación de nuevas oportunidades a partir del comportamiento real de los usuarios. Lo que salió al aire es el punto de partida, no el destino.",
+      },
+    ],
+  },
+  servicos: {
+    eyebrow: "Lo que hago",
+    title: "Lo que hago",
+    countLabel: "Cuatro disciplinas",
+    items: [
+      {
+        title: "Estrategia",
+        body: "Leer el negocio antes del píxel. Mapeo objetivos, defino métricas de éxito y priorizo oportunidades por lo que realmente importa — no por lo que parece urgente. Salimos de esta etapa con una dirección que se sostiene antes de cualquier decisión creativa.",
+        tags: ["Discovery & Research", "Métricas & Priorización", "Dirección de Producto"],
+      },
+      {
+        title: "Growth Design",
+        body: "Probar si la dirección es correcta — en ciclos rápidos, con evidencia. Defino hipótesis, estructuro experimentos y sigo las métricas que indican product-market fit: LTV, CAC, retención, ticket promedio. La IA acelera la ejecución; el juicio sobre qué vale la pena probar sigue siendo humano.",
+        tags: ["Experimentación", "Product-Market Fit", "Optimización de Métricas"],
+      },
+      {
+        title: "UX/UI Design",
+        body: "Interfaces diseñadas para mover números, no solo para agradar. Prototipado, pruebas con usuarios y ciclos de validación — para que la velocidad nunca cueste la lectura del comportamiento.",
+        tags: ["Prototipado & Pruebas", "Diseño de Interacción", "Validación con Usuarios"],
+      },
+      {
+        title: "Product Design",
+        body: "Del sistema al producto. Design systems, roadmap, productos con IA y entrega end-to-end — para equipos que necesitan a alguien que vea el producto completo, no solo la pantalla actual.",
+        tags: ["Design Systems", "Productos con IA", "Roadmap & Entrega"],
+      },
+    ],
+  },
+  sobre: {
+    eyebrow: "Sobre mí",
+    paragraphs: [
+      "La mayoría de los productos no fallan por falta de diseño. Fallan porque alguien tomó la decisión equivocada antes de que existiera un solo píxel, y nadie tuvo el coraje de cuestionarla.",
+      "Estudié derecho no para ejercerlo, sino porque siempre quise entender cómo se cruzan los sistemas de poder, las reglas y el comportamiento humano. Me gradué estudiando cómo Argelia medió la crisis de rehenes entre Irán y Estados Unidos, dos partes con intereses irreconciliables, y alguien en el medio encontrando el único camino que funcionaba para ambos.",
+      "Eso es exactamente lo que hago en producto. Negocio, usuario y tecnología rara vez quieren lo mismo. Mi trabajo es encontrar dónde se encuentran los tres, antes de que el presupuesto decida por todos.",
+    ],
+    quote: "Vivo por el problema que nadie ha resuelto todavía, y por el producto que dejará huella después de resolverlo.",
+    photoLabel: "Rodrigo Anselmo",
+  },
+  contatoV2: {
+    eyebrow: "Contacto",
+    title: "¿Tienes un producto listo para crecer?",
+    lead: "Entendamos qué hay entre él y el siguiente nivel.",
+    formName: "Nombre",
+    formEmail: "Correo",
+    formMessage: "Mensaje",
+    formSubmit: "Enviar mensaje",
+    whatsappLabel: "WhatsApp · +55 48 99130-4511",
+  },
+  footerV2: {
+    tagline: "Growth Designer · Florianópolis, Brasil · 2025",
+  },
 };
 
 export default es;
