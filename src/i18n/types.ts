@@ -69,12 +69,22 @@ export interface Dictionary {
     tools: string;
     year: string;
     role: string;
+    platform: string;
     archive: string;
     previous: string;
     next: string;
     backToArchive: string;
+    backToPortfolio: string;
     notFound: string;
-    caseLabel: string; // "Case" or "Caso"
+    caseLabel: string;
+    processTitle: string;
+    ctaEyebrow: string;
+    ctaTitle: string;
+    ctaLead: string;
+    ctaEmail: string;
+    ctaWhatsapp: string;
+    nextCaseLabel: string;
+    footerLine: string;
   };
 }
 
