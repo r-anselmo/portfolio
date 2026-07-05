@@ -63,12 +63,17 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
     };
   },
   component: CasePage,
-  notFoundComponent: () => (
-    <div className="flex h-dvh items-center justify-center bg-rga-cream-light font-rga-body text-rga-navy/50">
-      Case não encontrado.
-    </div>
-  ),
+  notFoundComponent: () => <CaseNotFound />,
 });
+
+function CaseNotFound() {
+  const t = useI18n();
+  return (
+    <div className="flex h-dvh items-center justify-center bg-rga-cream-light font-rga-body text-rga-navy/50">
+      {t.case.notFound}
+    </div>
+  );
+}
 
 function CasePage() {
   const c = Route.useLoaderData();
@@ -138,7 +143,7 @@ function TopBar({
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
         <a
-          href={`/${lang}#projects`}
+          href={`${import.meta.env.BASE_URL}${lang}#projects`}
           data-cursor-link="1"
           className="inline-flex items-center gap-2.5 text-rga-cream no-underline"
           onClick={(e) => {
@@ -333,7 +338,7 @@ function NarrativeSection({
         <ImageReveal className="my-14 overflow-hidden md:my-24">
           <div className="aspect-video w-full border border-rga-border bg-rga-cream">
             <img
-              src={`/cases/${slug}/${section.image}`}
+              src={`${import.meta.env.BASE_URL}cases/${slug}/${section.image}`}
               alt={section.title}
               className="h-full w-full object-cover"
               loading="lazy"
@@ -506,7 +511,7 @@ function NextCaseStrip({
 
   return (
     <a
-      href={`/${lang}/cases/${next.slug}`}
+      href={`${import.meta.env.BASE_URL}${lang}/cases/${next.slug}`}
       data-cursor-link="1"
       className="group block bg-rga-navy text-rga-cream no-underline"
       style={{ padding: "clamp(28px,5vh,48px) clamp(16px,4vw,40px)" }}
@@ -564,7 +569,7 @@ function PageFooter({ t, lang }: { t: Dictionary; lang: string }) {
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-5">
         <a
-          href={`/${lang}`}
+          href={`${import.meta.env.BASE_URL}${lang}`}
           data-cursor-link="1"
           className="font-rga-display font-semibold text-rga-cream no-underline"
           style={{ fontSize: 18 }}
