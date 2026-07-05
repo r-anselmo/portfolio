@@ -1,0 +1,51 @@
+import { useEffect, useRef } from "react";
+
+const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
+
+export function usePageWipe() {
+  const wipeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wipe = wipeRef.current;
+    if (!wipe) return;
+    const reduce = window.matchMedia(REDUCE_QUERY).matches;
+    if (reduce) {
+      wipe.style.display = "none";
+      return;
+    }
+    let hideTimeout: ReturnType<typeof setTimeout>;
+    const raf = requestAnimationFrame(() => {
+      const revealTimeout = setTimeout(() => {
+        wipe.style.transition = "transform 720ms cubic-bezier(0.76,0,0.24,1)";
+        wipe.style.transform = "translateY(-100%)";
+        hideTimeout = setTimeout(() => {
+          wipe.style.display = "none";
+        }, 760);
+      }, 240);
+      return () => clearTimeout(revealTimeout);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(hideTimeout);
+    };
+  }, []);
+
+  function navigateWithWipe(run: () => void) {
+    const wipe = wipeRef.current;
+    const reduce = window.matchMedia(REDUCE_QUERY).matches;
+    if (!wipe || reduce) {
+      run();
+      return;
+    }
+    wipe.style.display = "flex";
+    wipe.style.transition = "none";
+    wipe.style.transform = "translateY(100%)";
+    requestAnimationFrame(() => {
+      wipe.style.transition = "transform 620ms cubic-bezier(0.76,0,0.24,1)";
+      wipe.style.transform = "translateY(0)";
+    });
+    setTimeout(run, 640);
+  }
+
+  return { wipeRef, navigateWithWipe };
+}
