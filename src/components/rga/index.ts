@@ -6,3 +6,7 @@ export { Card } from "./Card";
 export { Reveal } from "./Reveal";
 export { ImageReveal } from "./ImageReveal";
 export { RgaChrome, useRgaNavigate } from "./RgaChrome";
+export { useWordRotator } from "./hooks/useWordRotator";
+export { useMagnetic } from "./hooks/useMagnetic";
+export { useParallaxFloat } from "./hooks/useParallaxFloat";
+export { useHorizontalScroll } from "./hooks/useHorizontalScroll";
