@@ -2,14 +2,15 @@ import { useCallback, useEffect, useRef } from "react";
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
-export function usePageWipe() {
+export function usePageWipe(opts?: { skipIntro?: boolean }) {
   const wipeRef = useRef<HTMLDivElement>(null);
+  const skipIntro = opts?.skipIntro ?? false;
 
   useEffect(() => {
     const wipe = wipeRef.current;
     if (!wipe) return;
     const reduce = window.matchMedia(REDUCE_QUERY).matches;
-    if (reduce) {
+    if (reduce || skipIntro) {
       wipe.style.display = "none";
       return;
     }
@@ -29,7 +30,7 @@ export function usePageWipe() {
       clearTimeout(revealTimeout);
       clearTimeout(hideTimeout);
     };
-  }, []);
+  }, [skipIntro]);
 
   const navigateWithWipe = useCallback((run: () => void) => {
     const wipe = wipeRef.current;
