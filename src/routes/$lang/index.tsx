@@ -51,7 +51,7 @@ function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <RgaChrome wipeLabel="Rodrigo Anselmo">
+    <RgaChrome wipeLabel="Rodrigo Anselmo" skipIntroWipe>
       <HomeLoader />
       <div className="relative w-full overflow-x-clip bg-rga-cream-light font-rga-body text-rga-navy">
         <HomeNav
