@@ -15,6 +15,9 @@ export interface Dictionary {
     title: string;
     description: string;
   };
+  common: {
+    backToTop: string;
+  };
   topMeta: {
     archive: string; // "Arquivo · MMXXVI" or "Archive · MMXXVI"
   };
