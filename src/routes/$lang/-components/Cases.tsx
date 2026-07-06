@@ -119,11 +119,10 @@ export function Cases({
                 {c.roles.join(" · ")}
               </span>
               <span
-                className="justify-self-end text-[20px] text-rga-blood"
+                className="justify-self-end -translate-x-2 text-[20px] text-rga-blood opacity-0 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
                 style={{
-                  opacity: hoveredIndex === i ? 1 : 0,
-                  transform:
-                    hoveredIndex === i ? "translateX(0)" : "translateX(-8px)",
+                  opacity: hoveredIndex === i ? 1 : undefined,
+                  transform: hoveredIndex === i ? "translateX(0)" : undefined,
                   transition: "all 400ms cubic-bezier(0.16,1,0.3,1)",
                 }}
               >
