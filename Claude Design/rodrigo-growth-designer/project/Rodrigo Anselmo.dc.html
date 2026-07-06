@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+  <script src="./assets/image-slot.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #F8F5EF; color: #0F1A2E; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #B8220E; color: #F8F5EF; }
+    input, textarea, button { font-family: inherit; }
+    ::placeholder { color: #6B7A8D; opacity: 1; }
+    image-slot { display: block; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</helmet>
+
+<div style="overflow-x:hidden;width:100%;">
+
+  <!-- NAV -->
+  <header style="position:sticky;top:0;z-index:50;background:rgba(15,26,46,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(237,232,220,0.08);">
+    <div style="max-width:1280px;margin:0 auto;padding:18px clamp(24px,6vw,80px);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:#EDE8DC;text-decoration:none;letter-spacing:0.01em;">Rodrigo Anselmo</a>
+      <nav style="display:flex;align-items:center;gap:34px;">
+        <a href="#diferencial" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:all 250ms cubic-bezier(0,0,0.2,1);" style-hover="opacity:1;border-bottom:1.5px solid #B8220E;">Diferencial</a>
+        <a href="#cases" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:all 250ms cubic-bezier(0,0,0.2,1);" style-hover="opacity:1;border-bottom:1.5px solid #B8220E;">Cases</a>
+        <a href="#sobre" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:all 250ms cubic-bezier(0,0,0.2,1);" style-hover="opacity:1;border-bottom:1.5px solid #B8220E;">Sobre</a>
+        <a href="#contato" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;text-decoration:none;padding-bottom:3px;border-bottom:1.5px solid transparent;transition:all 250ms cubic-bezier(0,0,0.2,1);" style-hover="opacity:1;border-bottom:1.5px solid #B8220E;">Contato</a>
+        <a href="#contato" style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#F8F5EF;background:#B8220E;text-decoration:none;padding:11px 20px;transition:background 250ms cubic-bezier(0,0,0.2,1);" style-hover="background:#9A1B0B;">Vamos conversar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" data-screen-label="Hero" style="position:relative;overflow:hidden;background:#F8F5EF;min-height:86vh;display:flex;align-items:center;">
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:0;">
+      <span data-parallax="12" style="position:absolute;top:14%;right:-6%;width:560px;height:560px;border:1px solid rgba(15,26,46,0.09);border-radius:50%;"></span>
+      <span data-parallax="20" style="position:absolute;top:-8%;right:6%;width:420px;height:420px;border:1px solid rgba(15,26,46,0.11);border-radius:50%;"></span>
+      <span data-parallax="32" style="position:absolute;top:40%;right:20%;width:250px;height:250px;border:1px solid rgba(15,26,46,0.13);border-radius:50%;"></span>
+      <span data-parallax="44" style="position:absolute;bottom:9%;right:32%;width:150px;height:150px;border:1px solid rgba(15,26,46,0.14);border-radius:50%;"></span>
+      <span data-parallax="26" style="position:absolute;bottom:16%;left:6%;width:108px;height:108px;border:1px solid rgba(15,26,46,0.10);border-radius:50%;"></span>
+      <span data-parallax="74" style="position:absolute;top:30%;right:23%;width:13px;height:13px;background:#B8220E;border-radius:50%;"></span>
+    </div>
+    <div style="position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:96px clamp(24px,6vw,80px);width:100%;">
+      <div data-parallax="5" style="max-width:880px;">
+        <div style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;font-weight:500;margin-bottom:28px;">Growth Designer · Direito + Design</div>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(44px,7.2vw,94px);line-height:1.02;color:#0F1A2E;margin:0;letter-spacing:-0.005em;">Estratégia, narrativa e design no mesmo lugar.</h1>
+        <p style="font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#1E3050;max-width:54ch;margin:34px 0 0;">Desenho produtos e estratégia na intersecção entre negócio, narrativa e design. Do problema à execução.</p>
+        <div style="display:flex;align-items:center;gap:28px;margin-top:44px;flex-wrap:wrap;">
+          <a href="#contato" style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#F8F5EF;background:#B8220E;text-decoration:none;padding:16px 30px;transition:background 250ms cubic-bezier(0,0,0.2,1);" style-hover="background:#9A1B0B;">Vamos conversar</a>
+          <a href="#cases" style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:500;color:#0F1A2E;text-decoration:none;padding-bottom:4px;border-bottom:1.5px solid #0F1A2E;transition:all 250ms cubic-bezier(0,0,0.2,1);" style-hover="color:#B8220E;border-bottom:1.5px solid #B8220E;">Ver cases</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVA / CLIENTES (trust bar — negative block) -->
+  <section data-screen-label="Clientes" style="background:#0F1A2E;padding:28px 0;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;align-items:center;gap:clamp(20px,5vw,64px);flex-wrap:wrap;">
+      <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;font-weight:500;white-space:nowrap;">Trabalho com</span>
+      <div style="display:flex;align-items:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;">
+        <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:#EDE8DC;line-height:1;">Cliente</span>
+        <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:#EDE8DC;line-height:1;">EMS</span>
+        <span style="display:flex;align-items:baseline;gap:10px;"><span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:#EDE8DC;line-height:1;">MoodBe</span><span style="font-size:9px;font-weight:500;letter-spacing:0.14em;color:#B8220E;border:1px solid #B8220E;padding:3px 6px;">EUA</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL (totem SVG sangra no bloco navy — monolito · R · máscara) -->
+  <section id="diferencial" data-screen-label="Diferencial" style="position:relative;overflow:hidden;background:#F8F5EF;border-top:1px solid #D4CFC6;min-height:620px;display:flex;align-items:center;">
+    <div aria-hidden="true" style="position:absolute;top:0;right:-4%;bottom:0;width:46%;background:#0F1A2E;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);"></div>
+    <svg data-parallax="22" data-parallax-base="translateY(-50%)" viewBox="384 110 312 860" role="img" aria-label="Totem Rodrigo Anselmo" style="position:absolute;top:50%;right:clamp(2px,4vw,72px);transform:translateY(-50%);width:auto;height:120%;z-index:1;pointer-events:none;overflow:visible;">
+      <path d="M509.575 416.767L454.184 320.826V449.239L539.764 534.82L625.345 449.239V320.826L569.953 416.767V303.114L601.728 248.077L539.764 140.752L477.8 248.077L509.575 303.114V416.767Z" fill="#23406B"></path>
+      <path d="M539.793 940V742.214H497.807V814.539C450.575 848.487 405.968 902.116 404 940H539.793Z" fill="#23406B"></path>
+      <path d="M539.793 940V742.214H581.779V814.539C629.011 848.487 673.618 902.116 675.586 940H539.793Z" fill="#23406B"></path>
+      <path d="M445.328 653.139C445.824 653.11 446.323 653.094 446.826 653.094C460.904 653.094 472.317 664.482 472.317 678.531C472.317 692.579 460.904 703.967 446.826 703.967C446.323 703.967 445.824 703.951 445.328 703.922V777.285L485.813 736.886L497.809 736.929V801.254H539.793V552.843H521.8L445.328 476.531V653.139ZM493.31 590.249C513.184 590.249 529.297 606.327 529.297 626.16C529.297 645.993 513.184 662.072 493.31 662.072C473.435 662.071 457.323 645.993 457.323 626.16C457.323 606.328 473.435 590.249 493.31 590.249Z" fill="#23406B"></path>
+      <path d="M634.258 653.139C633.762 653.11 633.263 653.094 632.76 653.094C618.682 653.094 607.269 664.482 607.269 678.531C607.269 692.579 618.682 703.967 632.76 703.967C633.263 703.967 633.762 703.951 634.258 703.922V777.285L593.772 736.886L581.777 736.929V801.254H539.793V552.843H557.786L634.258 476.531V653.139ZM586.276 590.249C566.402 590.249 550.289 606.327 550.289 626.16C550.289 645.993 566.401 662.072 586.276 662.072C606.151 662.071 622.263 645.993 622.263 626.16C622.263 606.328 606.151 590.249 586.276 590.249Z" fill="#B8220E"></path>
+    </svg>
+    <div style="position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(72px,9vw,112px) clamp(24px,6vw,80px);width:100%;">
+      <div style="max-width:52%;min-width:320px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;">O diferencial</span></div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.04;color:#0F1A2E;margin:0 0 28px;letter-spacing:-0.005em;">Alguém traça o mapa. Alguém calcula o tesouro. Ninguém perguntou ao dragão.</h2>
+        <p style="font-size:clamp(17px,1.5vw,19px);line-height:1.7;color:#1E3050;max-width:52ch;margin:0;">Eu sou quem entra na caverna. Direção e velocidade não deveriam competir. Esse é o trabalho: usar lógica da experimentação, da descoberta e do desenvolvimento ágil, apoiado por IA para mover rápido sem perder a leitura de comportamento e negócio que decide para onde ir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases" data-screen-label="Cases" style="background:#F8F5EF;padding:clamp(72px,11vw,128px) 0;border-top:1px solid #D4CFC6;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);">
+      <div style="display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap;">
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;font-weight:500;">Cases selecionados</span></div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1.06;color:#0F1A2E;margin:0;">Trabalho que move mercados.</h2>
+        </div>
+        <span style="font-size:13px;color:#6B7A8D;max-width:30ch;line-height:1.6;">Imagens e resultados completos em breve.</span>
+      </div>
+
+      <a href="#contato" style="text-decoration:none;display:grid;grid-template-columns:auto 1fr 280px;gap:clamp(20px,4vw,56px);align-items:center;padding:34px 0;border-top:1px solid #D4CFC6;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-weight:600;color:#0F1A2E;line-height:1;">Cliente</span>
+        <span style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;">Saneamento · Experiência digital</span>
+        <div style="aspect-ratio:3/2;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="case-cliente" placeholder="Arraste a imagem do case" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+      </a>
+      <a href="#contato" style="text-decoration:none;display:grid;grid-template-columns:auto 1fr 280px;gap:clamp(20px,4vw,56px);align-items:center;padding:34px 0;border-top:1px solid #D4CFC6;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-weight:600;color:#0F1A2E;line-height:1;">EMS</span>
+        <span style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;">Farmacêutica · Produto &amp; growth</span>
+        <div style="aspect-ratio:3/2;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="case-ems" placeholder="Arraste a imagem do case" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+      </a>
+      <a href="#contato" style="text-decoration:none;display:grid;grid-template-columns:auto 1fr 280px;gap:clamp(20px,4vw,56px);align-items:center;padding:34px 0;border-top:1px solid #D4CFC6;border-bottom:1px solid #D4CFC6;">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,64px);font-weight:600;color:#0F1A2E;line-height:1;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">MoodBe <span style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.14em;color:#B8220E;border:1px solid #B8220E;padding:5px 9px;align-self:center;">EM LANÇAMENTO · EUA</span></span>
+        <span style="font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;">Consumer · Estratégia &amp; produto</span>
+        <div style="aspect-ratio:3/2;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="case-moodbe" placeholder="Arraste a imagem do case" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" data-screen-label="Sobre" style="background:#F8F5EF;padding:clamp(72px,11vw,128px) 0;border-top:1px solid #D4CFC6;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(40px,6vw,88px);align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;font-weight:500;">Sobre</span></div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1.06;color:#0F1A2E;margin:0 0 28px;">Vim do Direito. Hoje desenho a direção de produtos que não podem errar.</h2>
+        <p style="font-size:18px;line-height:1.7;color:#1E3050;max-width:58ch;margin:0 0 20px;">Passei anos construindo argumentos que não podiam falhar. Aprendi cedo o que muito designer aprende tarde: forma sem tese não decide nada.</p>
+        <p style="font-size:18px;line-height:1.7;color:#1E3050;max-width:58ch;margin:0 0 28px;">Hoje uno a velocidade da IA ao julgamento de quem precisava ter razão — para empresas que não podem errar a direção.</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:26px;line-height:1.4;color:#0F1A2E;border-left:2px solid #B8220E;padding-left:22px;margin:0;">O diferencial não é o estilo. É o ângulo.</p>
+      </div>
+      <div style="background:#0F1A2E;padding:18px;">
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;">
+          <img src="assets/rodrigo.jpg" alt="Rodrigo Anselmo" style="width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:grayscale(1) contrast(1.08);display:block;" />
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:14px;"><span style="width:24px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.75;">Rodrigo Anselmo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" data-screen-label="Contato" style="background:#0F1A2E;padding:clamp(72px,11vw,128px) 0;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:start;">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;font-weight:500;">Contato</span></div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.05;color:#EDE8DC;margin:0 0 28px;">Tem uma direção que não pode errar?</h2>
+        <p style="font-size:18px;line-height:1.7;color:#EDE8DC;opacity:0.8;max-width:46ch;margin:0 0 40px;">Conte o problema. Respondo com um ângulo — não com um orçamento genérico.</p>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <a href="mailto:rodrigoanselmodasilva@gmail.com" style="font-size:15px;color:#EDE8DC;text-decoration:none;opacity:0.85;" style-hover="opacity:1;color:#B8220E;">rodrigoanselmodasilva@gmail.com</a>
+          <a href="https://wa.me/5548991304511" style="font-size:15px;color:#EDE8DC;text-decoration:none;opacity:0.85;" style-hover="opacity:1;color:#B8220E;">WhatsApp · +55 48 99130-4511</a>
+        </div>
+      </div>
+      <form onSubmit="{{ submitContact }}" style="display:flex;flex-direction:column;gap:26px;">
+        <label style="display:flex;flex-direction:column;gap:9px;"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">Nome</span><input name="nome" type="text" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:10px 0;outline:none;transition:border-color 250ms;" style-focus="border-bottom:1px solid #B8220E;" /></label>
+        <label style="display:flex;flex-direction:column;gap:9px;"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">E-mail</span><input name="email" type="email" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:10px 0;outline:none;transition:border-color 250ms;" style-focus="border-bottom:1px solid #B8220E;" /></label>
+        <label style="display:flex;flex-direction:column;gap:9px;"><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">Mensagem</span><textarea name="mensagem" rows="4" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:10px 0;outline:none;resize:vertical;transition:border-color 250ms;" style-focus="border-bottom:1px solid #B8220E;"></textarea></label>
+        <button type="submit" style="align-self:start;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#F8F5EF;background:#B8220E;border:none;padding:16px 32px;cursor:pointer;transition:background 250ms cubic-bezier(0,0,0.2,1);" style-hover="background:#9A1B0B;">Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#0F1A2E;border-top:1px solid rgba(237,232,220,0.1);padding:34px 0;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(24px,6vw,80px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;color:#EDE8DC;">Rodrigo Anselmo</span>
+      <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;">Growth Designer · Brasil · 2025</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.mx = 0; this.my = 0;
+    this.layers = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (this.reduce || !this.layers.length) return;
+    this.onMove = (e) => {
+      this.mx = (e.clientX / window.innerWidth - 0.5);
+      this.my = (e.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener('mousemove', this.onMove, { passive: true });
+    const tick = () => {
+      for (const el of this.layers) {
+        const d = parseFloat(el.getAttribute('data-parallax')) || 0;
+        const tx = this.mx * d, ty = this.my * d;
+        el._cx = (el._cx || 0) + (tx - (el._cx || 0)) * 0.075;
+        el._cy = (el._cy || 0) + (ty - (el._cy || 0)) * 0.075;
+        const base = el.getAttribute('data-parallax-base') || '';
+        el.style.transform = 'translate3d(' + el._cx.toFixed(2) + 'px,' + el._cy.toFixed(2) + 'px,0) ' + base;
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this.onMove) window.removeEventListener('mousemove', this.onMove);
+  }
+  renderVals() {
+    const submitContact = (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const get = (n) => (f.elements[n] && f.elements[n].value || '').trim();
+      const nome = get('nome'), email = get('email'), msg = get('mensagem');
+      const subject = encodeURIComponent('Contato pelo site — ' + (nome || 'sem nome'));
+      const body = encodeURIComponent((msg || '') + '\n\n— ' + nome + '\n' + email);
+      window.location.href = 'mailto:rodrigoanselmodasilva@gmail.com?subject=' + subject + '&body=' + body;
+    };
+    return { submitContact };
+  }
+}
+</script>
+</body>
+</html>
