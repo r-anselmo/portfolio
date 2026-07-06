@@ -68,7 +68,7 @@ export function Servicos({ t }: { t: Dictionary }) {
               <AccordionContent>
                 <div
                   className="flex flex-wrap items-start gap-8 md:gap-16"
-                  style={{ paddingLeft: "clamp(80px,calc(64px + 3vw),112px)" }}
+                  style={{ paddingLeft: "clamp(24px,8vw,112px)" }}
                 >
                   <p
                     className="m-0 max-w-[52ch] text-rga-navy-mid"
