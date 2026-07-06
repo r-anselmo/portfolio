@@ -5,20 +5,30 @@ import { useLocale } from "@/i18n/context";
 
 interface LanguageSwitcherProps {
   className?: string;
+  activeClassName?: string;
+  inactiveClassName?: string;
+  separatorClassName?: string;
 }
 
-export function LanguageSwitcher({ className = "" }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  className = "",
+  activeClassName = "text-bronze",
+  inactiveClassName = "text-ivory/30 hover:text-ivory/60 transition-colors",
+  separatorClassName = "text-bronze/30",
+}: LanguageSwitcherProps) {
   const locale = useLocale();
 
   return (
-    <div className={`flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.3em] ${className}`}>
+    <div
+      className={`flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.3em] ${className}`}
+    >
       {LOCALES.map((lang, i) => (
         <span key={lang} className="flex items-center gap-2">
-          {i > 0 && <span className="text-bronze/30">·</span>}
+          {i > 0 && <span className={separatorClassName}>·</span>}
           <Link
             to="."
             params={(p) => ({ ...p, lang })}
-            className={lang === locale ? "text-bronze" : "text-ivory/30 hover:text-ivory/60 transition-colors"}
+            className={lang === locale ? activeClassName : inactiveClassName}
             aria-current={lang === locale ? "true" : undefined}
           >
             {LOCALE_LABELS[lang as Locale]}
