@@ -84,6 +84,7 @@ export interface Dictionary {
     ctaEmail: string;
     ctaWhatsapp: string;
     nextCaseLabel: string;
+    prevCaseLabel: string;
     footerLine: string;
   };
   homeNav: {
