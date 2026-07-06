@@ -124,6 +124,7 @@ const en: Dictionary = {
     ctaEmail: "Send an email",
     ctaWhatsapp: "WhatsApp",
     nextCaseLabel: "Next case",
+    prevCaseLabel: "Previous case",
     footerLine: "Growth Designer · Florianópolis, Brazil · 2025",
   },
   homeNav: {
