@@ -20,6 +20,7 @@ export function Diferencial({ t }: { t: Dictionary }) {
           ref={ref}
           src={`${import.meta.env.BASE_URL}rodrigo.jpg`}
           alt="Rodrigo Anselmo"
+          loading="lazy"
           className="absolute h-[112%] w-[112%] object-cover"
           style={{
             inset: "-6%",

@@ -48,6 +48,7 @@ export function Sobre({ t }: { t: Dictionary }) {
               <img
                 src={`${import.meta.env.BASE_URL}rodrigo.jpg`}
                 alt={t.sobre.photoLabel}
+                loading="lazy"
                 className="block h-full w-full object-cover"
                 style={{
                   objectPosition: "60% 40%",

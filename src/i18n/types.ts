@@ -130,7 +130,6 @@ export interface Dictionary {
     steps: { num: string; title: string; body: string }[];
   };
   servicos: {
-    eyebrow: string;
     title: string;
     countLabel: string;
     items: { title: string; body: string; tags: string[] }[];
@@ -150,6 +149,8 @@ export interface Dictionary {
     formMessage: string;
     formSubmit: string;
     whatsappLabel: string;
+    mailSubjectPrefix: string;
+    mailNoName: string;
   };
   footerV2: {
     tagline: string;
