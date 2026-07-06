@@ -1,0 +1,32 @@
+/* ============================================================
+   SPACING, GRID & SHAPE TOKENS
+   Base unit: 8px. Every value is a multiple of 8. Odd values
+   do not exist in this system. Border-radius is 0 everywhere —
+   the system uses no rounded corners on content containers.
+   ============================================================ */
+:root {
+  --space-xs:  4px;   /* min internal gap, icon+text */
+  --space-sm:  8px;   /* padding inside tags / labels */
+  --space-md:  16px;  /* gap between related elements */
+  --space-lg:  24px;  /* gap between distinct components */
+  --space-xl:  40px;  /* separation between minor sections */
+  --space-2xl: 64px;  /* separation between major sections */
+  --space-3xl: 96px;  /* hero margins, dramatic breathing room */
+
+  /* --- Layout --- */
+  --container-max:    1280px;
+  --container-wide:   1440px;
+  --page-margin:      80px;   /* desktop lateral margin */
+  --page-margin-pct:  10%;    /* content never touches the edge */
+
+  /* --- Shape --- */
+  --radius: 0;        /* zero rounding — containers, buttons, cards, tags */
+
+  /* --- Borders --- */
+  --border-width: 1px;
+  --border:       1px solid var(--color-border);
+
+  /* --- Accent line (structural, never decorative) --- */
+  --accent-line-weight: 1.5px;          /* 2px in social / print */
+  --accent-line: 1.5px solid var(--color-blood);
+}

@@ -1,0 +1,27 @@
+/* ============================================================
+   MOTION TOKENS
+   Motion orients — it does not entertain. No decorative loops,
+   no autoplay. Nothing above 500ms in UI. Respect
+   prefers-reduced-motion (consumers should provide static fallback).
+   ============================================================ */
+:root {
+  /* hover on buttons, links, tags */
+  --duration-fast:   150ms; /* @kind other */
+  /* component state transitions */
+  --duration-medium: 250ms; /* @kind other */
+  /* section entrances, content reveals */
+  --duration-long:   400ms; /* @kind other */
+
+  /* all transitions */
+  --ease-standard: ease-out; /* @kind other */
+  /* elements entering screen */
+  --ease-enter:    cubic-bezier(0.0, 0.0, 0.2, 1.0); /* @kind other */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast:   0ms; /* @kind other */
+    --duration-medium: 0ms; /* @kind other */
+    --duration-long:   0ms; /* @kind other */
+  }
+}
