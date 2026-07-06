@@ -150,6 +150,7 @@ export function Cases({
             key={c.slug}
             src={`${import.meta.env.BASE_URL}cases/${c.slug}/${c.cover}`}
             alt={c.title}
+            loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
             style={{
               opacity: hoveredIndex === i ? 1 : 0,
