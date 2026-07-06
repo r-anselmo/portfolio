@@ -50,14 +50,13 @@ export function Hero({ t }: { t: Dictionary }) {
         </div>
       </div>
 
-      <Reveal className="absolute bottom-[30px] left-1/2">
-        <span
-          className="text-[11px] uppercase tracking-[0.24em] text-rga-text-muted"
-          style={{ transform: "translateX(-50%)", display: "inline-block" }}
-        >
-          {t.heroV2.scrollCue}
-        </span>
-      </Reveal>
+      <div className="absolute bottom-[30px] left-1/2 -translate-x-1/2">
+        <Reveal>
+          <span className="text-[11px] uppercase tracking-[0.24em] text-rga-text-muted">
+            {t.heroV2.scrollCue}
+          </span>
+        </Reveal>
+      </div>
     </section>
   );
 }
