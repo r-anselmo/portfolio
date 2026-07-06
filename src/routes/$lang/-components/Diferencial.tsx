@@ -41,7 +41,7 @@ export function Diferencial({ t }: { t: Dictionary }) {
         className="relative z-[2] mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10"
         style={{ padding: "clamp(80px,12vh,128px) clamp(16px,4vw,40px)" }}
       >
-        <div className="max-w-full md:max-w-[52%]" style={{ minWidth: 320 }}>
+        <div className="max-w-full sm:min-w-[320px] md:max-w-[52%]">
           <Reveal className="mb-6">
             <Eyebrow>{t.diferencial.eyebrow}</Eyebrow>
           </Reveal>
