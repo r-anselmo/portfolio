@@ -17,7 +17,7 @@ export function Process({ t }: { t: Dictionary }) {
           fontSize: "clamp(64px,13vw,200px)",
           lineHeight: 0.9,
           letterSpacing: "-0.02em",
-          whiteSpace: "nowrap",
+          whiteSpace: isFlat ? "normal" : "nowrap",
         }}
       >
         {t.process.title}
@@ -65,7 +65,7 @@ export function Process({ t }: { t: Dictionary }) {
     return (
       <section
         id="process"
-        className="bg-rga-navy px-4 sm:px-6 md:px-10"
+        className="bg-rga-navy"
         style={{ padding: "clamp(56px,8vh,96px) clamp(16px,4vw,40px)" }}
       >
         <div className="flex flex-col gap-10 md:gap-16">
