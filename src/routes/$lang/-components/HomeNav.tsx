@@ -55,7 +55,7 @@ export function HomeNav({
             onClick={onMenuToggle}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="text-[12px] uppercase tracking-[0.18em] text-rga-cream sm:hidden"
+            className="-mx-2 -my-3 px-2 py-3 text-[12px] uppercase tracking-[0.18em] text-rga-cream sm:hidden"
           >
             {menuOpen ? t.homeNav.menuClose : t.homeNav.menuOpen}
           </button>
