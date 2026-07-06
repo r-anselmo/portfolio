@@ -9,6 +9,17 @@ export interface CaseSection {
   image?: string;
 }
 
+export interface CaseProcessPhase {
+  phase: string;
+  body: string;
+}
+
+export interface CaseResultMetric {
+  value: string;
+  color?: "blood" | "navy";
+  label: string;
+}
+
 export interface CaseData {
   slug: string;
   n: string;
@@ -19,7 +30,10 @@ export interface CaseData {
   tools: string[];
   year: string;
   roles: string[];
+  platform?: string;
   sections: CaseSection[];
+  process?: CaseProcessPhase[];
+  resultMetrics?: CaseResultMetric[];
 }
 
 export interface LocalizedCaseSection {
@@ -27,6 +41,17 @@ export interface LocalizedCaseSection {
   subtitle?: LocalizedText;
   body: LocalizedText;
   image?: string;
+}
+
+export interface LocalizedCaseProcessPhase {
+  phase: LocalizedText;
+  body: LocalizedText;
+}
+
+export interface LocalizedCaseResultMetric {
+  value: string;
+  color?: "blood" | "navy";
+  label: LocalizedText;
 }
 
 export interface LocalizedCaseData {
@@ -37,7 +62,10 @@ export interface LocalizedCaseData {
   tools: string[];
   year: string;
   roles: string[];
+  platform?: string;
   title: LocalizedText;
   summary: LocalizedText;
   sections: LocalizedCaseSection[];
+  process?: LocalizedCaseProcessPhase[];
+  resultMetrics?: LocalizedCaseResultMetric[];
 }

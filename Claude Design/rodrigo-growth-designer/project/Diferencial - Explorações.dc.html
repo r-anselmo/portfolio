@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #DAD4C8; color: #0F1A2E; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #B8220E; color: #F8F5EF; }
+  </style>
+</helmet>
+
+<div style="width:100%;max-width:1240px;margin:0 auto;padding:48px clamp(16px,4vw,48px) 96px;display:flex;flex-direction:column;gap:64px;">
+
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;color:#0F1A2E;">Seção Diferencial — explorações de layout</span>
+    <span style="font-size:13px;line-height:1.6;color:#5A5247;max-width:62ch;">Mesmo texto, três tratamentos do totem (monolito · R · máscara). Referencie pelo código do badge: <strong>1a</strong>, <strong>1b</strong>, <strong>1c</strong>. O totem reage sutilmente ao mouse.</span>
+  </div>
+
+  <!-- ============ OPTION 1A — MONOLITO (negative block) ============ -->
+  <div id="1a" style="display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;background:#0F1A2E;color:#F8F5EF;font-size:12px;font-weight:600;letter-spacing:0.04em;">1A</span>
+      <span style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#5A5247;">Monolito — bloco negativo, totem como monumento</span>
+    </div>
+    <section style="position:relative;overflow:hidden;background:#0F1A2E;padding:clamp(64px,8vw,104px) clamp(28px,6vw,80px);">
+      <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:0.78fr 1.22fr;gap:clamp(36px,6vw,80px);align-items:center;">
+        <div style="position:relative;display:flex;justify-content:center;align-items:center;">
+          <span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1.5px;height:118%;background:linear-gradient(to bottom,rgba(184,34,14,0) 0%,#B8220E 22%,#B8220E 78%,rgba(184,34,14,0) 100%);"></span>
+          <img data-parallax="16" src="assets/logo-light.png" alt="Totem Rodrigo Anselmo" style="position:relative;width:min(78%,280px);height:auto;object-fit:contain;" />
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;font-weight:500;">O diferencial</span></div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,3.9vw,54px);line-height:1.04;color:#EDE8DC;margin:0 0 26px;letter-spacing:-0.005em;">Alguém traça o mapa. Alguém calcula o tesouro. Ninguém perguntou ao dragão.</h2>
+          <p style="font-size:18px;line-height:1.7;color:#EDE8DC;opacity:0.82;max-width:60ch;margin:0;">Eu sou quem entra na caverna. Direção e velocidade não deveriam competir. Esse é o trabalho: usar lógica da experimentação, da descoberta e do desenvolvimento ágil, apoiado por IA para mover rápido sem perder a leitura de comportamento e negócio que decide para onde ir.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ OPTION 1B — MÁSCARA (logo dominante, centrado) ============ -->
+  <div id="1b" style="display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;background:#0F1A2E;color:#F8F5EF;font-size:12px;font-weight:600;letter-spacing:0.04em;">1B</span>
+      <span style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#5A5247;">Máscara — totem dominante, leitura central</span>
+    </div>
+    <section style="position:relative;overflow:hidden;background:#F8F5EF;border:1px solid #D4CFC6;padding:clamp(56px,7vw,88px) clamp(28px,6vw,80px) clamp(64px,8vw,96px);">
+      <div style="max-width:780px;margin:0 auto;text-align:center;">
+        <img data-parallax="22" src="assets/logo-dark.png" alt="Totem Rodrigo Anselmo" style="width:min(64%,300px);height:auto;object-fit:contain;display:block;margin:0 auto 8px;" />
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0 24px;"><span style="width:24px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;">O diferencial</span><span style="width:24px;height:1.5px;background:#B8220E;display:block;"></span></div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(30px,4.2vw,56px);line-height:1.03;color:#0F1A2E;margin:0 0 26px;letter-spacing:-0.005em;">Alguém traça o mapa. Alguém calcula o tesouro. Ninguém perguntou ao dragão.</h2>
+        <p style="font-size:18px;line-height:1.7;color:#1E3050;max-width:58ch;margin:0 auto;">Eu sou quem entra na caverna. Direção e velocidade não deveriam competir. Esse é o trabalho: usar lógica da experimentação, da descoberta e do desenvolvimento ágil, apoiado por IA para mover rápido sem perder a leitura de comportamento e negócio que decide para onde ir.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ OPTION 1C — TOTEM LATERAL (editorial, bleed) ============ -->
+  <div id="1c" style="display:flex;flex-direction:column;gap:14px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;background:#0F1A2E;color:#F8F5EF;font-size:12px;font-weight:600;letter-spacing:0.04em;">1C</span>
+      <span style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#5A5247;">Totem lateral — editorial, monolito que sangra na borda</span>
+    </div>
+    <section style="position:relative;overflow:hidden;background:#F8F5EF;border:1px solid #D4CFC6;min-height:520px;display:flex;align-items:center;">
+      <div aria-hidden="true" style="position:absolute;top:0;right:-4%;bottom:0;width:46%;background:#0F1A2E;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);"></div>
+      <svg data-parallax="22" data-parallax-base="translateY(-50%)" viewBox="384 110 312 860" role="img" aria-label="Totem Rodrigo Anselmo" style="position:absolute;top:50%;right:clamp(2px,4vw,64px);transform:translateY(-50%);width:auto;height:118%;z-index:1;pointer-events:none;overflow:visible;">
+        <path d="M509.575 416.767L454.184 320.826V449.239L539.764 534.82L625.345 449.239V320.826L569.953 416.767V303.114L601.728 248.077L539.764 140.752L477.8 248.077L509.575 303.114V416.767Z" fill="#23406B"></path>
+        <path d="M539.793 940V742.214H497.807V814.539C450.575 848.487 405.968 902.116 404 940H539.793Z" fill="#23406B"></path>
+        <path d="M539.793 940V742.214H581.779V814.539C629.011 848.487 673.618 902.116 675.586 940H539.793Z" fill="#23406B"></path>
+        <path d="M445.328 653.139C445.824 653.11 446.323 653.094 446.826 653.094C460.904 653.094 472.317 664.482 472.317 678.531C472.317 692.579 460.904 703.967 446.826 703.967C446.323 703.967 445.824 703.951 445.328 703.922V777.285L485.813 736.886L497.809 736.929V801.254H539.793V552.843H521.8L445.328 476.531V653.139ZM493.31 590.249C513.184 590.249 529.297 606.327 529.297 626.16C529.297 645.993 513.184 662.072 493.31 662.072C473.435 662.071 457.323 645.993 457.323 626.16C457.323 606.328 473.435 590.249 493.31 590.249Z" fill="#23406B"></path>
+        <path d="M634.258 653.139C633.762 653.11 633.263 653.094 632.76 653.094C618.682 653.094 607.269 664.482 607.269 678.531C607.269 692.579 618.682 703.967 632.76 703.967C633.263 703.967 633.762 703.951 634.258 703.922V777.285L593.772 736.886L581.777 736.929V801.254H539.793V552.843H557.786L634.258 476.531V653.139ZM586.276 590.249C566.402 590.249 550.289 606.327 550.289 626.16C550.289 645.993 566.401 662.072 586.276 662.072C606.151 662.071 622.263 645.993 622.263 626.16C622.263 606.328 606.151 590.249 586.276 590.249Z" fill="#B8220E"></path>
+      </svg>
+      <div style="position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(28px,6vw,80px);width:100%;">
+        <div style="max-width:50%;min-width:320px;">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;"><span style="width:30px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;">O diferencial</span></div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(28px,3.8vw,50px);line-height:1.05;color:#0F1A2E;margin:0 0 26px;letter-spacing:-0.005em;">Alguém traça o mapa. Alguém calcula o tesouro. Ninguém perguntou ao dragão.</h2>
+          <p style="font-size:17px;line-height:1.7;color:#1E3050;max-width:52ch;margin:0;">Eu sou quem entra na caverna. Direção e velocidade não deveriam competir. Esse é o trabalho: usar lógica da experimentação, da descoberta e do desenvolvimento ágil, apoiado por IA para mover rápido sem perder a leitura de comportamento e negócio que decide para onde ir.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.mx = 0; this.my = 0;
+    this.layers = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (this.reduce || !this.layers.length) return;
+    this.onMove = (e) => {
+      this.mx = (e.clientX / window.innerWidth - 0.5);
+      this.my = (e.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener('mousemove', this.onMove, { passive: true });
+    const tick = () => {
+      for (const el of this.layers) {
+        const d = parseFloat(el.getAttribute('data-parallax')) || 0;
+        const tx = this.mx * d, ty = this.my * d;
+        el._cx = (el._cx || 0) + (tx - (el._cx || 0)) * 0.07;
+        el._cy = (el._cy || 0) + (ty - (el._cy || 0)) * 0.07;
+        const base = el.getAttribute('data-parallax-base') || '';
+        el.style.transform = base + ' translate3d(' + el._cx.toFixed(2) + 'px,' + el._cy.toFixed(2) + 'px,0)';
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this.onMove) window.removeEventListener('mousemove', this.onMove);
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

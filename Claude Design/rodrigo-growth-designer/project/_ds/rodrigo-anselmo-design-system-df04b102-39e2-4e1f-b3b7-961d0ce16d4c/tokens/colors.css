@@ -1,0 +1,38 @@
+/* ============================================================
+   COLOR TOKENS — "Marinho & Sangue" (Navy & Blood)
+   Five values, each with a function. None interchangeable.
+   Pure white (#FFFFFF) is never used on any primary surface.
+   ============================================================ */
+:root {
+  /* --- Primary palette --- */
+  --color-navy:        #0F1A2E; /* Backgrounds, authority, anchor */
+  --color-navy-mid:    #1E3050; /* Cards over navy, secondary layers */
+  --color-blood:       #B8220E; /* Single accent — CTAs, declarations, urgency */
+  --color-cream:       #EDE8DC; /* Text over dark, content surfaces */
+  --color-cream-light: #F8F5EF; /* Page background, breathing room */
+
+  /* --- State / extended --- */
+  --color-blood-hover: #9A1B0B; /* Blood darkened ~15% — hover on blood elements */
+  --color-blood-subtle:#F2DDD9; /* Heavily diluted blood — soft alert backgrounds */
+  --color-navy-hover:  #162338; /* Navy darkened — hover on navy surfaces */
+  --color-text-muted:  #6B7A8D; /* Secondary text over cream-light */
+  --color-border:      #D4CFC6; /* Subtle borders over cream / cream-light */
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in UI, not raw palette.
+     ============================================================ */
+  --bg-page:         var(--color-cream-light);
+  --bg-page-dark:    var(--color-navy);
+  --surface-card:    var(--color-cream-light);
+  --surface-card-dark: var(--color-navy);
+  --surface-layer:   var(--color-navy-mid);
+
+  --text-primary:    var(--color-navy);        /* body on light */
+  --text-on-dark:    var(--color-cream);        /* body on navy/blood */
+  --text-muted:      var(--color-text-muted);
+  --text-accent:     var(--color-blood);
+
+  --accent:          var(--color-blood);
+  --accent-hover:    var(--color-blood-hover);
+  --border-subtle:   var(--color-border);
+}
