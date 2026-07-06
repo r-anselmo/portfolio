@@ -18,7 +18,7 @@ export function Contato({ t }: { t: Dictionary }) {
         form.elements.namedItem("mensagem") as HTMLTextAreaElement
       )?.value.trim() ?? "";
     const subject = encodeURIComponent(
-      `Contato pelo site — ${nome || "sem nome"}`,
+      `${t.contatoV2.mailSubjectPrefix} — ${nome || t.contatoV2.mailNoName}`,
     );
     const body = encodeURIComponent(`${mensagem}\n\n— ${nome}\n${email}`);
     window.location.href = `mailto:rodrigoanselmodasilva@gmail.com?subject=${subject}&body=${body}`;

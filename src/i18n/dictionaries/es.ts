@@ -191,7 +191,6 @@ const es: Dictionary = {
     ],
   },
   servicos: {
-    eyebrow: "Lo que hago",
     title: "Lo que hago",
     countLabel: "Cuatro disciplinas",
     items: [
@@ -236,6 +235,8 @@ const es: Dictionary = {
     formMessage: "Mensaje",
     formSubmit: "Enviar mensaje",
     whatsappLabel: "WhatsApp · +55 48 99130-4511",
+    mailSubjectPrefix: "Contacto por el sitio",
+    mailNoName: "sin nombre",
   },
   footerV2: {
     tagline: "Growth Designer · Florianópolis, Brasil · 2025",
