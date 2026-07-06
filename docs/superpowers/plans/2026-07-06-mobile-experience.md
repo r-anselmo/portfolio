@@ -3,8 +3,9 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Remove the orphaned floating mobile nav, fix a set of concrete mobile
-(≤640px) layout/tap-target bugs on the home and case detail pages, and add a
-"previous case" link to the case detail footer navigation.
+(≤640px) layout/tap-target bugs on the home and case detail pages, add a
+"previous case" link to the case detail footer navigation, and add a
+back-to-top button visible on all pages at all viewport widths.
 
 **Architecture:** This is a Vite + React 19 + TanStack Router site styled with
 Tailwind v4 (utility classes + inline `clamp()`/`style` for fluid sizing), no
@@ -852,7 +853,171 @@ unchanged since it still renders a single next-only strip."
 
 ---
 
-### Task 10: Full manual regression pass
+### Task 11: Add a back-to-top button on all pages
+
+**Files:**
+- Create: `src/components/BackToTop.tsx`
+- Modify: `src/i18n/types.ts` (add a new top-level `common` section)
+- Modify: `src/i18n/dictionaries/pt.ts`, `src/i18n/dictionaries/en.ts`,
+  `src/i18n/dictionaries/es.ts` (add the `common` section's value)
+- Modify: `src/routes/$lang/route.tsx` (render `<BackToTop t={dictionary} />`)
+
+- [ ] **Step 1: Add the `common.backToTop` translation key**
+
+In `src/i18n/types.ts`, add a new top-level section to the `Dictionary`
+interface (place it anywhere among the other top-level sections, e.g.
+right after the `meta` section at the top):
+
+```tsx
+  common: {
+    backToTop: string;
+  };
+```
+
+In `src/i18n/dictionaries/pt.ts`, add (matching the same position relative
+to other top-level keys as in `types.ts`):
+
+```tsx
+  common: {
+    backToTop: "Voltar ao topo",
+  },
+```
+
+In `src/i18n/dictionaries/en.ts`:
+
+```tsx
+  common: {
+    backToTop: "Back to top",
+  },
+```
+
+In `src/i18n/dictionaries/es.ts`:
+
+```tsx
+  common: {
+    backToTop: "Volver arriba",
+  },
+```
+
+- [ ] **Step 2: Type-check**
+
+```bash
+npx tsc --noEmit
+```
+
+Expected: no new errors (TypeScript's structural typing will fail the
+build if any dictionary is missing the `common` section).
+
+- [ ] **Step 3: Create the `BackToTop` component**
+
+Create `src/components/BackToTop.tsx`:
+
+```tsx
+import { useEffect, useState } from "react";
+import type { Dictionary } from "@/i18n/types";
+
+const SCROLL_SHOW_RATIO = 1.5;
+
+export function BackToTop({ t }: { t: Dictionary }) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > window.innerHeight * SCROLL_SHOW_RATIO);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      aria-label={t.common.backToTop}
+      data-cursor-link="1"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className="fixed z-[90] flex h-11 w-11 items-center justify-center rounded-full bg-rga-navy text-rga-cream shadow-[0_4px_20px_rgba(0,0,0,0.35)] transition-all duration-300 ease-out hover:text-rga-blood"
+      style={{
+        right: "calc(20px + env(safe-area-inset-right))",
+        bottom: "calc(20px + env(safe-area-inset-bottom))",
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0)" : "translateY(12px)",
+        pointerEvents: visible ? "auto" : "none",
+      }}
+    >
+      <span aria-hidden="true" style={{ fontSize: 18, lineHeight: 1 }}>
+        ↑
+      </span>
+    </button>
+  );
+}
+```
+
+Notes on the values used:
+- `SCROLL_SHOW_RATIO = 1.5` — the button appears once the user has
+  scrolled down 1.5x the viewport height, matching the spec's "roughly
+  1.5-2 viewport heights, not a literal scroll-event count" decision.
+- `z-[90]` — deliberately below `HomeNav`/`TopBar` (`z-[100]`) and the
+  mobile menu overlay (`z-[95]`), so it never covers the header or sits
+  above the full-screen nav overlay.
+- `data-cursor-link="1"` matches the attribute used on other clickable
+  elements across the site (e.g. `HomeNav.tsx`, `Cases.tsx`) for the
+  custom cursor behavior — keep it for consistency.
+
+- [ ] **Step 4: Render it globally in the route layout**
+
+In `src/routes/$lang/route.tsx`, add the import:
+
+```tsx
+import { BackToTop } from "@/components/BackToTop";
+```
+
+And render it inside `LangLayout`, alongside `<Outlet />`:
+
+```tsx
+  return (
+    <I18nProvider locale={locale as Locale} dictionary={dictionary}>
+      <Outlet />
+      <BackToTop t={dictionary} />
+    </I18nProvider>
+  );
+```
+
+- [ ] **Step 5: Type-check and lint**
+
+```bash
+npx tsc --noEmit && npm run lint
+```
+
+Expected: no errors.
+
+- [ ] **Step 6: Manual check in browser**
+
+Open the home page. Confirm the button is invisible at the top of the
+page. Scroll down past ~1.5 viewport heights (past the hero) and confirm
+the circular button fades/slides in at the bottom-right corner. Click it
+and confirm the page smooth-scrolls back to the top and the button fades
+back out. Repeat on a case detail page. Check both a mobile-width viewport
+(375px) and a desktop-width viewport (1440px) — the button must work and
+be visible at both. Confirm it doesn't visually collide with the case
+detail page's nav strip (Task 9) or `PageFooter` when scrolled to the very
+bottom (it's `fixed`, so it stays pinned to the viewport corner
+regardless of page content underneath).
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add src/components/BackToTop.tsx src/i18n/types.ts src/i18n/dictionaries/pt.ts src/i18n/dictionaries/en.ts src/i18n/dictionaries/es.ts src/routes/\$lang/route.tsx
+git commit -m "feat: add back-to-top button on all pages
+
+Shows once the user scrolls past ~1.5 viewport heights, on both mobile
+and desktop. Fixed bottom-right, styled with the redesign's navy/blood
+tokens, smooth-scrolls to top on click."
+```
+
+---
+
+### Task 12: Full manual regression pass
 
 **Files:** none (verification only)
 
@@ -882,6 +1047,9 @@ width, go through this checklist on the home page and a case detail page:
 - [ ] The case detail footer shows a "Case anterior" + "Próximo case" split
       (stacked) on any case after the first, and only "Próximo case" on the
       first case (Tasks 8-9)
+- [ ] Scrolling down ~1.5 viewport heights on any page fades in a
+      bottom-right circular back-to-top button; clicking it smooth-scrolls
+      to the top and it fades back out (Task 11)
 
 - [ ] **Step 3: Walk through language switching**
 
@@ -896,8 +1064,9 @@ nav links + language switcher still show (unaffected by Task 4/5's mobile-
 only classes), the case detail header still shows the case counter (Task
 2's `sm:inline`), `Diferencial` still has its 52%-width column (Task 3),
 `Cases` row arrows still only show on hover (Task 6), `Servicos` accordion
-indentation still reaches ~112px (Task 7), and the case nav strip at the
-bottom of a case page (idx > 0) shows the 2-column split (Task 9).
+indentation still reaches ~112px (Task 7), the case nav strip at the
+bottom of a case page (idx > 0) shows the 2-column split (Task 9), and the
+back-to-top button still appears/works the same way at 1440px (Task 11).
 
 No commit for this task — it's a verification pass. If anything fails,
 go back to the relevant task above, fix it, and re-commit there.
