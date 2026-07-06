@@ -164,7 +164,7 @@ function TopBar({
           </span>
         </a>
         <div className="flex items-center gap-6">
-          <span className="tabular-nums text-[11px] uppercase tracking-[0.16em] text-rga-cream opacity-60">
+          <span className="hidden tabular-nums text-[11px] uppercase tracking-[0.16em] text-rga-cream opacity-60 sm:inline">
             {t.case.caseLabel} {String(index + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
