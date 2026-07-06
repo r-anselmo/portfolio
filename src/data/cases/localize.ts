@@ -14,6 +14,7 @@ export function localizeCase(c: LocalizedCaseData, locale: Locale): CaseData {
     tools: c.tools,
     year: c.year,
     roles: c.roles,
+    platform: c.platform,
     title: pick(c.title, locale),
     summary: pick(c.summary, locale),
     sections: c.sections.map((s) => ({
@@ -21,6 +22,15 @@ export function localizeCase(c: LocalizedCaseData, locale: Locale): CaseData {
       subtitle: s.subtitle ? pick(s.subtitle, locale) : undefined,
       body: pick(s.body, locale),
       image: s.image,
+    })),
+    process: c.process?.map((p) => ({
+      phase: pick(p.phase, locale),
+      body: pick(p.body, locale),
+    })),
+    resultMetrics: c.resultMetrics?.map((m) => ({
+      value: m.value,
+      color: m.color,
+      label: pick(m.label, locale),
     })),
   };
 }

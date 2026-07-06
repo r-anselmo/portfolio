@@ -1,0 +1,36 @@
+/* ============================================================
+   TYPOGRAPHY TOKENS
+   Display — Cormorant Garamond (never below 24px)
+   Body    — DM Sans (400 body, 500/600 labels & UI; never 700)
+   Editorial accent — Cormorant Garamond Italic (quotes only)
+   ============================================================ */
+:root {
+  /* --- Families --- */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body:    'DM Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+
+  /* --- Weights --- */
+  --weight-body:    400;
+  --weight-medium:  500;
+  --weight-semi:    600; /* display subheads */
+  --weight-bold:    700; /* display hero/headlines */
+
+  /* --- Type scale (site) — size / line-height pairs --- */
+  --text-hero-size:   88px;  --text-hero-lh:   1.0;   /* 72–96px hero / name */
+  --text-h1-size:     52px;  --text-h1-lh:     1.05;
+  --text-h2-size:     36px;  --text-h2-lh:     1.1;
+  --text-h3-size:     24px;  --text-h3-lh:     1.2;
+  --text-quote-size:  24px;  --text-quote-lh:  1.4;   /* italic editorial accent */
+  --text-body-lg-size:18px;  --text-body-lg-lh:1.65;
+  --text-body-size:   16px;  --text-body-lh:   1.65;
+  --text-caption-size:13px;  --text-caption-lh:1.5;
+  --text-label-size:  11px;  --text-label-lh:  1.2;
+
+  /* --- Tracking --- */
+  --tracking-label: 0.16em;  /* labels / eyebrows / tags: 0.12–0.20em */
+  --tracking-button:0.1em;
+  --tracking-normal:0;
+
+  /* --- Measure --- */
+  --measure-body: 65ch; /* max 65 characters per line */
+}

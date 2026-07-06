@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+  <script src="./assets/image-slot.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #F8F5EF; color: #0F1A2E; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #B8220E; color: #F8F5EF; }
+    a { color: inherit; }
+    @media (hover: hover) and (pointer: fine) { body { cursor: none; } }
+    image-slot { display: block; }
+    @media (max-width: 860px) {
+      [data-resp="meta"] { grid-template-columns: 1fr 1fr !important; }
+      [data-resp="results"] { grid-template-columns: 1fr !important; }
+      [data-resp="duo"] { grid-template-columns: 1fr !important; }
+      [data-resp="topbar"] [data-navlinks] { display: none !important; }
+      [data-resp="process-row"] { grid-template-columns: 1fr !important; gap: 8px !important; }
+    }
+  </style>
+</helmet>
+
+<div data-root="1" style="position:relative;width:100%;overflow-x:clip;">
+
+  <!-- intro / exit wipe -->
+  <div data-wipe="1" style="position:fixed;inset:0;z-index:300;background:#0F1A2E;transform:translateY(0);pointer-events:none;display:flex;align-items:center;justify-content:center;">
+    <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,5vw,64px);color:#EDE8DC;">Nome do Case</span>
+  </div>
+
+  <!-- custom cursor -->
+  <div data-cursor="1" style="position:fixed;top:0;left:0;z-index:290;width:10px;height:10px;border-radius:50%;background:#B8220E;pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 300ms ease;"></div>
+
+  <!-- scroll progress -->
+  <div style="position:fixed;left:clamp(16px,4vw,40px);bottom:22px;z-index:90;pointer-events:none;mix-blend-mode:difference;">
+    <span data-scroll-pct="1" style="font-size:12px;letter-spacing:0.12em;color:#EDE8DC;font-variant-numeric:tabular-nums;">00%</span>
+  </div>
+
+  <!-- ===== TOP BAR ===== -->
+  <header data-resp="topbar" style="position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;">
+    <div style="max-width:1440px;margin:0 auto;padding:22px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="Rodrigo Anselmo v2.dc.html" data-nav="1" data-cursor-link="1" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#EDE8DC;">
+        <span style="font-size:17px;">←</span>
+        <span data-en="Back to portfolio" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;">Voltar ao portfólio</span>
+      </a>
+      <div data-navlinks="1" style="display:flex;align-items:center;gap:26px;">
+        <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;font-variant-numeric:tabular-nums;">Caso 00 / 00</span>
+        <button data-lang-toggle="1" data-cursor-link="1" style="background:none;border:1px solid rgba(237,232,220,0.4);color:#EDE8DC;font-family:inherit;font-size:11px;letter-spacing:0.1em;padding:6px 12px;cursor:pointer;text-transform:uppercase;">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== COVER ===== -->
+  <section data-screen-label="Capa" style="position:relative;background:#F8F5EF;padding:clamp(120px,20vh,200px) clamp(16px,4vw,40px) clamp(40px,6vh,64px);">
+    <div style="max-width:1440px;margin:0 auto;width:100%;">
+      <div data-reveal="1" style="overflow:hidden;margin-bottom:26px;">
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Case 00 · Type">Caso 00 · Tipo</span></span>
+      </div>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.04;letter-spacing:-0.015em;color:#0F1A2E;font-size:clamp(40px,7vw,104px);max-width:16ch;">
+        <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.14em;margin-bottom:-0.12em;"><span data-en="Case Name" style="display:inline-block;">Nome do Case</span></span>
+      </h1>
+      <div style="margin-top:clamp(28px,5vh,52px);">
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[One line: the promise of the project in a single sentence.]" style="margin:0;font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:#1E3050;max-width:52ch;">[Uma linha: a promessa do projeto em uma única frase.]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COVER IMAGE (full-bleed) ===== -->
+  <section style="padding:0 clamp(16px,4vw,40px) clamp(56px,9vh,96px);background:#F8F5EF;">
+    <div data-img="1" style="max-width:1600px;margin:0 auto;overflow:hidden;">
+      <div style="aspect-ratio:16/9;width:100%;background:#0F1A2E;"><image-slot id="tpl-cover" placeholder="Imagem de capa (16:9)" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+    </div>
+  </section>
+
+  <!-- ===== META BAR (negative block) ===== -->
+  <section style="background:#0F1A2E;color:#EDE8DC;padding:clamp(44px,7vh,72px) clamp(16px,4vw,40px);">
+    <div data-resp="meta" style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,4vw,56px);">
+      <div data-reveal="1" style="overflow:hidden;">
+        <div data-en="Client" style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;margin-bottom:12px;">Cliente</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,26px);color:#EDE8DC;">[Cliente]</div>
+      </div>
+      <div data-reveal="1" style="overflow:hidden;">
+        <div data-en="Role" style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;margin-bottom:12px;">Papel</div>
+        <div data-en="[Role]" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,26px);color:#EDE8DC;">[Papel]</div>
+      </div>
+      <div data-reveal="1" style="overflow:hidden;">
+        <div data-en="Year" style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;margin-bottom:12px;">Ano</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,26px);color:#EDE8DC;">[Ano]</div>
+      </div>
+      <div data-reveal="1" style="overflow:hidden;">
+        <div data-en="Platform" style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;margin-bottom:12px;">Plataforma</div>
+        <div data-en="[Platform]" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,26px);color:#EDE8DC;">[Plataforma]</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NARRATIVE (cream) — Missão / Insight / Desafios ===== -->
+  <section style="background:#F8F5EF;padding:clamp(72px,12vh,140px) clamp(16px,4vw,40px) clamp(24px,4vh,40px);">
+    <div style="max-width:1000px;margin:0 auto;width:100%;">
+
+      <!-- A MISSÃO -->
+      <div data-screen-label="A Missão" style="margin-bottom:clamp(24px,4vh,40px);">
+        <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:28px;">
+          <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Mission" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#0F1A2E;">A Missão</h2></div>
+          <div data-reveal="1" style="overflow:hidden;margin-top:14px;"><div data-en="[OPTIONAL SUPPORTING LINE IN CAPS]" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;">[Linha de apoio opcional em caixa alta]</div></div>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[The state before the work: what was fragmented, bureaucratic or unclear, and why it mattered for the business and the user.]" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#1E3050;max-width:66ch;">[O estado antes do trabalho: o que estava fragmentado, burocrático ou confuso, e por que isso importava para o negócio e para o usuário.]</p></div>
+      </div>
+
+      <!-- image after Missão -->
+      <div data-img="1" style="margin:clamp(56px,9vh,96px) 0;overflow:hidden;">
+        <div style="aspect-ratio:16/9;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="tpl-a" placeholder="Imagem — contexto (16:9, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+      </div>
+
+      <!-- O INSIGHT -->
+      <div data-screen-label="O Insight" style="margin-bottom:clamp(56px,9vh,96px);">
+        <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:28px;">
+          <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Insight" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#0F1A2E;">O Insight</h2></div>
+          <div data-reveal="1" style="overflow:hidden;margin-top:14px;"><div data-en="[THE ONE FINDING THAT CHANGED THE PROJECT'S DIRECTION]" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;">[A descoberta que mudou a direção do projeto]</div></div>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[What research revealed — the real problem behind the obvious one. State it plainly and say what it changed.]" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#1E3050;max-width:66ch;">[O que a pesquisa revelou — o problema real por trás do óbvio. Diga com clareza e mostre o que isso mudou.]</p></div>
+      </div>
+
+      <!-- OS DESAFIOS -->
+      <div data-screen-label="Os Desafios" style="margin-bottom:clamp(24px,4vh,40px);">
+        <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:28px;">
+          <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Challenges" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#0F1A2E;">Os Desafios</h2></div>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[The real constraints — technical, organizational, design. What made this hard.]" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#1E3050;max-width:66ch;">[As restrições reais — técnicas, organizacionais, de design. O que tornou isso difícil.]</p></div>
+      </div>
+
+      <!-- image duo -->
+      <div data-resp="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px);margin-top:clamp(56px,9vh,96px);">
+        <div data-img="1" style="overflow:hidden;"><div style="aspect-ratio:4/5;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="tpl-b" placeholder="Imagem (4:5, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div></div>
+        <div data-img="1" style="overflow:hidden;"><div style="aspect-ratio:4/5;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="tpl-c" placeholder="Imagem (4:5, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== O PROCESSO (negative block) ===== -->
+  <section data-screen-label="O Processo" style="background:#0F1A2E;color:#EDE8DC;padding:clamp(72px,12vh,140px) clamp(16px,4vw,40px);">
+    <div style="max-width:1000px;margin:0 auto;width:100%;">
+      <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:clamp(28px,4vh,48px);">
+        <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Process" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#EDE8DC;">O Processo</h2></div>
+      </div>
+      <div>
+        <div data-resp="process-row" style="display:grid;grid-template-columns:56px 0.85fr 1.15fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:clamp(22px,3vh,34px) 0;border-top:1px solid rgba(237,232,220,0.16);">
+          <span style="font-size:13px;letter-spacing:0.12em;color:#EDE8DC;opacity:0.55;font-variant-numeric:tabular-nums;">01</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(22px,2.6vw,32px);line-height:1.1;color:#EDE8DC;"><span data-en="[Phase name]">[Nome da fase]</span></h3>
+          <p data-en="[What happened in this phase, in one or two sentences.]" style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.7;color:rgba(237,232,220,0.72);max-width:52ch;">[O que aconteceu nesta fase, em uma ou duas frases.]</p>
+        </div>
+        <div data-resp="process-row" style="display:grid;grid-template-columns:56px 0.85fr 1.15fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:clamp(22px,3vh,34px) 0;border-top:1px solid rgba(237,232,220,0.16);">
+          <span style="font-size:13px;letter-spacing:0.12em;color:#EDE8DC;opacity:0.55;font-variant-numeric:tabular-nums;">02</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(22px,2.6vw,32px);line-height:1.1;color:#EDE8DC;"><span data-en="[Phase name]">[Nome da fase]</span></h3>
+          <p data-en="[What happened in this phase, in one or two sentences.]" style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.7;color:rgba(237,232,220,0.72);max-width:52ch;">[O que aconteceu nesta fase, em uma ou duas frases.]</p>
+        </div>
+        <div data-resp="process-row" style="display:grid;grid-template-columns:56px 0.85fr 1.15fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:clamp(22px,3vh,34px) 0;border-top:1px solid rgba(237,232,220,0.16);border-bottom:1px solid rgba(237,232,220,0.16);">
+          <span style="font-size:13px;letter-spacing:0.12em;color:#EDE8DC;opacity:0.55;font-variant-numeric:tabular-nums;">03</span>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(22px,2.6vw,32px);line-height:1.1;color:#EDE8DC;"><span data-en="[Phase name]">[Nome da fase]</span></h3>
+          <p data-en="[What happened in this phase, in one or two sentences.]" style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.7;color:rgba(237,232,220,0.72);max-width:52ch;">[O que aconteceu nesta fase, em uma ou duas frases.]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== A SOLUÇÃO / O RESULTADO (cream) ===== -->
+  <section style="background:#F8F5EF;padding:clamp(72px,12vh,140px) clamp(16px,4vw,40px) clamp(72px,12vh,140px);">
+    <div style="max-width:1000px;margin:0 auto;width:100%;">
+
+      <!-- A SOLUÇÃO -->
+      <div data-screen-label="A Solução" style="margin-bottom:clamp(24px,4vh,40px);">
+        <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:28px;">
+          <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Solution" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#0F1A2E;">A Solução</h2></div>
+          <div data-reveal="1" style="overflow:hidden;margin-top:14px;"><div data-en="[OPTIONAL SUPPORTING LINE IN CAPS]" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;">[Linha de apoio opcional em caixa alta]</div></div>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[What you designed and shipped, and the principle behind it. What the interface now makes visible or easy.]" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#1E3050;max-width:66ch;">[O que você desenhou e entregou, e o princípio por trás. O que a interface agora deixa visível ou fácil.]</p></div>
+      </div>
+
+      <!-- solution imagery -->
+      <div data-img="1" style="margin:clamp(56px,9vh,96px) 0 clamp(16px,2vw,24px);overflow:hidden;">
+        <div style="aspect-ratio:16/10;width:100%;background:#0F1A2E;"><image-slot id="tpl-sol1" placeholder="Tela principal (16:10, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div>
+      </div>
+      <div data-resp="duo" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px);margin-bottom:clamp(72px,12vh,120px);">
+        <div data-img="1" style="overflow:hidden;"><div style="aspect-ratio:1/1;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="tpl-sol2" placeholder="Detalhe (1:1, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div></div>
+        <div data-img="1" style="overflow:hidden;"><div style="aspect-ratio:1/1;width:100%;background:#EDE8DC;border:1px solid #D4CFC6;"><image-slot id="tpl-sol3" placeholder="Detalhe (1:1, opcional)" shape="rect" style="width:100%;height:100%;"></image-slot></div></div>
+      </div>
+
+      <!-- O RESULTADO -->
+      <div data-screen-label="O Resultado" style="margin-bottom:0;">
+        <div style="border-left:2px solid #B8220E;padding-left:clamp(20px,3vw,32px);margin-bottom:28px;">
+          <div data-reveal="1" style="overflow:hidden;"><h2 data-en="The Result" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4vw,52px);line-height:1.05;color:#0F1A2E;">O Resultado</h2></div>
+          <div data-reveal="1" style="overflow:hidden;margin-top:14px;"><div data-en="[OPTIONAL SUPPORTING LINE IN CAPS]" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;">[Linha de apoio opcional em caixa alta]</div></div>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;"><p data-en="[The outcome and its consequence. What changed for the user and the business — narrative first, numbers only if real.]" style="margin:0;font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#1E3050;max-width:66ch;">[O resultado e sua consequência. O que mudou para o usuário e para o negócio — narrativa primeiro, números só se forem reais.]</p></div>
+
+        <!-- optional big numbers — delete this block if there are no real metrics -->
+        <div data-resp="results" style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,5vw,64px);margin-top:clamp(48px,8vh,80px);">
+          <div data-reveal="1" style="overflow:hidden;">
+            <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(52px,7vw,92px);line-height:0.95;color:#B8220E;letter-spacing:-0.01em;">00%</div>
+            <div data-en="[what this number means]" style="margin-top:14px;font-size:14px;line-height:1.5;color:#1E3050;max-width:24ch;">[o que este número representa]</div>
+          </div>
+          <div data-reveal="1" style="overflow:hidden;">
+            <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(52px,7vw,92px);line-height:0.95;color:#0F1A2E;letter-spacing:-0.01em;">00k</div>
+            <div data-en="[what this number means]" style="margin-top:14px;font-size:14px;line-height:1.5;color:#1E3050;max-width:24ch;">[o que este número representa]</div>
+          </div>
+          <div data-reveal="1" style="overflow:hidden;">
+            <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(52px,7vw,92px);line-height:0.95;color:#0F1A2E;letter-spacing:-0.01em;">0.0</div>
+            <div data-en="[what this number means]" style="margin-top:14px;font-size:14px;line-height:1.5;color:#1E3050;max-width:24ch;">[o que este número representa]</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA — FALAR COM RODRIGO ===== -->
+  <section data-screen-label="CTA · Contato" style="background:#F8F5EF;padding:clamp(80px,14vh,160px) clamp(16px,4vw,40px);border-top:1px solid #D4CFC6;">
+    <div style="max-width:1000px;margin:0 auto;width:100%;">
+      <div data-reveal="1" style="overflow:hidden;margin-bottom:26px;">
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Let's talk">Vamos conversar</span></span>
+      </div>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,5vw,72px);line-height:1.05;letter-spacing:-0.015em;color:#0F1A2E;max-width:18ch;">
+        <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.14em;margin-bottom:-0.12em;"><span data-en="You made it this far. The next case could be yours." style="display:inline-block;">Você chegou até aqui. O próximo case pode ser o seu.</span></span>
+      </h2>
+      <div data-reveal="1" style="overflow:hidden;margin-top:clamp(20px,3vh,28px);">
+        <p data-en="Tell me what you're building — I reply fast." style="margin:0;font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:#1E3050;max-width:46ch;">Me conta o que você está construindo — respondo rápido.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(32px,5vh,48px);">
+        <a href="mailto:rodrigoanselmodasilva@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" data-cursor-link="1" data-en="Send an email" style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#F8F5EF;background:#B8220E;padding:17px 34px;text-decoration:none;transition:background 250ms ease;" style-hover="background:#9A1B0B;">Enviar e-mail</a>
+        <a href="https://wa.me/5548991304511" data-cursor-link="1" style="font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#0F1A2E;background:transparent;border:1px solid #0F1A2E;padding:16px 33px;text-decoration:none;transition:background 250ms ease,color 250ms ease;" style-hover="background:#0F1A2E;color:#F8F5EF;">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRÓXIMO CASE (compact) ===== -->
+  <a href="Rodrigo Anselmo v2.dc.html" data-nav="1" data-cursor-link="1" style="display:block;text-decoration:none;background:#0F1A2E;color:#EDE8DC;padding:clamp(28px,5vh,48px) clamp(16px,4vw,40px);">
+    <div style="max-width:1440px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <div>
+        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;margin-bottom:10px;"><span data-en="Next case">Próximo case</span></div>
+        <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+          <h3 data-nextname="1" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-0.01em;transition:color 400ms ease;">[Próximo]</h3>
+          <span style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;"><span data-en="[Segment · discipline]">[Segmento · disciplina]</span></span>
+        </div>
+      </div>
+      <span data-nextarrow="1" style="font-size:clamp(26px,3.4vw,44px);color:#B8220E;transition:transform 500ms cubic-bezier(0.16,1,0.3,1);flex-shrink:0;">→</span>
+    </div>
+  </a>
+
+  <!-- footer -->
+  <footer style="background:#0F1A2E;border-top:1px solid rgba(237,232,220,0.14);padding:30px clamp(16px,4vw,40px);">
+    <div style="max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <a href="Rodrigo Anselmo v2.dc.html" data-nav="1" data-cursor-link="1" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;color:#EDE8DC;text-decoration:none;">Rodrigo Anselmo</a>
+      <span data-en="Growth Designer · Florianópolis, Brazil · 2025" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;">Growth Designer · Florianópolis, Brasil · 2025</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;defaultLang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pt&quot;,&quot;en&quot;],&quot;default&quot;:&quot;pt&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Comportamento&quot;},&quot;introWipe&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Comportamento&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this.lang = (this.props && this.props.defaultLang) || 'pt';
+    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    this._raf = [];
+    this._cleanup = [];
+    this.initWipe();
+    this.initCursor();
+    this.initSmoothScroll();
+    this.initScrollPct();
+    this.initReveals();
+    this.initImages();
+    this.initNextHover();
+    this.initLangToggle();
+    this.initNav();
+  }
+  componentWillUnmount() {
+    this._raf.forEach(id => cancelAnimationFrame(id));
+    this._cleanup.forEach(fn => { try { fn(); } catch (e) {} });
+  }
+
+  initWipe() {
+    const wipe = document.querySelector('[data-wipe="1"]');
+    if (!wipe) return;
+    const intro = !this.props || this.props.introWipe !== false;
+    if (this.reduce || !intro) { wipe.style.display = 'none'; return; }
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        wipe.style.transition = 'transform 720ms cubic-bezier(0.76,0,0.24,1)';
+        wipe.style.transform = 'translateY(-100%)';
+        setTimeout(() => { wipe.style.display = 'none'; }, 760);
+      }, 240);
+    });
+  }
+
+  initCursor() {
+    const dot = document.querySelector('[data-cursor="1"]');
+    if (!dot || !this.fine) { if (dot) dot.style.display = 'none'; return; }
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    const move = (e) => { x = e.clientX; y = e.clientY; dot.style.opacity = '1'; };
+    window.addEventListener('mousemove', move, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('mousemove', move));
+    const tick = () => {
+      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+      dot.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px) translate(-50%,-50%) scale(' + (dot._s || 1) + ')';
+      this._raf.push(requestAnimationFrame(tick));
+    };
+    this._raf.push(requestAnimationFrame(tick));
+    const grow = () => { dot._s = 3.2; dot.style.background = 'rgba(184,34,14,0.25)'; };
+    const shrink = () => { dot._s = 1; dot.style.background = '#B8220E'; };
+    document.querySelectorAll('[data-cursor-link="1"], a, button').forEach(el => { el.addEventListener('mouseenter', grow); el.addEventListener('mouseleave', shrink); });
+  }
+
+  initSmoothScroll() {
+    if (this.reduce || !this.fine) return;
+    let target = window.scrollY, current = window.scrollY, running = false;
+    const lerp = () => {
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.4) { current = target; running = false; window.scrollTo(0, current); return; }
+      window.scrollTo(0, current);
+      this._raf.push(requestAnimationFrame(lerp));
+    };
+    const onWheel = (e) => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      target = Math.max(0, Math.min(max, target + e.deltaY));
+      e.preventDefault();
+      if (!running) { running = true; current = window.scrollY; this._raf.push(requestAnimationFrame(lerp)); }
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    this._cleanup.push(() => window.removeEventListener('wheel', onWheel));
+  }
+
+  initScrollPct() {
+    const el = document.querySelector('[data-scroll-pct="1"]');
+    if (!el) return;
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+      el.textContent = String(p).padStart(2, '0') + '%';
+    };
+    window.addEventListener('scroll', upd, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('scroll', upd));
+    upd();
+  }
+
+  initReveals() {
+    const items = Array.from(document.querySelectorAll('[data-reveal="1"]'));
+    if (this.reduce) return;
+    items.forEach(el => {
+      const inner = el.firstElementChild || el;
+      inner.style.transform = 'translateY(115%)';
+      inner.style.transition = 'transform 900ms cubic-bezier(0.16,1,0.3,1)';
+      inner.style.willChange = 'transform';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const inner = entry.target.firstElementChild || entry.target;
+          inner.style.transitionDelay = (i * 55) + 'ms';
+          inner.style.transform = 'translateY(0)';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+    this._cleanup.push(() => io.disconnect());
+  }
+
+  initImages() {
+    const items = Array.from(document.querySelectorAll('[data-img="1"]'));
+    if (this.reduce) return;
+    items.forEach(el => {
+      el.style.clipPath = 'inset(0 0 100% 0)';
+      el.style.transition = 'clip-path 1100ms cubic-bezier(0.16,1,0.3,1)';
+      el.style.willChange = 'clip-path';
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.style.clipPath = 'inset(0 0 0% 0)'; io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(el => io.observe(el));
+    this._cleanup.push(() => io.disconnect());
+  }
+
+  initNextHover() {
+    const link = document.querySelector('[data-nextname="1"]');
+    if (!link) return;
+    const row = link.closest('a');
+    const name = link;
+    const arrow = document.querySelector('[data-nextarrow="1"]');
+    if (!row) return;
+    row.addEventListener('mouseenter', () => { name.style.color = '#B8220E'; if (arrow) arrow.style.transform = 'translateX(12px)'; });
+    row.addEventListener('mouseleave', () => { name.style.color = ''; if (arrow) arrow.style.transform = 'translateX(0)'; });
+  }
+
+  initNav() {
+    const wipe = document.querySelector('[data-wipe="1"]');
+    document.querySelectorAll('a[data-nav="1"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || this.reduce || !wipe) return;
+        e.preventDefault();
+        wipe.style.display = 'flex';
+        wipe.style.transition = 'none';
+        wipe.style.transform = 'translateY(100%)';
+        requestAnimationFrame(() => {
+          wipe.style.transition = 'transform 620ms cubic-bezier(0.76,0,0.24,1)';
+          wipe.style.transform = 'translateY(0)';
+        });
+        setTimeout(() => { window.location.href = href; }, 640);
+      });
+    });
+  }
+
+  initLangToggle() {
+    const btns = Array.from(document.querySelectorAll('[data-lang-toggle="1"]'));
+    if (!btns.length) return;
+    const nodes = Array.from(document.querySelectorAll('[data-en]'));
+    nodes.forEach(n => { n.setAttribute('data-pt', n.textContent); });
+    const apply = () => {
+      nodes.forEach(n => { n.textContent = this.lang === 'en' ? n.getAttribute('data-en') : n.getAttribute('data-pt'); });
+      btns.forEach(b => { b.textContent = this.lang === 'en' ? 'PT' : 'EN'; });
+    };
+    btns.forEach(btn => btn.addEventListener('click', () => { this.lang = this.lang === 'pt' ? 'en' : 'pt'; apply(); }));
+    if (this.lang === 'en') apply();
+  }
+
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

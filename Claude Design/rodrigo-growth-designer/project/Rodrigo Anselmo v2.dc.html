@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #F8F5EF; color: #0F1A2E; font-family: 'DM Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #B8220E; color: #F8F5EF; }
+    a { color: inherit; }
+    @media (hover: hover) and (pointer: fine) { body { cursor: none; } }
+    @keyframes ra-spin { to { transform: rotate(360deg); } }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      [data-resp="manifesto-grid"] { grid-template-columns: 1fr !important; gap: 40px !important; align-items: start !important; }
+      [data-resp="sobre-grid"] { grid-template-columns: 1fr !important; }
+      [data-resp="contato-grid"] { grid-template-columns: 1fr !important; }
+      /* Diferencial: photo becomes a full-width band under the text */
+      #diferencial { flex-direction: column !important; align-items: stretch !important; min-height: 0 !important; }
+      #diferencial > div[aria-hidden] { position: relative !important; inset: auto !important; right: auto !important; width: 100% !important; height: 44vh !important; min-height: 300px !important; clip-path: none !important; order: 2 !important; }
+      #diferencial > div[aria-hidden] > img { inset: 0 !important; width: 100% !important; height: 100% !important; object-position: 52% 30% !important; }
+      #diferencial > div[aria-hidden] > div { background: linear-gradient(0deg,#0F1A2E 0%,rgba(15,26,46,0.55) 22%,rgba(15,26,46,0) 55%) !important; }
+      [data-resp="dif-text"] { max-width: 100% !important; min-width: 0 !important; }
+      #diferencial > div:last-child { order: 1 !important; }
+    }
+    @media (max-width: 720px) {
+      [data-resp="nav"] > a { display: none !important; }
+      [data-resp="menu-btn"] { display: inline-block !important; }
+      [data-lang-toggle="1"] { display: none !important; }
+      [data-case-row] { grid-template-columns: 34px 1fr !important; column-gap: 14px !important; row-gap: 6px !important; align-items: baseline !important; }
+      [data-case-cat] { display: block !important; grid-column: 2 !important; text-align: left !important; margin-top: 4px !important; }
+      [data-case-arrow] { display: none !important; }
+      [data-resp="hz-progress"] { display: none !important; }
+      #servicos [data-acc-head] { grid-template-columns: 34px 1fr 28px !important; column-gap: 14px !important; }
+      #servicos [data-acc-body] > div { padding-left: 34px !important; gap: 20px !important; }
+      #contato [data-contact-links] a { font-size: 19px !important; word-break: break-word !important; }
+      /* full-height hero on mobile, like desktop */
+      #top { min-height: 100svh !important; justify-content: center !important; padding-top: 96px !important; padding-bottom: 64px !important; }
+      [data-resp="hero-title"] { font-size: clamp(56px,15vw,132px) !important; line-height: 1.0 !important; }
+      [data-resp="hero-title"] > span { padding-bottom: 0.08em !important; margin-bottom: -0.06em !important; }
+      #manifesto { padding-top: 84px !important; padding-bottom: 84px !important; }
+      #cases { padding-top: 84px !important; padding-bottom: 84px !important; }
+      #servicos { padding-top: 84px !important; padding-bottom: 84px !important; }
+      #sobre { padding-top: 84px !important; padding-bottom: 84px !important; }
+      #contato { padding-top: 84px !important; }
+      #diferencial > div:last-child { padding-top: 72px !important; padding-bottom: 48px !important; }
+      #diferencial > div[aria-hidden] { height: 52vh !important; }
+    }
+    @media (max-width: 520px) {
+      [data-resp="header"] > div { padding-top: 16px !important; padding-bottom: 16px !important; }
+      [data-resp="header"] a[href="#top"] { font-size: 18px !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-hz-track] { transform: none !important; }
+    }
+  </style>
+</helmet>
+
+<div data-root="1" style="position:relative;width:100%;overflow-x:clip;">
+
+  <!-- ===== LOADER ===== -->
+  <div data-loader="1" style="position:fixed;inset:0;z-index:200;background:#F8F5EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;">
+    <svg viewBox="384 110 312 860" role="img" aria-label="Rodrigo Anselmo" style="width:auto;height:200px;overflow:visible;">
+      <path data-totem-path="1" d="M509.575 416.767L454.184 320.826V449.239L539.764 534.82L625.345 449.239V320.826L569.953 416.767V303.114L601.728 248.077L539.764 140.752L477.8 248.077L509.575 303.114V416.767Z" fill="#0F1A2E"></path>
+      <path data-totem-path="1" d="M539.793 940V742.214H497.807V814.539C450.575 848.487 405.968 902.116 404 940H539.793Z" fill="#0F1A2E"></path>
+      <path data-totem-path="1" d="M539.793 940V742.214H581.779V814.539C629.011 848.487 673.618 902.116 675.586 940H539.793Z" fill="#0F1A2E"></path>
+      <path data-totem-path="1" d="M445.328 653.139C445.824 653.11 446.323 653.094 446.826 653.094C460.904 653.094 472.317 664.482 472.317 678.531C472.317 692.579 460.904 703.967 446.826 703.967C446.323 703.967 445.824 703.951 445.328 703.922V777.285L485.813 736.886L497.809 736.929V801.254H539.793V552.843H521.8L445.328 476.531V653.139ZM493.31 590.249C513.184 590.249 529.297 606.327 529.297 626.16C529.297 645.993 513.184 662.072 493.31 662.072C473.435 662.071 457.323 645.993 457.323 626.16C457.323 606.328 473.435 590.249 493.31 590.249Z" fill="#0F1A2E"></path>
+      <path data-totem-blood="1" d="M634.258 653.139C633.762 653.11 633.263 653.094 632.76 653.094C618.682 653.094 607.269 664.482 607.269 678.531C607.269 692.579 618.682 703.967 632.76 703.967C633.263 703.967 633.762 703.951 634.258 703.922V777.285L593.772 736.886L581.777 736.929V801.254H539.793V552.843H557.786L634.258 476.531V653.139ZM586.276 590.249C566.402 590.249 550.289 606.327 550.289 626.16C550.289 645.993 566.401 662.072 586.276 662.072C606.151 662.071 622.263 645.993 622.263 626.16C622.263 606.328 606.151 590.249 586.276 590.249Z" fill="#B8220E"></path>
+    </svg>
+    <div style="display:flex;align-items:baseline;gap:10px;">
+      <span data-loader-count="1" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:64px;line-height:1;color:#0F1A2E;letter-spacing:-0.01em;">0</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;color:#B8220E;">%</span>
+    </div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div data-cursor="1" style="position:fixed;top:0;left:0;z-index:300;width:10px;height:10px;border-radius:50%;background:#B8220E;pointer-events:none;transform:translate(-50%,-50%);will-change:transform;opacity:0;transition:opacity 300ms ease;mix-blend-mode:normal;"></div>
+
+  <!-- ===== SCROLL PROGRESS ===== -->
+  <div style="position:fixed;left:clamp(16px,4vw,40px);bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;pointer-events:none;mix-blend-mode:difference;">
+    <span data-scroll-pct="1" style="font-size:12px;letter-spacing:0.12em;color:#EDE8DC;font-variant-numeric:tabular-nums;">00%</span>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header data-resp="header" style="position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;">
+    <div style="max-width:1440px;margin:0 auto;padding:22px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" data-cursor-link="1" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;color:#EDE8DC;text-decoration:none;letter-spacing:0.01em;">Rodrigo Anselmo</a>
+      <nav data-resp="nav" style="display:flex;align-items:center;gap:clamp(16px,2vw,30px);">
+        <a href="#process" data-cursor-link="1" data-en="Process" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;text-decoration:none;opacity:0.7;">Processo</a>
+        <a href="#cases" data-cursor-link="1" data-en="Work" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;text-decoration:none;opacity:0.7;">Cases</a>
+        <a href="#servicos" data-cursor-link="1" data-en="Services" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;text-decoration:none;opacity:0.7;">Serviços</a>
+        <a href="#sobre" data-cursor-link="1" data-en="About" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;text-decoration:none;opacity:0.7;">Sobre</a>
+        <a href="#contato" data-cursor-link="1" data-en="Contact" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;text-decoration:none;opacity:0.7;">Contato</a>
+        <button data-lang-toggle="1" data-cursor-link="1" style="background:none;border:1px solid rgba(237,232,220,0.4);color:#EDE8DC;font-family:inherit;font-size:11px;letter-spacing:0.1em;padding:6px 12px;cursor:pointer;text-transform:uppercase;">EN</button>
+        <button data-menu-toggle="1" data-cursor-link="1" data-resp="menu-btn" style="display:none;background:none;border:none;color:#EDE8DC;font-family:inherit;font-size:12px;letter-spacing:0.18em;padding:6px 4px;cursor:pointer;text-transform:uppercase;">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE MENU OVERLAY ===== -->
+  <div data-menu-overlay="1" style="position:fixed;inset:0;z-index:95;background:#0F1A2E;color:#EDE8DC;transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform 560ms cubic-bezier(0.76,0,0.24,1),opacity 400ms ease;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(24px,7vw,48px) 56px;">
+    <nav style="display:flex;flex-direction:column;gap:6px;">
+      <a href="#process" data-cursor-link="1" data-en="Process" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1.16;color:#EDE8DC;text-decoration:none;">Processo</a>
+      <a href="#cases" data-cursor-link="1" data-en="Work" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1.16;color:#EDE8DC;text-decoration:none;">Cases</a>
+      <a href="#servicos" data-cursor-link="1" data-en="Services" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1.16;color:#EDE8DC;text-decoration:none;">Serviços</a>
+      <a href="#sobre" data-cursor-link="1" data-en="About" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1.16;color:#EDE8DC;text-decoration:none;">Sobre</a>
+      <a href="#contato" data-cursor-link="1" data-en="Contact" style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,12vw,60px);line-height:1.16;color:#B8220E;text-decoration:none;">Contato</a>
+    </nav>
+    <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:40px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span>
+        <span data-en="Florianópolis, Brazil" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">Florianópolis, Brasil</span>
+      </div>
+      <button data-lang-toggle="1" data-cursor-link="1" style="background:none;border:1px solid rgba(237,232,220,0.4);color:#EDE8DC;font-family:inherit;font-size:12px;letter-spacing:0.1em;padding:9px 16px;cursor:pointer;text-transform:uppercase;">EN</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" data-screen-label="Hero" style="position:relative;min-height:100vh;background:#F8F5EF;display:flex;flex-direction:column;justify-content:center;padding:140px clamp(16px,4vw,40px) 80px;overflow:hidden;">
+    <div style="max-width:1440px;margin:0 auto;width:100%;">
+
+      <div data-reveal="1" style="overflow:hidden;margin-bottom:clamp(20px,4vh,40px);">
+        <span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Growth Designer">Growth Designer</span><span data-en="· Law + Design">· Direito + Design</span></span>
+      </div>
+
+      <h1 data-resp="hero-title" style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.08;letter-spacing:-0.015em;color:#0F1A2E;font-size:clamp(44px,9vw,150px);">
+        <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.22em;margin-bottom:-0.2em;"><span data-en="Rodrigo Anselmo is a" style="display:inline-block;">Rodrigo Anselmo é um</span></span>
+        <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.22em;margin-bottom:-0.2em;">
+          <span data-rotator="1" style="display:inline-block;color:#B8220E;font-style:italic;font-weight:600;line-height:1.08;"></span>
+        </span>
+      </h1>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(32px,6vh,64px);">
+        <div data-reveal="1" style="overflow:hidden;max-width:46ch;">
+          <p data-en="Dedicated to crafting strategic solutions where business, narrative and design meet. From the problem to what ships." style="margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:#1E3050;">Dedicado a desenhar soluções estratégicas onde negócio, narrativa e design se encontram. Do problema à execução.</p>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;">
+          <span data-en="currently in Florianópolis, Brazil" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#6B7A8D;">atualmente em Florianópolis, Brasil</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- scroll cue -->
+    <div data-reveal="1" style="position:absolute;left:50%;bottom:30px;transform:translateX(-50%);overflow:hidden;">
+      <span data-en="scroll" style="font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:#6B7A8D;">rolar</span>
+    </div>
+  </section>
+
+  <!-- ===== MANIFESTO ===== -->
+  <section id="manifesto" data-screen-label="Manifesto" style="position:relative;background:#0F1A2E;color:#EDE8DC;padding:clamp(110px,18vh,200px) clamp(16px,4vw,40px);overflow:hidden;">
+    <svg data-mfloat="0.4" aria-hidden="true" viewBox="384 110 312 860" preserveAspectRatio="xMidYMax meet" style="position:absolute;right:-6%;bottom:-12%;height:135%;width:auto;z-index:0;pointer-events:none;overflow:visible;">
+      <path d="M509.575 416.767L454.184 320.826V449.239L539.764 534.82L625.345 449.239V320.826L569.953 416.767V303.114L601.728 248.077L539.764 140.752L477.8 248.077L509.575 303.114V416.767Z" fill="#1A2B47"></path>
+      <path d="M539.793 940V742.214H497.807V814.539C450.575 848.487 405.968 902.116 404 940H539.793Z" fill="#1A2B47"></path>
+      <path d="M539.793 940V742.214H581.779V814.539C629.011 848.487 673.618 902.116 675.586 940H539.793Z" fill="#1A2B47"></path>
+      <path d="M445.328 653.139C445.824 653.11 446.323 653.094 446.826 653.094C460.904 653.094 472.317 664.482 472.317 678.531C472.317 692.579 460.904 703.967 446.826 703.967C446.323 703.967 445.824 703.951 445.328 703.922V777.285L485.813 736.886L497.809 736.929V801.254H539.793V552.843H521.8L445.328 476.531V653.139ZM493.31 590.249C513.184 590.249 529.297 606.327 529.297 626.16C529.297 645.993 513.184 662.072 493.31 662.072C473.435 662.071 457.323 645.993 457.323 626.16C457.323 606.328 473.435 590.249 493.31 590.249Z" fill="#1A2B47"></path>
+      <path d="M634.258 653.139C633.762 653.11 633.263 653.094 632.76 653.094C618.682 653.094 607.269 664.482 607.269 678.531C607.269 692.579 618.682 703.967 632.76 703.967C633.263 703.967 633.762 703.951 634.258 703.922V777.285L593.772 736.886L581.777 736.929V801.254H539.793V552.843H557.786L634.258 476.531V653.139ZM586.276 590.249C566.402 590.249 550.289 606.327 550.289 626.16C550.289 645.993 566.401 662.072 586.276 662.072C606.151 662.071 622.263 645.993 622.263 626.16C622.263 606.328 606.151 590.249 586.276 590.249Z" fill="#3B1410"></path>
+    </svg>
+    <div style="position:relative;z-index:1;max-width:1240px;margin:0 auto;width:100%;">
+      <div data-reveal="1" style="overflow:hidden;margin-bottom:clamp(40px,7vh,72px);">
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Manifesto">Manifesto</span></span>
+      </div>
+
+      <div data-resp="manifesto-grid" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:clamp(40px,6vw,96px);align-items:end;">
+        <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;letter-spacing:-0.01em;font-size:clamp(34px,5.6vw,86px);max-width:13ch;">
+          <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.18em;margin-bottom:-0.16em;"><span data-en="Truly great work requires strategy." style="display:inline-block;">Trabalho extraordinário exige <span style="font-style:italic;color:#B8220E;">estratégia</span>.</span></span>
+        </h2>
+
+        <div style="padding-bottom:0.4em;">
+          <div data-reveal="1" style="overflow:hidden;margin-bottom:clamp(28px,4vh,44px);">
+            <p data-en="Without it, the difference between you and everyone else is hard to see." style="margin:0;font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:#EDE8DC;opacity:0.7;max-width:34ch;">Sem ela, a diferença entre você e todos os outros é difícil de enxergar.</p>
+          </div>
+          <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.14;font-size:clamp(24px,2.8vw,42px);max-width:16ch;">
+            <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.18em;margin-bottom:-0.16em;"><span data-en="I'm here to help you stand out." style="display:inline-block;">Estou aqui para te ajudar a <span style="font-style:italic;color:#B8220E;">se destacar</span>.</span></span>
+          </h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASES ===== -->
+  <section id="cases" data-screen-label="Cases" style="position:relative;background:#F8F5EF;color:#0F1A2E;padding:clamp(90px,14vh,160px) clamp(16px,4vw,40px);overflow:hidden;">
+    <div style="max-width:1440px;margin:0 auto;width:100%;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,88px);">
+        <div data-reveal="1" style="overflow:hidden;">
+          <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,5vw,72px);line-height:1.0;letter-spacing:-0.01em;"><span data-en="Selected work" style="display:inline-block;">Cases selecionados</span></h2>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;">
+          <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Three / three">Três / três</span></span>
+        </div>
+      </div>
+
+      <div data-cases-list="1">
+        <!-- ROW 01 -->
+        <a href="Case Sabesp.dc.html" data-case-row="1" data-case-index="0" data-cursor-link="1" style="display:grid;grid-template-columns:64px 1fr auto 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(22px,3.4vh,40px) 0;border-top:1px solid #D4CFC6;text-decoration:none;color:inherit;transition:padding-left 500ms cubic-bezier(0.16,1,0.3,1);">
+          <span data-case-num="1" style="font-size:13px;letter-spacing:0.12em;color:#6B7A8D;font-variant-numeric:tabular-nums;">01</span>
+          <span data-case-name="1" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4.6vw,64px);line-height:1.05;letter-spacing:-0.01em;transition:color 400ms ease;">Sabesp</span>
+          <span data-case-cat="1" data-en="Sanitation · Digital experience" style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;text-align:right;">Saneamento · Experiência digital</span>
+          <span data-case-arrow="1" style="justify-self:end;font-size:20px;color:#B8220E;opacity:0;transform:translateX(-8px);transition:all 400ms cubic-bezier(0.16,1,0.3,1);">→</span>
+        </a>
+        <!-- ROW 02 -->
+        <a href="#cases" data-case-row="1" data-case-index="1" data-cursor-link="1" style="display:grid;grid-template-columns:64px 1fr auto 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(22px,3.4vh,40px) 0;border-top:1px solid #D4CFC6;text-decoration:none;color:inherit;transition:padding-left 500ms cubic-bezier(0.16,1,0.3,1);">
+          <span data-case-num="1" style="font-size:13px;letter-spacing:0.12em;color:#6B7A8D;font-variant-numeric:tabular-nums;">02</span>
+          <span data-case-name="1" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4.6vw,64px);line-height:1.05;letter-spacing:-0.01em;transition:color 400ms ease;">EMS</span>
+          <span data-case-cat="1" data-en="Pharma · Product &amp; growth" style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;text-align:right;">Farmacêutica · Produto &amp; growth</span>
+          <span data-case-arrow="1" style="justify-self:end;font-size:20px;color:#B8220E;opacity:0;transform:translateX(-8px);transition:all 400ms cubic-bezier(0.16,1,0.3,1);">→</span>
+        </a>
+        <!-- ROW 03 -->
+        <a href="#cases" data-case-row="1" data-case-index="2" data-cursor-link="1" style="display:grid;grid-template-columns:64px 1fr auto 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(22px,3.4vh,40px) 0;border-top:1px solid #D4CFC6;border-bottom:1px solid #D4CFC6;text-decoration:none;color:inherit;transition:padding-left 500ms cubic-bezier(0.16,1,0.3,1);">
+          <span data-case-num="1" style="font-size:13px;letter-spacing:0.12em;color:#6B7A8D;font-variant-numeric:tabular-nums;">03</span>
+          <span style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;"><span data-case-name="1" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,4.6vw,64px);line-height:1.05;letter-spacing:-0.01em;transition:color 400ms ease;">MoodBe</span><span data-en="Launching · USA" style="font-size:10px;font-weight:500;letter-spacing:0.14em;color:#B8220E;border:1px solid #B8220E;padding:4px 8px;white-space:nowrap;">EM LANÇAMENTO · EUA</span></span>
+          <span data-case-cat="1" data-en="Consumer · Strategy &amp; product" style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7A8D;text-align:right;">Consumer · Estratégia &amp; produto</span>
+          <span data-case-arrow="1" style="justify-self:end;font-size:20px;color:#B8220E;opacity:0;transform:translateX(-8px);transition:all 400ms cubic-bezier(0.16,1,0.3,1);">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- floating hover preview -->
+    <div data-case-floater="1" style="position:fixed;top:0;left:0;z-index:80;width:clamp(260px,24vw,380px);aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0.92);transition:opacity 360ms ease, transform 360ms cubic-bezier(0.16,1,0.3,1);will-change:transform;">
+      <div data-case-panel="1" data-case-index="0" style="position:absolute;inset:0;opacity:0;transition:opacity 260ms ease;background:#0F1A2E;overflow:hidden;">
+        <img src="assets/cases/sabesp.png" alt="Sabesp" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div data-case-panel="1" data-case-index="1" style="position:absolute;inset:0;opacity:0;transition:opacity 260ms ease;background:#0F1A2E;overflow:hidden;">
+        <img src="assets/cases/ems.png" alt="EMS" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div data-case-panel="1" data-case-index="2" style="position:absolute;inset:0;opacity:0;transition:opacity 260ms ease;background:#0F1A2E;overflow:hidden;">
+        <img src="assets/cases/moodbe.png" alt="MoodBe" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIFERENCIAL ===== -->
+  <section id="diferencial" data-screen-label="Diferencial" style="position:relative;overflow:hidden;background:#F8F5EF;border-top:1px solid #D4CFC6;min-height:640px;display:flex;align-items:center;">
+    <div aria-hidden="true" style="position:absolute;top:0;right:-4%;bottom:0;width:48%;background:#0F1A2E;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);overflow:hidden;">
+      <img data-mfloat="0.22" src="assets/rodrigo-work.jpg" alt="Rodrigo Anselmo" style="position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:52% 40%;filter:grayscale(1) contrast(1.06);" />
+      <div style="position:absolute;inset:0;background:linear-gradient(103deg,#0F1A2E 0%,rgba(15,26,46,0.72) 12%,rgba(15,26,46,0) 34%);"></div>
+    </div>
+    <div style="position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:clamp(80px,12vh,128px) clamp(16px,4vw,40px);width:100%;">
+      <div data-resp="dif-text" style="max-width:52%;min-width:320px;">
+        <div data-reveal="1" style="overflow:hidden;margin-bottom:26px;">
+          <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="The edge">O diferencial</span></span>
+        </div>
+        <h2 style="margin:0 0 28px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,4.4vw,58px);line-height:1.06;letter-spacing:-0.008em;color:#0F1A2E;">
+          <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.14em;margin-bottom:-0.12em;"><span data-en="Someone maps it. Someone counts the treasure. Nobody asked the dragon." style="display:inline-block;">Alguém traçou o mapa. Alguém calculou o tesouro. Ninguém perguntou ao dragão.</span></span>
+        </h2>
+        <div data-reveal="1" style="overflow:hidden;">
+          <p data-en="Good products are born from the right questions. Direction and speed shouldn't compete. That's the work: using the logic of experimentation, discovery and agile development, backed by AI to move fast without losing the read on behavior and business that decides where to go." style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#1E3050;max-width:52ch;">Bons produtos nascem das perguntas certas. Direção e velocidade não deveriam competir. Esse é o trabalho: usar lógica da experimentação, da descoberta e do desenvolvimento ágil, apoiado por IA para mover rápido sem perder a leitura de comportamento e negócio que decide para onde ir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process" data-screen-label="Process" style="position:relative;background:#0F1A2E;color:#EDE8DC;">
+    <div data-hz-outer="1" style="position:relative;">
+      <div data-hz-sticky="1" style="position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;">
+        <div data-hz-track="1" style="display:flex;align-items:center;gap:clamp(56px,7vw,140px);padding:0 clamp(16px,4vw,40px);will-change:transform;">
+
+          <!-- TITLE PANEL -->
+          <div style="flex:0 0 auto;padding-right:clamp(0px,2vw,40px);">
+            <div style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;font-weight:500;margin-bottom:20px;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="How I work">Como trabalho</span></div>
+            <h2 style="margin:0;position:relative;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(64px,13vw,200px);line-height:0.9;letter-spacing:-0.02em;white-space:nowrap;">
+              <span data-en="The Process" style="display:inline-block;">O Processo</span>
+              <span aria-hidden="true" style="position:absolute;top:0.28em;right:-0.05em;width:0.13em;height:0.13em;background:#B8220E;border-radius:50%;"></span>
+            </h2>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:36px;color:#EDE8DC;opacity:0.5;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;">
+              <span data-en="scroll" >role</span><span style="font-size:16px;">→</span><span data-en="four movements">quatro movimentos</span>
+            </div>
+          </div>
+
+          <!-- STEP 01 -->
+          <div style="flex:0 0 clamp(300px,40vw,540px);align-self:flex-start;padding-top:clamp(100px,22vh,220px);">
+            <span style="display:block;font-size:14px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;margin-bottom:22px;">01</span>
+            <h3 style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1.02;letter-spacing:-0.01em;max-width:14ch;"><span data-en="The right question" style="display:inline-block;">A pergunta certa</span></h3>
+            <p data-en="Kick-off with stakeholders, alignment on business goals and definition of success metrics. We map importance vs. feasibility of each opportunity, document assumptions and set scope before any creative decision." style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#EDE8DC;opacity:0.72;max-width:44ch;">Kick-off com stakeholders, alinhamento de objetivos de negócio e definição de métricas de sucesso. Mapeamos importância vs. viabilidade de cada oportunidade, documentamos premissas e estabelecemos escopo antes de qualquer decisão criativa.</p>
+          </div>
+
+          <!-- STEP 02 -->
+          <div style="flex:0 0 clamp(300px,40vw,540px);align-self:flex-start;padding-top:clamp(100px,22vh,220px);">
+            <span style="display:block;font-size:14px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;margin-bottom:22px;">02</span>
+            <h3 style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1.02;letter-spacing:-0.01em;max-width:14ch;"><span data-en="The system behind it" style="display:inline-block;">O sistema por trás</span></h3>
+            <p data-en="Business and user research in parallel. Interviews, competitive analysis, real requirements — what people say they need, what they actually need, and what they don't know they need. Result: documented direction and validated prioritization." style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#EDE8DC;opacity:0.72;max-width:44ch;">Research de negócio e de usuários em paralelo. Entrevistas, análise de concorrência, geração de requisitos reais — o que as pessoas dizem que precisam, o que realmente precisam e o que não sabem que precisam. Resultado: direção documentada e priorização validada.</p>
+          </div>
+
+          <!-- STEP 03 -->
+          <div style="flex:0 0 clamp(300px,40vw,540px);align-self:flex-start;padding-top:clamp(100px,22vh,220px);">
+            <span style="display:block;font-size:14px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;margin-bottom:22px;">03</span>
+            <h3 style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1.02;letter-spacing:-0.01em;max-width:14ch;"><span data-en="What goes live" style="display:inline-block;">O que vai ao ar</span></h3>
+            <p data-en="Information architecture, navigation paths, prototyping and user testing. We validate every flow before launch — because fixing later costs more than testing before." style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#EDE8DC;opacity:0.72;max-width:44ch;">Arquitetura de informação, definição de caminhos de navegação, prototipação e testes com usuários. Validamos cada fluxo antes do lançamento — porque corrigir depois custa mais do que testar antes.</p>
+          </div>
+
+          <!-- STEP 04 -->
+          <div style="flex:0 0 clamp(300px,40vw,540px);align-self:flex-start;padding-top:clamp(100px,22vh,220px);padding-right:clamp(16px,4vw,40px);">
+            <span style="display:block;font-size:14px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;margin-bottom:22px;">04</span>
+            <h3 style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1.02;letter-spacing:-0.01em;max-width:14ch;"><span data-en="What grows after" style="display:inline-block;">O que cresce depois</span></h3>
+            <p data-en="Post-launch is where Growth Design truly begins. Short experimentation cycles with AI, tracking the KPIs defined at kick-off — LTV, CAC, retention, average ticket — and finding new opportunities from real user behavior. What shipped is the starting point, not the destination." style="margin:0;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#EDE8DC;opacity:0.72;max-width:44ch;">Pós-lançamento é onde o Growth Design começa de verdade. Ciclos curtos de experimentação com IA, acompanhamento de KPIs definidos no kick-off — LTV, CAC, retenção, ticket médio — e identificação de novas oportunidades a partir do comportamento real dos usuários. O produto que foi ao ar é o ponto de partida, não o destino.</p>
+          </div>
+
+        </div>
+        <!-- horizontal progress -->
+        <div data-resp="hz-progress" style="position:absolute;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);bottom:40px;height:1px;background:rgba(237,232,220,0.16);">
+          <div data-hz-bar="1" style="height:100%;width:0%;background:#B8220E;transition:width 120ms linear;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVIÇOS ===== -->
+  <section id="servicos" data-screen-label="Serviços" style="position:relative;background:#F8F5EF;color:#0F1A2E;padding:clamp(90px,14vh,160px) clamp(16px,4vw,40px);overflow:hidden;">
+    <div style="max-width:1440px;margin:0 auto;width:100%;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(48px,8vh,80px);">
+        <div data-reveal="1" style="overflow:hidden;">
+          <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,5vw,72px);line-height:1.0;letter-spacing:-0.01em;"><span data-en="What I do" style="display:inline-block;">O que faço</span></h2>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;">
+          <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6B7A8D;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Four disciplines">Quatro disciplinas</span></span>
+        </div>
+      </div>
+
+      <div>
+        <!-- SERVICE 01 -->
+        <div data-acc="1" data-acc-open="1" style="border-top:1px solid #D4CFC6;">
+          <button data-acc-head="1" data-cursor-link="1" style="width:100%;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(24px,3.6vh,42px) 0;text-align:left;">
+            <span style="font-size:13px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;">01</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,3.6vw,50px);line-height:1.08;letter-spacing:-0.01em;"><span data-en="Strategy" style="display:inline-block;">Estratégia</span></span>
+            <span data-acc-icon="1" style="justify-self:end;font-size:26px;line-height:1;color:#B8220E;transition:transform 500ms cubic-bezier(0.16,1,0.3,1);">+</span>
+          </button>
+          <div data-acc-body="1" style="overflow:hidden;height:0;transition:height 560ms cubic-bezier(0.16,1,0.3,1);">
+            <div style="padding:0 0 clamp(24px,3.6vh,42px) clamp(80px,calc(64px + 3vw),112px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);align-items:flex-start;">
+              <p data-en="Reading the business before the pixel. I map goals, define success metrics and prioritize opportunities by what truly matters — not by what looks urgent. We leave this stage with a direction that holds, before any creative decision." style="margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#1E3050;">Ler o negócio antes do pixel. Mapeio objetivos, defino métricas de sucesso e priorizo oportunidades pelo que realmente importa — não pelo que parece urgente. Saímos dessa etapa com uma direção que se sustenta antes de qualquer decisão criativa.</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;min-width:180px;">
+                <li data-en="Discovery &amp; Research" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Discovery &amp; Research</li>
+                <li data-en="Metrics &amp; Prioritization" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Métricas &amp; Priorização</li>
+                <li data-en="Product Direction" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Direção de Produto</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- SERVICE 02 -->
+        <div data-acc="1" style="border-top:1px solid #D4CFC6;">
+          <button data-acc-head="1" data-cursor-link="1" style="width:100%;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(24px,3.6vh,42px) 0;text-align:left;">
+            <span style="font-size:13px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;">02</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,3.6vw,50px);line-height:1.08;letter-spacing:-0.01em;">Growth Design</span>
+            <span data-acc-icon="1" style="justify-self:end;font-size:26px;line-height:1;color:#B8220E;transition:transform 500ms cubic-bezier(0.16,1,0.3,1);">+</span>
+          </button>
+          <div data-acc-body="1" style="overflow:hidden;height:0;transition:height 560ms cubic-bezier(0.16,1,0.3,1);">
+            <div style="padding:0 0 clamp(24px,3.6vh,42px) clamp(80px,calc(64px + 3vw),112px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);align-items:flex-start;">
+              <p data-en="Testing whether the direction is right — in fast cycles, with evidence. I define hypotheses, structure experiments and track the metrics that signal product-market fit: LTV, CAC, retention, average ticket. AI speeds up execution; the judgment on what's worth testing stays human." style="margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#1E3050;">Testar se a direção está certa — em ciclos rápidos, com evidência. Defino hipóteses, estruturo experimentos e acompanho as métricas que indicam product-market fit: LTV, CAC, retenção, ticket médio. IA acelera a execução; o julgamento sobre o que vale testar continua sendo humano.</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;min-width:180px;">
+                <li data-en="Experimentation" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Experimentação</li>
+                <li data-en="Product-Market Fit" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Product-Market Fit</li>
+                <li data-en="Metrics Optimization" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Otimização de Métricas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- SERVICE 03 -->
+        <div data-acc="1" style="border-top:1px solid #D4CFC6;">
+          <button data-acc-head="1" data-cursor-link="1" style="width:100%;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(24px,3.6vh,42px) 0;text-align:left;">
+            <span style="font-size:13px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;">03</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,3.6vw,50px);line-height:1.08;letter-spacing:-0.01em;">UX/UI Design</span>
+            <span data-acc-icon="1" style="justify-self:end;font-size:26px;line-height:1;color:#B8220E;transition:transform 500ms cubic-bezier(0.16,1,0.3,1);">+</span>
+          </button>
+          <div data-acc-body="1" style="overflow:hidden;height:0;transition:height 560ms cubic-bezier(0.16,1,0.3,1);">
+            <div style="padding:0 0 clamp(24px,3.6vh,42px) clamp(80px,calc(64px + 3vw),112px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);align-items:flex-start;">
+              <p data-en="Interfaces designed to move numbers, not just to please. Prototyping, user testing and validation cycles — so speed never costs the read on behavior." style="margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#1E3050;">Interfaces desenhadas para mover números, não só para agradar. Prototipação, testes com usuários e ciclos de validação — para que velocidade nunca custe a leitura de comportamento.</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;min-width:180px;">
+                <li data-en="Prototyping &amp; Testing" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Prototipação &amp; Testes</li>
+                <li data-en="Interaction Design" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Design de Interação</li>
+                <li data-en="User Validation" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Validação com Usuários</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- SERVICE 04 -->
+        <div data-acc="1" style="border-top:1px solid #D4CFC6;border-bottom:1px solid #D4CFC6;">
+          <button data-acc-head="1" data-cursor-link="1" style="width:100%;background:none;border:none;color:inherit;font-family:inherit;cursor:pointer;display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:clamp(16px,3vw,48px);padding:clamp(24px,3.6vh,42px) 0;text-align:left;">
+            <span style="font-size:13px;letter-spacing:0.12em;color:#B8220E;font-variant-numeric:tabular-nums;">04</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,3.6vw,50px);line-height:1.08;letter-spacing:-0.01em;">Product Design</span>
+            <span data-acc-icon="1" style="justify-self:end;font-size:26px;line-height:1;color:#B8220E;transition:transform 500ms cubic-bezier(0.16,1,0.3,1);">+</span>
+          </button>
+          <div data-acc-body="1" style="overflow:hidden;height:0;transition:height 560ms cubic-bezier(0.16,1,0.3,1);">
+            <div style="padding:0 0 clamp(24px,3.6vh,42px) clamp(80px,calc(64px + 3vw),112px);display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);align-items:flex-start;">
+              <p data-en="From system to product. Design systems, roadmap, AI products and end-to-end delivery — for teams that need someone who sees the whole product, not just the current screen." style="margin:0;max-width:52ch;font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:#1E3050;">Do sistema ao produto. Design systems, roadmap, produtos com IA e entrega end-to-end — para times que precisam de alguém que vê o produto inteiro, não só a tela atual.</p>
+              <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;min-width:180px;">
+                <li data-en="Design Systems" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Design Systems</li>
+                <li data-en="AI Products" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Produtos com IA</li>
+                <li data-en="Roadmap &amp; Delivery" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7A8D;">Roadmap &amp; Entrega</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section id="sobre" data-screen-label="Sobre" style="position:relative;background:#F8F5EF;color:#0F1A2E;padding:clamp(90px,14vh,160px) clamp(16px,4vw,40px);border-top:1px solid #D4CFC6;overflow:hidden;">
+    <div data-resp="sobre-grid" style="max-width:1440px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(40px,6vw,96px);align-items:start;">
+      <div>
+        <div data-reveal="1" style="overflow:hidden;margin-bottom:36px;">
+          <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#6B7A8D;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="About">Sobre</span></span>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;margin-bottom:22px;">
+          <p data-en="Most products don't fail for lack of design. They fail because someone made the wrong decision before a single pixel existed — and nobody had the courage to question it." style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#1E3050;max-width:60ch;">A maioria dos produtos não falha por falta de design. Falha porque alguém tomou a decisão errada antes de qualquer pixel existir, e ninguém teve coragem de questionar.</p>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;margin-bottom:22px;">
+          <p data-en="I studied law not to practice it, but because I always wanted to understand how systems of power, rules and human behavior intersect. I graduated studying how Algeria mediated the hostage crisis between Iran and the United States — two sides with irreconcilable interests, and someone in the middle finding the only path that worked for both." style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#1E3050;max-width:60ch;">Estudei direito não para advogar, mas porque sempre quis entender como sistemas de poder, regras e comportamento humano se cruzam. Me formei estudando como a Argélia mediou a crise de reféns entre Irã e Estados Unidos, duas partes com interesses irreconciliáveis, e alguém no meio encontrando o único caminho que funcionava para os dois.</p>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;margin-bottom:36px;">
+          <p data-en="That's exactly what I do in product. Business, user and technology rarely want the same thing. My job is to find where the three meet — before the budget decides for everyone." style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#1E3050;max-width:60ch;">É exatamente isso que faço em produto. Negócio, usuário e tecnologia raramente querem a mesma coisa. Meu trabalho é encontrar onde os três se encontram, antes que o orçamento decida por todo mundo.</p>
+        </div>
+        <div data-reveal="1" style="overflow:hidden;">
+          <p data-en="I live for the problem no one has solved yet — and for the product that will leave a mark after solving it." style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.4;color:#0F1A2E;border-left:2px solid #B8220E;padding-left:22px;">Vivo pelo problema que ninguém resolveu ainda, e pelo produto que vai deixar marca depois de resolvê-lo.</p>
+        </div>
+      </div>
+      <div data-reveal="1" style="overflow:hidden;">
+        <div style="background:#0F1A2E;padding:18px;">
+          <div style="position:relative;aspect-ratio:4/5;overflow:hidden;">
+            <img src="assets/rodrigo.jpg" alt="Rodrigo Anselmo" style="width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:grayscale(1) contrast(1.08);display:block;" />
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:14px;"><span style="width:24px;height:1.5px;background:#B8220E;display:block;"></span><span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.75;">Rodrigo Anselmo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section id="contato" data-screen-label="Contato" style="position:relative;background:#0F1A2E;color:#EDE8DC;padding:clamp(90px,14vh,170px) clamp(16px,4vw,40px) 0;overflow:hidden;">
+    <div style="max-width:1440px;margin:0 auto;width:100%;">
+      <div data-reveal="1" style="overflow:hidden;margin-bottom:26px;">
+        <span style="display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#EDE8DC;opacity:0.55;font-weight:500;"><span style="width:28px;height:1.5px;background:#B8220E;display:inline-block;"></span><span data-en="Contact">Contato</span></span>
+      </div>
+      <h2 style="margin:0 0 clamp(48px,8vh,80px);font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(38px,7vw,110px);line-height:1.0;letter-spacing:-0.015em;max-width:16ch;">
+        <span data-reveal="1" style="display:block;overflow:hidden;padding-bottom:0.12em;margin-bottom:-0.1em;"><span data-en="Got a product ready to grow?" style="display:inline-block;">Tem um produto que quer crescer?</span></span>
+      </h2>
+
+      <div data-resp="contato-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start;padding-bottom:clamp(64px,10vh,110px);">
+        <div data-reveal="1" style="overflow:hidden;">
+          <p data-en="Let's understand what's between it and the next level." style="margin:0 0 44px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:#EDE8DC;opacity:0.78;max-width:42ch;">Vamos entender o que está entre ele e o próximo nível.</p>
+          <div data-contact-links="1" style="display:flex;flex-direction:column;gap:22px;">
+            <a href="mailto:rodrigoanselmodasilva@gmail.com" data-cursor-link="1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,28px);color:#EDE8DC;text-decoration:none;display:inline-flex;align-items:center;gap:12px;width:fit-content;">rodrigoanselmodasilva@gmail.com</a>
+            <a href="https://wa.me/5548991304511" data-cursor-link="1" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2vw,28px);color:#EDE8DC;text-decoration:none;display:inline-flex;align-items:center;gap:12px;width:fit-content;">WhatsApp · +55 48 99130-4511</a>
+          </div>
+        </div>
+        <form onSubmit="{{ submitContact }}" data-reveal="1" style="display:flex;flex-direction:column;gap:28px;">
+          <label style="display:flex;flex-direction:column;gap:9px;"><span data-en="Name" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">Nome</span><input name="nome" type="text" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:12px 0;outline:none;transition:border-color 300ms;" style-focus="border-bottom:1px solid #B8220E;" /></label>
+          <label style="display:flex;flex-direction:column;gap:9px;"><span data-en="Email" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">E-mail</span><input name="email" type="email" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:12px 0;outline:none;transition:border-color 300ms;" style-focus="border-bottom:1px solid #B8220E;" /></label>
+          <label style="display:flex;flex-direction:column;gap:9px;"><span data-en="Message" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#EDE8DC;opacity:0.6;">Mensagem</span><textarea name="mensagem" rows="4" required="required" style="background:transparent;border:none;border-bottom:1px solid rgba(237,232,220,0.3);color:#EDE8DC;font-size:16px;padding:12px 0;outline:none;resize:vertical;transition:border-color 300ms;" style-focus="border-bottom:1px solid #B8220E;"></textarea></label>
+          <button type="submit" data-magnetic="1" data-cursor-link="1" data-en="Send message" style="align-self:start;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;color:#F8F5EF;background:#B8220E;border:none;padding:17px 34px;cursor:pointer;">Enviar mensagem</button>
+        </form>
+      </div>
+
+      <footer style="border-top:1px solid rgba(237,232,220,0.14);padding:32px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+        <span style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;color:#EDE8DC;">Rodrigo Anselmo</span>
+        <span data-en="Growth Designer · Florianópolis, Brazil · 2025" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#EDE8DC;opacity:0.5;">Growth Designer · Florianópolis, Brasil · 2025</span>
+      </footer>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const root = document.querySelector('[data-root="1"]');
+    this.lang = 'pt';
+    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    this._raf = [];
+    this._cleanup = [];
+    this.initLoader();
+    this.initCursor();
+    this.initSmoothScroll();
+    this.initScrollPct();
+    this.initReveals();
+    this.initRotator();
+    this.initMagnetic();
+    this.initFloat();
+    this.initCases();
+    this.initHorizontal();
+    this.initAccordion();
+    this.initLangToggle();
+    this.initMenu();
+    this.initAnchors();
+  }
+  componentWillUnmount() {
+    this._raf.forEach(id => cancelAnimationFrame(id));
+    this._cleanup.forEach(fn => { try { fn(); } catch (e) {} });
+  }
+
+  initLoader() {
+    const loader = document.querySelector('[data-loader="1"]');
+    const count = document.querySelector('[data-loader-count="1"]');
+    if (!loader) return;
+    if (this.reduce) { loader.style.display = 'none'; return; }
+    const dur = 1500; const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      if (count) count.textContent = Math.round(eased * 100);
+      if (t < 1) { this._raf.push(requestAnimationFrame(step)); }
+      else {
+        loader.style.transition = 'transform 800ms cubic-bezier(0.76,0,0.24,1), opacity 600ms ease';
+        loader.style.transform = 'translateY(-100%)';
+        loader.style.opacity = '0';
+        setTimeout(() => { loader.style.display = 'none'; }, 850);
+      }
+    };
+    this._raf.push(requestAnimationFrame(step));
+  }
+
+  initCursor() {
+    const dot = document.querySelector('[data-cursor="1"]');
+    if (!dot || !this.fine) { if (dot) dot.style.display = 'none'; return; }
+    let x = window.innerWidth / 2, y = window.innerHeight / 2, cx = x, cy = y;
+    const move = (e) => { x = e.clientX; y = e.clientY; dot.style.opacity = '1'; };
+    window.addEventListener('mousemove', move, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('mousemove', move));
+    const tick = () => {
+      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+      dot.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px) translate(-50%,-50%) scale(' + (dot._s || 1) + ')';
+      this._raf.push(requestAnimationFrame(tick));
+    };
+    this._raf.push(requestAnimationFrame(tick));
+    const grow = () => { dot._s = 3.2; dot.style.background = 'rgba(184,34,14,0.25)'; };
+    const shrink = () => { dot._s = 1; dot.style.background = '#B8220E'; };
+    document.querySelectorAll('[data-cursor-link="1"], a, button').forEach(el => {
+      el.addEventListener('mouseenter', grow);
+      el.addEventListener('mouseleave', shrink);
+    });
+  }
+
+  initSmoothScroll() {
+    if (this.reduce || !this.fine) return;
+    let target = window.scrollY, current = window.scrollY, running = false;
+    const lerp = () => {
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.4) { current = target; running = false; window.scrollTo(0, current); return; }
+      window.scrollTo(0, current);
+      this._raf.push(requestAnimationFrame(lerp));
+    };
+    const onWheel = (e) => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      target = Math.max(0, Math.min(max, target + e.deltaY));
+      e.preventDefault();
+      if (!running) { running = true; current = window.scrollY; this._raf.push(requestAnimationFrame(lerp)); }
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    this._cleanup.push(() => window.removeEventListener('wheel', onWheel));
+    const sync = () => { if (!running) { target = window.scrollY; current = window.scrollY; } };
+    window.addEventListener('resize', sync);
+    this._smoothTo = (y) => { target = Math.max(0, y); if (!running) { running = true; current = window.scrollY; this._raf.push(requestAnimationFrame(lerp)); } };
+    this._cleanup.push(() => window.removeEventListener('resize', sync));
+  }
+
+  initAnchors() {
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        e.preventDefault();
+        const y = el.getBoundingClientRect().top + window.scrollY - 10;
+        if (this._smoothTo) this._smoothTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+  }
+
+  initScrollPct() {
+    const el = document.querySelector('[data-scroll-pct="1"]');
+    if (!el) return;
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+      el.textContent = String(p).padStart(2, '0') + '%';
+    };
+    window.addEventListener('scroll', upd, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('scroll', upd));
+    upd();
+  }
+
+  initReveals() {
+    const items = Array.from(document.querySelectorAll('[data-reveal="1"]'));
+    items.forEach(el => {
+      const inner = el.firstElementChild || el;
+      if (this.reduce) return;
+      inner.style.transform = 'translateY(140%)';
+      inner.style.transition = 'transform 900ms cubic-bezier(0.16,1,0.3,1)';
+      inner.style.willChange = 'transform';
+    });
+    if (this.reduce) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const inner = entry.target.firstElementChild || entry.target;
+          const delay = (entry.target.getAttribute('data-reveal-delay') || (i * 60));
+          inner.style.transitionDelay = delay + 'ms';
+          inner.style.transform = 'translateY(0)';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+    this._cleanup.push(() => io.disconnect());
+  }
+
+  initRotator() {
+    const el = document.querySelector('[data-rotator="1"]');
+    if (!el) return;
+    this.rotWords = { pt: ['designer', 'estrategista', 'sonhador', 'humano'], en: ['designer', 'strategist', 'dreamer', 'human'] };
+    let i = 0;
+    const render = (instant) => {
+      const w = this.rotWords[this.lang][i];
+      if (instant || this.reduce) { el.textContent = w; return; }
+      el.style.transition = 'transform 380ms cubic-bezier(0.76,0,0.24,1), opacity 380ms ease';
+      el.style.transform = 'translateY(-40%)'; el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = w;
+        el.style.transition = 'none'; el.style.transform = 'translateY(40%)';
+        void el.offsetWidth;
+        el.style.transition = 'transform 460ms cubic-bezier(0.16,1,0.3,1), opacity 460ms ease';
+        el.style.transform = 'translateY(0)'; el.style.opacity = '1';
+      }, 380);
+    };
+    render(true);
+    this._rotRender = render;
+    if (this.reduce) return;
+    this._rotI = setInterval(() => { i = (i + 1) % this.rotWords[this.lang].length; render(false); }, 2200);
+    this._cleanup.push(() => clearInterval(this._rotI));
+  }
+
+  initMagnetic() {
+    if (!this.fine || this.reduce) return;
+    document.querySelectorAll('[data-magnetic="1"]').forEach(el => {
+      const strength = 0.35;
+      const onMove = (e) => {
+        const r = el.getBoundingClientRect();
+        const mx = e.clientX - (r.left + r.width / 2);
+        const my = e.clientY - (r.top + r.height / 2);
+        el.style.transform = 'translate(' + (mx * strength).toFixed(1) + 'px,' + (my * strength).toFixed(1) + 'px)';
+      };
+      const reset = () => { el.style.transition = 'transform 500ms cubic-bezier(0.16,1,0.3,1)'; el.style.transform = 'translate(0,0)'; };
+      el.addEventListener('mousemove', (e) => { el.style.transition = 'none'; onMove(e); });
+      el.addEventListener('mouseleave', reset);
+    });
+  }
+
+  initFloat() {
+    const els = Array.from(document.querySelectorAll('[data-mfloat]'));
+    if (!els.length || !this.fine || this.reduce) return;
+    let mx = 0, my = 0;
+    const onMove = (e) => { mx = (e.clientX / window.innerWidth - 0.5); my = (e.clientY / window.innerHeight - 0.5); };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('mousemove', onMove));
+    const tick = () => {
+      els.forEach(el => {
+        const amp = (parseFloat(el.getAttribute('data-mfloat')) || 0.3) * 60;
+        el._x = (el._x || 0) + (mx * amp - (el._x || 0)) * 0.06;
+        el._y = (el._y || 0) + (my * amp * 0.5 - (el._y || 0)) * 0.06;
+        const base = el.getAttribute('data-mfloat-base') || '';
+        el.style.transform = base + ' translate3d(' + el._x.toFixed(2) + 'px,' + el._y.toFixed(2) + 'px,0)';
+      });
+      this._raf.push(requestAnimationFrame(tick));
+    };
+    this._raf.push(requestAnimationFrame(tick));
+  }
+
+  initCases() {
+    const floater = document.querySelector('[data-case-floater="1"]');
+    const rows = Array.from(document.querySelectorAll('[data-case-row="1"]'));
+    const panels = Array.from(document.querySelectorAll('[data-case-panel="1"]'));
+    if (!floater || !rows.length) return;
+    if (!this.fine || this.reduce) { floater.style.display = 'none'; return; }
+    let x = window.innerWidth / 2, y = window.innerHeight / 2, cx = x, cy = y, active = false;
+    const onMove = (e) => { x = e.clientX; y = e.clientY; };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    this._cleanup.push(() => window.removeEventListener('mousemove', onMove));
+    const tick = () => {
+      cx += (x - cx) * 0.12; cy += (y - cy) * 0.12;
+      floater.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) translate(-50%,-50%) scale(' + (active ? 1 : 0.92) + ')';
+      this._raf.push(requestAnimationFrame(tick));
+    };
+    this._raf.push(requestAnimationFrame(tick));
+    rows.forEach(row => {
+      const idx = row.getAttribute('data-case-index');
+      const name = row.querySelector('[data-case-name="1"]');
+      const arrow = row.querySelector('[data-case-arrow="1"]');
+      const num = row.querySelector('[data-case-num="1"]');
+      row.addEventListener('mouseenter', () => {
+        active = true; floater.style.opacity = '1';
+        panels.forEach(p => { p.style.opacity = p.getAttribute('data-case-index') === idx ? '1' : '0'; });
+        rows.forEach(r => { if (r !== row) r.style.opacity = '0.35'; });
+        row.style.opacity = '1'; row.style.paddingLeft = '18px';
+        if (name) name.style.color = '#B8220E';
+        if (arrow) { arrow.style.opacity = '1'; arrow.style.transform = 'translateX(0)'; }
+        if (num) num.style.color = '#B8220E';
+      });
+      row.addEventListener('mouseleave', () => {
+        active = false; floater.style.opacity = '0';
+        rows.forEach(r => { r.style.opacity = '1'; });
+        row.style.paddingLeft = '0px';
+        if (name) name.style.color = '';
+        if (arrow) { arrow.style.opacity = '0'; arrow.style.transform = 'translateX(-8px)'; }
+        if (num) num.style.color = '';
+      });
+    });
+  }
+
+  initHorizontal() {
+    const outer = document.querySelector('[data-hz-outer="1"]');
+    const sticky = document.querySelector('[data-hz-sticky="1"]');
+    const track = document.querySelector('[data-hz-track="1"]');
+    const bar = document.querySelector('[data-hz-bar="1"]');
+    if (!outer || !sticky || !track) return;
+    const flat = this.reduce || window.matchMedia('(max-width: 900px)').matches || window.matchMedia('(pointer: coarse)').matches;
+    if (flat) {
+      outer.style.height = 'auto';
+      sticky.style.position = 'static'; sticky.style.height = 'auto'; sticky.style.overflow = 'visible';
+      sticky.style.padding = 'clamp(56px,8vh,96px) 0';
+      track.style.flexDirection = 'column'; track.style.alignItems = 'flex-start';
+      track.style.flexWrap = 'nowrap'; track.style.transform = 'none';
+      track.style.gap = 'clamp(40px,6vh,72px)';
+      track.querySelectorAll(':scope > div').forEach(p => { p.style.flex = '0 0 auto'; p.style.paddingTop = '0'; p.style.maxWidth = '100%'; });
+      return;
+    }
+    let travel = 0, absTop = 0;
+    const measure = () => {
+      const extra = track.scrollWidth - window.innerWidth;
+      travel = Math.max(0, extra);
+      outer.style.height = (travel + window.innerHeight) + 'px';
+      absTop = outer.getBoundingClientRect().top + window.scrollY;
+    };
+    const upd = () => {
+      const p = travel > 0 ? Math.min(1, Math.max(0, (window.scrollY - absTop) / travel)) : 0;
+      track.style.transform = 'translate3d(' + (-p * travel).toFixed(1) + 'px,0,0)';
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+    };
+    const onResize = () => { measure(); upd(); };
+    measure(); upd();
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', onResize);
+    setTimeout(onResize, 400);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+    this._cleanup.push(() => { window.removeEventListener('scroll', upd); window.removeEventListener('resize', onResize); });
+  }
+
+  initAccordion() {
+    const groups = Array.from(document.querySelectorAll('[data-acc="1"]'));
+    if (!groups.length) return;
+    const setOpen = (g, open) => {
+      const body = g.querySelector('[data-acc-body="1"]');
+      const icon = g.querySelector('[data-acc-icon="1"]');
+      if (!body) return;
+      if (open) {
+        body.style.height = body.scrollHeight + 'px';
+        if (icon) icon.style.transform = 'rotate(45deg)';
+        g.setAttribute('data-acc-open', '1');
+      } else {
+        body.style.height = body.scrollHeight + 'px';
+        void body.offsetWidth;
+        body.style.height = '0px';
+        if (icon) icon.style.transform = 'rotate(0deg)';
+        g.removeAttribute('data-acc-open');
+      }
+    };
+    groups.forEach(g => {
+      const head = g.querySelector('[data-acc-head="1"]');
+      const isOpen = g.hasAttribute('data-acc-open');
+      if (isOpen) requestAnimationFrame(() => setOpen(g, true));
+      head.addEventListener('click', () => {
+        const nowOpen = g.hasAttribute('data-acc-open');
+        groups.forEach(o => { if (o !== g) setOpen(o, false); });
+        setOpen(g, !nowOpen);
+      });
+    });
+    window.addEventListener('resize', () => {
+      groups.forEach(g => { if (g.hasAttribute('data-acc-open')) { const b = g.querySelector('[data-acc-body="1"]'); if (b) { b.style.height = 'auto'; const h = b.scrollHeight; b.style.height = h + 'px'; } } });
+    });
+  }
+
+  initLangToggle() {
+    const btns = Array.from(document.querySelectorAll('[data-lang-toggle="1"]'));
+    if (!btns.length) return;
+    const nodes = Array.from(document.querySelectorAll('[data-en]'));
+    nodes.forEach(n => { n.setAttribute('data-pt', n.textContent); });
+    const apply = () => {
+      nodes.forEach(n => { n.textContent = this.lang === 'en' ? n.getAttribute('data-en') : n.getAttribute('data-pt'); });
+      btns.forEach(b => { b.textContent = this.lang === 'en' ? 'PT' : 'EN'; });
+      if (this._rotRender) this._rotRender(true);
+      document.querySelectorAll('[data-acc="1"][data-acc-open]').forEach(g => {
+        const b = g.querySelector('[data-acc-body="1"]');
+        if (b) { b.style.height = 'auto'; const h = b.scrollHeight; b.style.height = h + 'px'; }
+      });
+    };
+    btns.forEach(btn => btn.addEventListener('click', () => { this.lang = this.lang === 'pt' ? 'en' : 'pt'; apply(); }));
+  }
+
+  initMenu() {
+    const btn = document.querySelector('[data-menu-toggle="1"]');
+    const overlay = document.querySelector('[data-menu-overlay="1"]');
+    if (!btn || !overlay) return;
+    const open = () => {
+      overlay.style.transform = 'translateY(0)'; overlay.style.opacity = '1'; overlay.style.pointerEvents = 'auto';
+      btn.setAttribute('data-open', '1'); btn.textContent = this.lang === 'en' ? 'Close' : 'Fechar';
+    };
+    const close = () => {
+      overlay.style.transform = 'translateY(-100%)'; overlay.style.opacity = '0'; overlay.style.pointerEvents = 'none';
+      btn.removeAttribute('data-open'); btn.textContent = 'Menu';
+    };
+    btn.addEventListener('click', () => { btn.hasAttribute('data-open') ? close() : open(); });
+    overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setTimeout(close, 60)));
+    this._closeMenu = close;
+  }
+
+  renderVals() {
+    const submitContact = (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const get = (n) => (f.elements[n] && f.elements[n].value || '').trim();
+      const nome = get('nome'), email = get('email'), msg = get('mensagem');
+      const subject = encodeURIComponent('Contato pelo site — ' + (nome || 'sem nome'));
+      const body = encodeURIComponent((msg || '') + '\n\n— ' + nome + '\n' + email);
+      window.location.href = 'mailto:rodrigoanselmodasilva@gmail.com?subject=' + subject + '&body=' + body;
+    };
+    return { submitContact };
+  }
+}
+</script>
+</body>
+</html>
