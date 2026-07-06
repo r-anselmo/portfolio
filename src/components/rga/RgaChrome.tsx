@@ -17,12 +17,16 @@ export function useRgaNavigate(): (run: () => void) => void {
 
 export function RgaChrome({
   wipeLabel,
+  skipIntroWipe,
   children,
 }: {
   wipeLabel: string;
+  skipIntroWipe?: boolean;
   children: ReactNode;
 }) {
-  const { wipeRef, navigateWithWipe } = usePageWipe();
+  const { wipeRef, navigateWithWipe } = usePageWipe({
+    skipIntro: skipIntroWipe,
+  });
   const cursorRef = useCustomCursor();
   const scrollPct = useScrollProgress();
   const contextValue = useMemo(
