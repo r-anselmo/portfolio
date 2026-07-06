@@ -6,6 +6,9 @@ const en: Dictionary = {
     description:
       "Product and design strategist. Building systems, products and ideas at the intersection of strategy, narrative and design.",
   },
+  common: {
+    backToTop: "Back to top",
+  },
   topMeta: {
     archive: "Archive · MMXXVI",
   },
