@@ -113,6 +113,41 @@ either the original single-link markup (no `prev`) or the two-column grid
 for the previous link mirrors the existing next-link handler, just
 targeting `prev.slug`.
 
+## 8. Back-to-top button (added after initial approval)
+
+All pages under `/$lang` (home and case detail) are long single-scroll
+pages with no way to jump back to the top other than manual scrolling.
+Add a floating "back to top" button, visible at all viewport widths
+(mobile and desktop), not just mobile.
+
+**Behavior:**
+- Hidden by default (page at/near the top).
+- Appears once the user has scrolled down roughly 1.5–2 viewport heights
+  (`window.scrollY > window.innerHeight * 1.5`), so it shows up after
+  genuinely leaving the hero/cover area rather than reacting to a single
+  small scroll — this is more reliable across devices than counting
+  discrete scroll/wheel events, since one "scroll" can be 20px or 2000px
+  depending on input device.
+- Clicking it smooth-scrolls to the top of the page
+  (`window.scrollTo({ top: 0, behavior: "smooth" })`).
+- Fades/slides in and out (matching the site's existing transition
+  conventions — opacity + small translate, ~300-400ms ease) rather than
+  popping in abruptly.
+
+**Placement:** fixed, bottom-right corner, small circular button, offset
+from the edge and respecting `env(safe-area-inset-bottom)` /
+`env(safe-area-inset-right)` for notched phones. Styled with the site's
+navy/blood tokens (`bg-rga-navy` circle, `text-rga-cream` arrow, hover/
+active state toward `text-rga-blood`), consistent with the rest of the
+redesign — not the old bronze/ivory palette used by the now-removed
+`MobileNav`.
+
+**Scope:** rendered globally for every page under `/$lang` (home +
+case detail), the same place `MobileNav` used to be rendered
+(`src/routes/$lang/route.tsx`), as a new standalone component
+`src/components/BackToTop.tsx`. Not mobile-only — visible and functional
+at both mobile and desktop widths.
+
 ## Out of scope
 
 - No changes to `Process.tsx` / `useHorizontalScroll.ts` (already correctly
