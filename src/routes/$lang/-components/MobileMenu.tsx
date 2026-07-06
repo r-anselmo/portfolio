@@ -20,6 +20,7 @@ export function MobileMenu({
 }) {
   return (
     <div
+      id="mobile-menu"
       className="fixed inset-0 z-[95] flex flex-col justify-center bg-rga-navy text-rga-cream sm:hidden"
       style={{
         padding: "110px clamp(24px,7vw,48px) 56px",

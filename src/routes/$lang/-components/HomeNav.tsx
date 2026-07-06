@@ -53,6 +53,8 @@ export function HomeNav({
             type="button"
             data-cursor-link="1"
             onClick={onMenuToggle}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             className="text-[12px] uppercase tracking-[0.18em] text-rga-cream sm:hidden"
           >
             {menuOpen ? t.homeNav.menuClose : t.homeNav.menuOpen}
