@@ -174,12 +174,23 @@ case detail page; the same underlying code/background combination exists
 on the home page too.
 
 Fix: drop the blend-mode trick (unpredictable, was the source of the bug)
-in favor of a static scrim: a `pointer-events-none`, `aria-hidden` gradient
-div (`bg-gradient-to-b from-black/55 via-black/20 to-transparent`,
-~160px tall) placed behind the header's content within the same fixed
-header element, `text-rga-cream` kept as a plain (non-blended) color. This
-guarantees legibility regardless of what's scrolled behind the header, on
-both `HomeNav` and the case detail `TopBar`.
+in favor of a static scrim: a `pointer-events-none`, `aria-hidden` div
+placed behind the header's content within the same fixed header element,
+`text-rga-cream` kept as a plain (non-blended) color.
+
+**Revised after verification:** an initial version used a ~160px
+fade-gradient (`bg-gradient-to-b from-black/55 via-black/20 to-transparent`).
+A real headless-browser screenshot (via `playwright-core` against the
+locally cached Chromium binary) showed this wasn't enough — scrolled past
+the very top of the page, header text became nearly illegible over
+ordinary light body-text sections, since the fade only darkened the top
+~160px meaningfully and did nothing for content further down. Replaced
+with a solid `bg-rga-navy/80 backdrop-blur-md` bar sized to the header's
+own rendered height (`inset-0` instead of a fixed `h-[160px]`), which
+blurs and darkens whatever is scrolled behind it consistently at any
+scroll position. Re-verified via screenshot at scroll positions 0 and
+1400 on both `HomeNav` and the case detail `TopBar` — legible in both
+cases, including over the dark `Manifesto` section.
 
 ## Out of scope
 
