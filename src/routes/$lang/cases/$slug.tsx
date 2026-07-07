@@ -579,7 +579,7 @@ function CaseNavLink({
       </div>
       <div className="flex flex-wrap items-baseline gap-4">
         <h3
-          className="m-0 font-rga-display font-semibold text-rga-cream transition-colors duration-[400ms] ease-out group-hover:text-rga-blood"
+          className="m-0 break-words font-rga-display font-semibold text-rga-cream transition-colors duration-[400ms] ease-out group-hover:text-rga-blood"
           style={{
             fontSize: "clamp(26px,3.4vw,44px)",
             lineHeight: 1,
@@ -612,7 +612,7 @@ function CaseNavLink({
         );
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 sm:gap-6">
         {isPrev ? (
           <>
             {arrow}
