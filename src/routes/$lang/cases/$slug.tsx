@@ -529,7 +529,7 @@ function CaseNavStrip({
   }
 
   return (
-    <div className="grid grid-cols-1 divide-y divide-rga-cream/[14%] bg-rga-navy sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+    <div className="grid grid-cols-2 divide-x divide-rga-cream/[14%] bg-rga-navy">
       <CaseNavLink
         lang={lang}
         target={prev}
@@ -566,7 +566,7 @@ function CaseNavLink({
       className={`flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isPrev ? "group-hover:-translate-x-3" : "group-hover:translate-x-3"
       }`}
-      style={{ fontSize: "clamp(26px,3.4vw,44px)" }}
+      style={{ fontSize: "clamp(18px,3.4vw,44px)" }}
     >
       {isPrev ? "←" : "→"}
     </span>
@@ -600,7 +600,7 @@ function CaseNavLink({
       href={`${import.meta.env.BASE_URL}${lang}/cases/${target.slug}`}
       data-cursor-link="1"
       className="group block bg-rga-navy text-rga-cream no-underline"
-      style={{ padding: "clamp(28px,5vh,48px) clamp(16px,4vw,40px)" }}
+      style={{ padding: "clamp(20px,5vh,48px) clamp(12px,4vw,40px)" }}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
@@ -612,7 +612,7 @@ function CaseNavLink({
         );
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-6">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3">
         {isPrev ? (
           <>
             {arrow}
