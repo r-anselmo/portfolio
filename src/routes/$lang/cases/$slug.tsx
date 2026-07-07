@@ -144,10 +144,11 @@ function TopBar({
   const router = useRouter();
 
   return (
-    <header
-      className="fixed left-0 right-0 top-0 z-[100]"
-      style={{ mixBlendMode: "difference" }}
-    >
+    <header className="fixed left-0 right-0 top-0 z-[100]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[160px] bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+      />
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
         <a
           href={`${import.meta.env.BASE_URL}${lang}#projects`}
