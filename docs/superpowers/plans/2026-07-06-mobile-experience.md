@@ -1017,6 +1017,215 @@ tokens, smooth-scrolls to top on click."
 
 ---
 
+### Task 13: Make the case nav strip always side-by-side (not stacked on mobile)
+
+**Files:**
+- Modify: `src/routes/$lang/cases/$slug.tsx` (`CaseNavStrip` and
+  `CaseNavLink` functions, added in Task 9)
+
+- [ ] **Step 1: Make the grid unconditionally 2-column**
+
+Find:
+
+```tsx
+    <div className="grid grid-cols-1 divide-y divide-rga-cream/[14%] bg-rga-navy sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+```
+
+Replace with:
+
+```tsx
+    <div className="grid grid-cols-2 divide-x divide-rga-cream/[14%] bg-rga-navy">
+```
+
+- [ ] **Step 2: Shrink `CaseNavLink`'s padding and arrow size for the compact 2-up layout**
+
+Find:
+
+```tsx
+  const arrow = (
+    <span
+      className={`flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isPrev ? "group-hover:-translate-x-3" : "group-hover:translate-x-3"
+      }`}
+      style={{ fontSize: "clamp(26px,3.4vw,44px)" }}
+    >
+      {isPrev ? "←" : "→"}
+    </span>
+  );
+```
+
+Change the arrow's `fontSize` to a smaller mobile floor:
+
+```tsx
+  const arrow = (
+    <span
+      className={`flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isPrev ? "group-hover:-translate-x-3" : "group-hover:translate-x-3"
+      }`}
+      style={{ fontSize: "clamp(18px,3.4vw,44px)" }}
+    >
+      {isPrev ? "←" : "→"}
+    </span>
+  );
+```
+
+Then find the outer `<a>`'s padding and the inner row's gap:
+
+```tsx
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-6">
+```
+
+and
+
+```tsx
+      style={{ padding: "clamp(28px,5vh,48px) clamp(16px,4vw,40px)" }}
+```
+
+Change to:
+
+```tsx
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3">
+```
+
+and
+
+```tsx
+      style={{ padding: "clamp(20px,5vh,48px) clamp(12px,4vw,40px)" }}
+```
+
+(These two changes appear once each inside `CaseNavLink` — apply both.)
+
+- [ ] **Step 3: Type-check and lint**
+
+```bash
+npx tsc --noEmit && npm run lint
+```
+
+Expected: no NEW errors (there is a known pre-existing, unrelated tsc error
+in `src/components/LanguageSwitcher.tsx:30` — ignore it).
+
+- [ ] **Step 4: Manual check in browser**
+
+At a narrow mobile width (375px and 320px), open a case detail page that
+has a previous case (not the first one in the list). Confirm "Case
+anterior" and "Próximo case" now render side-by-side as two columns
+(not stacked), separated by a vertical divider, and both titles/arrows
+are visible without horizontal overflow or clipping. Long titles may wrap
+to 2 lines within their own column — that's expected, not a bug. At a
+desktop width (1440px), confirm the two columns still look correct (just
+with tighter internal spacing than before, from the smaller `gap-3` and
+padding floors).
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add src/routes/\$lang/cases/\$slug.tsx
+git commit -m "fix: keep case nav prev/next side-by-side at all widths
+
+Live testing showed the approved stacked-on-mobile layout wasn't what was
+wanted — both links should always share the same row, even on narrow
+phones. Shrunk padding/arrow-size floors so both compact columns fit."
+```
+
+---
+
+### Task 14: Fix header legibility over light sections
+
+**Files:**
+- Modify: `src/routes/$lang/-components/HomeNav.tsx`
+- Modify: `src/routes/$lang/cases/$slug.tsx` (the `TopBar` function)
+
+Both headers use `style={{ mixBlendMode: "difference" }}` so the same
+`text-rga-cream` text adapts over both dark and light page sections. Over
+the light `bg-rga-cream-light` sections directly under both headers (
+`Hero` on home, `Cover` on the case detail page), the difference blend of
+two similar light colors produces low-contrast, hard-to-read text. The
+fix replaces the blend-mode trick with a static gradient scrim behind the
+header content, so text stays reliably legible regardless of what's
+behind it.
+
+- [ ] **Step 1: Fix `HomeNav.tsx`**
+
+Find:
+
+```tsx
+    <header
+      className="fixed left-0 right-0 top-0 z-[100]"
+      style={{ mixBlendMode: "difference" }}
+    >
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
+```
+
+Replace with:
+
+```tsx
+    <header className="fixed left-0 right-0 top-0 z-[100]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[160px] bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+      />
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
+```
+
+- [ ] **Step 2: Fix `TopBar` in `cases/$slug.tsx`**
+
+Find:
+
+```tsx
+    <header
+      className="fixed left-0 right-0 top-0 z-[100]"
+      style={{ mixBlendMode: "difference" }}
+    >
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
+```
+
+Replace with:
+
+```tsx
+    <header className="fixed left-0 right-0 top-0 z-[100]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[160px] bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+      />
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
+```
+
+- [ ] **Step 3: Type-check and lint**
+
+```bash
+npx tsc --noEmit && npm run lint
+```
+
+Expected: no NEW errors (ignore the known pre-existing, unrelated tsc
+error in `src/components/LanguageSwitcher.tsx:30`).
+
+- [ ] **Step 4: Manual check in browser**
+
+Open the home page — confirm the header ("Rodrigo Anselmo", nav links,
+language switcher, hamburger on mobile) is clearly legible over the Hero
+section's light background, with a subtle dark gradient visible at the
+very top of the page behind it. Scroll down past a dark section (e.g.
+Manifesto) and confirm the header still reads fine there too (now a plain
+cream color instead of a blend effect — should look like a normal fixed
+header, not broken). Repeat on a case detail page: confirm the back link,
+case counter (desktop only), and language switcher are all clearly
+legible over the `Cover` section's light background.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add src/routes/\$lang/-components/HomeNav.tsx src/routes/\$lang/cases/\$slug.tsx
+git commit -m "fix: replace mix-blend-mode header trick with a gradient scrim
+
+mixBlendMode:difference produced illegible low-contrast text wherever the
+header sat directly over the light bg-rga-cream-light sections (Hero,
+Cover) on both the home and case detail pages. A static dark-to-transparent
+scrim behind the header guarantees legibility regardless of what's
+scrolled underneath, on both pages."
+```
+
+---
+
 ### Task 12: Full manual regression pass
 
 **Files:** none (verification only)
@@ -1050,6 +1259,11 @@ width, go through this checklist on the home page and a case detail page:
 - [ ] Scrolling down ~1.5 viewport heights on any page fades in a
       bottom-right circular back-to-top button; clicking it smooth-scrolls
       to the top and it fades back out (Task 11)
+- [ ] On a case page after the first, "Case anterior" and "Próximo case"
+      render side-by-side (not stacked) even at 320-375px widths (Task 13)
+- [ ] The home page header and the case detail `TopBar` are both clearly
+      legible over their light-background sections, with a visible dark
+      gradient scrim at the top of the page (Task 14)
 
 - [ ] **Step 3: Walk through language switching**
 

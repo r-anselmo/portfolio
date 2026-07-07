@@ -148,6 +148,39 @@ case detail), the same place `MobileNav` used to be rendered
 `src/components/BackToTop.tsx`. Not mobile-only — visible and functional
 at both mobile and desktop widths.
 
+## 9. Fixes found during live testing (added after implementation)
+
+### 9.1 Case nav strip: always side-by-side, not stacked on mobile
+
+Section 7's approved design stacked "previous"/"next" vertically below the
+`sm:` breakpoint (640px). After seeing it live on a phone, the user wants
+them on the same line at all widths, including narrow phones (~375px).
+`CaseNavStrip`'s grid becomes unconditionally 2-column
+(`grid-cols-2 divide-x`, no `sm:` prefix), and `CaseNavLink`'s padding/
+arrow sizing shrink their mobile floors so both columns' title + arrow fit
+side-by-side at typical phone widths. Titles may wrap to 2 lines within
+their own column if long — no truncation/ellipsis added, out of scope.
+
+### 9.2 Header legibility over light sections
+
+`HomeNav` and the case detail page's `TopBar` both use
+`style={{ mixBlendMode: "difference" }}` on the fixed header so the same
+`text-rga-cream` text stays visible over both dark and light section
+backgrounds without JS scroll-tracking. In practice, over the light
+`bg-rga-cream-light` sections directly under both headers (`Hero` on home,
+`Cover` on case pages), the difference blend of two similar light colors
+produces low-contrast, hard-to-read text — confirmed via screenshot on the
+case detail page; the same underlying code/background combination exists
+on the home page too.
+
+Fix: drop the blend-mode trick (unpredictable, was the source of the bug)
+in favor of a static scrim: a `pointer-events-none`, `aria-hidden` gradient
+div (`bg-gradient-to-b from-black/55 via-black/20 to-transparent`,
+~160px tall) placed behind the header's content within the same fixed
+header element, `text-rga-cream` kept as a plain (non-blended) color. This
+guarantees legibility regardless of what's scrolled behind the header, on
+both `HomeNav` and the case detail `TopBar`.
+
 ## Out of scope
 
 - No changes to `Process.tsx` / `useHorizontalScroll.ts` (already correctly
