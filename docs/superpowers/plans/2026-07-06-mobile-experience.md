@@ -1224,6 +1224,50 @@ scrim behind the header guarantees legibility regardless of what's
 scrolled underneath, on both pages."
 ```
 
+- [ ] **Step 6: Verified insufficient — strengthened to a solid blurred bar**
+
+A real headless-browser screenshot (via `playwright-core` + the locally
+cached Chromium binary, no additional install needed) taken while
+scrolled to y=1400 on a case detail page showed the `h-[160px]`
+fade-gradient scrim wasn't enough: header text over ordinary light
+body-text sections further down the page was nearly illegible (the fade
+only substantially darkens the first ~160px near page-top). In both
+`HomeNav.tsx` and `TopBar` (`cases/$slug.tsx`), change the scrim div from:
+
+```tsx
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[160px] bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+      />
+```
+
+to:
+
+```tsx
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-rga-navy/80 backdrop-blur-md"
+      />
+```
+
+Re-verify with a screenshot at scroll positions 0 and ~1400 on both pages
+— confirm legible in both cases, including over the dark `Manifesto`
+section on the home page. Commit:
+
+```bash
+git add src/routes/\$lang/-components/HomeNav.tsx src/routes/\$lang/cases/\$slug.tsx
+git commit -m "fix: strengthen header scrim to a solid blurred bar
+
+Code review + a real headless-browser screenshot confirmed the initial
+160px fade-gradient scrim wasn't enough: scrolled past the top, header
+text became nearly illegible over ordinary light body-text sections
+(the fade only helped near the very top of the page). Replaced it with
+a solid bg-rga-navy/80 + backdrop-blur-md bar sized to the header's own
+height (inset-0), which stays legible over any content at any scroll
+position, verified via screenshot at scroll=0 and scroll=1400 on both
+the home and case detail pages."
+```
+
 ---
 
 ### Task 12: Full manual regression pass
