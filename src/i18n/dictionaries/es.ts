@@ -6,6 +6,9 @@ const es: Dictionary = {
     description:
       "Estratega de producto y diseño. Construyo sistemas, productos e ideas en la intersección de estrategia, narrativa y diseño.",
   },
+  common: {
+    backToTop: "Volver arriba",
+  },
   topMeta: {
     archive: "Archivo · MMXXVI",
   },
@@ -124,6 +127,7 @@ const es: Dictionary = {
     ctaEmail: "Enviar correo",
     ctaWhatsapp: "WhatsApp",
     nextCaseLabel: "Próximo caso",
+    prevCaseLabel: "Caso anterior",
     footerLine: "Growth Designer · Florianópolis, Brasil · 2025",
   },
   homeNav: {

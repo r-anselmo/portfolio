@@ -6,6 +6,9 @@ const en: Dictionary = {
     description:
       "Product and design strategist. Building systems, products and ideas at the intersection of strategy, narrative and design.",
   },
+  common: {
+    backToTop: "Back to top",
+  },
   topMeta: {
     archive: "Archive · MMXXVI",
   },
@@ -124,6 +127,7 @@ const en: Dictionary = {
     ctaEmail: "Send an email",
     ctaWhatsapp: "WhatsApp",
     nextCaseLabel: "Next case",
+    prevCaseLabel: "Previous case",
     footerLine: "Growth Designer · Florianópolis, Brazil · 2025",
   },
   homeNav: {

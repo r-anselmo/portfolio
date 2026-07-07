@@ -15,6 +15,9 @@ export interface Dictionary {
     title: string;
     description: string;
   };
+  common: {
+    backToTop: string;
+  };
   topMeta: {
     archive: string; // "Arquivo · MMXXVI" or "Archive · MMXXVI"
   };
@@ -84,6 +87,7 @@ export interface Dictionary {
     ctaEmail: string;
     ctaWhatsapp: string;
     nextCaseLabel: string;
+    prevCaseLabel: string;
     footerLine: string;
   };
   homeNav: {
