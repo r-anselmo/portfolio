@@ -90,6 +90,7 @@ function CasePage() {
 
   const localizedCases = cases.map((x) => localizeCase(x, locale));
   const idx = localizedCases.findIndex((x) => x.slug === c.slug);
+  const prev = idx > 0 ? localizedCases[idx - 1] : undefined;
   const next = localizedCases[(idx + 1) % localizedCases.length];
 
   return (
@@ -113,7 +114,13 @@ function CasePage() {
           <ResultMetrics metrics={c.resultMetrics} />
         )}
         <Cta t={t} />
-        <NextCaseStrip lang={lang} next={next} label={t.case.nextCaseLabel} />
+        <CaseNavStrip
+          lang={lang}
+          prev={prev}
+          next={next}
+          prevLabel={t.case.prevCaseLabel}
+          nextLabel={t.case.nextCaseLabel}
+        />
         <PageFooter t={t} lang={lang} />
       </div>
     </RgaChrome>
@@ -137,10 +144,11 @@ function TopBar({
   const router = useRouter();
 
   return (
-    <header
-      className="fixed left-0 right-0 top-0 z-[100]"
-      style={{ mixBlendMode: "difference" }}
-    >
+    <header className="fixed left-0 right-0 top-0 z-[100]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-rga-navy/80 backdrop-blur-md"
+      />
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 py-[22px] sm:px-6 md:px-10">
         <a
           href={`${import.meta.env.BASE_URL}${lang}#projects`}
@@ -164,7 +172,7 @@ function TopBar({
           </span>
         </a>
         <div className="flex items-center gap-6">
-          <span className="tabular-nums text-[11px] uppercase tracking-[0.16em] text-rga-cream opacity-60">
+          <span className="hidden tabular-nums text-[11px] uppercase tracking-[0.16em] text-rga-cream opacity-60 sm:inline">
             {t.case.caseLabel} {String(index + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
@@ -497,62 +505,126 @@ function Cta({ t }: { t: Dictionary }) {
   );
 }
 
-function NextCaseStrip({
+function CaseNavStrip({
   lang,
+  prev,
   next,
-  label,
+  prevLabel,
+  nextLabel,
 }: {
   lang: string;
+  prev?: CaseData;
   next: CaseData;
+  prevLabel: string;
+  nextLabel: string;
+}) {
+  if (!prev) {
+    return (
+      <CaseNavLink
+        lang={lang}
+        target={next}
+        label={nextLabel}
+        direction="next"
+      />
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-2 divide-x divide-rga-cream/[14%] bg-rga-navy">
+      <CaseNavLink
+        lang={lang}
+        target={prev}
+        label={prevLabel}
+        direction="prev"
+      />
+      <CaseNavLink
+        lang={lang}
+        target={next}
+        label={nextLabel}
+        direction="next"
+      />
+    </div>
+  );
+}
+
+function CaseNavLink({
+  lang,
+  target,
+  label,
+  direction,
+}: {
+  lang: string;
+  target: CaseData;
   label: string;
+  direction: "prev" | "next";
 }) {
   const navigateWithWipe = useRgaNavigate();
   const router = useRouter();
+  const isPrev = direction === "prev";
+
+  const arrow = (
+    <span
+      className={`flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        isPrev ? "group-hover:-translate-x-3" : "group-hover:translate-x-3"
+      }`}
+      style={{ fontSize: "clamp(18px,3.4vw,44px)" }}
+    >
+      {isPrev ? "←" : "→"}
+    </span>
+  );
+
+  const text = (
+    <div>
+      <div className="mb-2.5 text-[11px] uppercase tracking-[0.2em] text-rga-cream opacity-50">
+        {label}
+      </div>
+      <div className="flex flex-wrap items-baseline gap-4">
+        <h3
+          className="m-0 break-words font-rga-display font-semibold text-rga-cream transition-colors duration-[400ms] ease-out group-hover:text-rga-blood"
+          style={{
+            fontSize: "clamp(26px,3.4vw,44px)",
+            lineHeight: 1,
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {target.title}
+        </h3>
+        <span className="text-[12px] uppercase tracking-[0.14em] text-rga-text-muted">
+          {target.roles.join(" · ")}
+        </span>
+      </div>
+    </div>
+  );
 
   return (
     <a
-      href={`${import.meta.env.BASE_URL}${lang}/cases/${next.slug}`}
+      href={`${import.meta.env.BASE_URL}${lang}/cases/${target.slug}`}
       data-cursor-link="1"
       className="group block bg-rga-navy text-rga-cream no-underline"
-      style={{ padding: "clamp(28px,5vh,48px) clamp(16px,4vw,40px)" }}
+      style={{ padding: "clamp(20px,5vh,48px) clamp(12px,4vw,40px)" }}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         navigateWithWipe(() =>
           router.navigate({
             to: "/$lang/cases/$slug",
-            params: { lang, slug: next.slug },
+            params: { lang, slug: target.slug },
           }),
         );
       }}
     >
-      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-6">
-        <div>
-          <div className="mb-2.5 text-[11px] uppercase tracking-[0.2em] text-rga-cream opacity-50">
-            {label}
-          </div>
-          <div className="flex flex-wrap items-baseline gap-4">
-            <h3
-              className="m-0 font-rga-display font-semibold text-rga-cream transition-colors duration-[400ms] ease-out group-hover:text-rga-blood"
-              style={{
-                fontSize: "clamp(26px,3.4vw,44px)",
-                lineHeight: 1,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              {next.title}
-            </h3>
-            <span className="text-[12px] uppercase tracking-[0.14em] text-rga-text-muted">
-              {next.roles.join(" · ")}
-            </span>
-          </div>
-        </div>
-        <span
-          className="flex-shrink-0 text-rga-blood transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3"
-          style={{ fontSize: "clamp(26px,3.4vw,44px)" }}
-        >
-          →
-        </span>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 sm:gap-6">
+        {isPrev ? (
+          <>
+            {arrow}
+            {text}
+          </>
+        ) : (
+          <>
+            {text}
+            {arrow}
+          </>
+        )}
       </div>
     </a>
   );

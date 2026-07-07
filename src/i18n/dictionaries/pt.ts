@@ -6,6 +6,9 @@ const pt: Dictionary = {
     description:
       "Estrategista de produto e design. Construo sistemas, produtos e ideias na interseção entre estratégia, narrativa e design.",
   },
+  common: {
+    backToTop: "Voltar ao topo",
+  },
   topMeta: {
     archive: "Arquivo · MMXXVI",
   },
@@ -124,6 +127,7 @@ const pt: Dictionary = {
     ctaEmail: "Enviar e-mail",
     ctaWhatsapp: "WhatsApp",
     nextCaseLabel: "Próximo case",
+    prevCaseLabel: "Case anterior",
     footerLine: "Growth Designer · Florianópolis, Brasil · 2025",
   },
   homeNav: {

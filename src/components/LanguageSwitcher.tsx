@@ -28,7 +28,7 @@ export function LanguageSwitcher({
           <Link
             to="."
             params={(p) => ({ ...p, lang })}
-            className={lang === locale ? activeClassName : inactiveClassName}
+            className={`p-1 -m-1 ${lang === locale ? activeClassName : inactiveClassName}`}
             aria-current={lang === locale ? "true" : undefined}
           >
             {LOCALE_LABELS[lang as Locale]}
