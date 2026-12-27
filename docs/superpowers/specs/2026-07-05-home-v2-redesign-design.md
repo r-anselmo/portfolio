@@ -17,10 +17,10 @@ mouse-parallax backgrounds, hover-following case preview, mobile menu overlay, c
 
 ## Decisions already made with the user
 
-- **Case list**: the prototype names 3 cases (Cliente, EMS, MoodBe); EMS and MoodBe don't exist
+- **Case list**: the prototype names 3 cases (Licitacoes, EMS, MoodBe); EMS and MoodBe don't exist
   in this site's data at all, and the site's other 3 real cases (georgiapro, aion-solution,
   eadtech) aren't in the prototype. Resolved: use the 4 real existing cases from
-  `src/data/cases`, in their existing order (georgiapro, cliente, aion-solution, eadtech), with
+  `src/data/cases`, in their existing order (georgiapro, licitacoes, aion-solution, eadtech), with
   no invented content. All 4 already have `cover.png` in `public/cases/<slug>/`, reused
   directly for the hover-following preview panel.
 - **Pacing**: build this as one spec and one implementation plan, executed in one session —

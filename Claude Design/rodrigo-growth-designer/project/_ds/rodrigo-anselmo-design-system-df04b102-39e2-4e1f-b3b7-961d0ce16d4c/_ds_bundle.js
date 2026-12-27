@@ -527,8 +527,8 @@ try { (() => {
 // CaseStudy — detail view opened from the Work grid.
 const DS_CASE = window.RodrigoAnselmoDesignSystem_df04b1;
 const CASE_DETAIL = {
-  cliente: {
-    client: 'Cliente',
+  licitacoes: {
+    client: 'Licitacoes',
     tag: 'Setor público',
     urgent: false,
     title: 'Burocracia tem UX. E a maioria é péssima.',
@@ -1063,8 +1063,8 @@ try { (() => {
 // Work — case study grid on cream-light. Clicking a card opens the case.
 const DS_WORK = window.RodrigoAnselmoDesignSystem_df04b1;
 const CASES = [{
-  id: 'cliente',
-  client: 'Cliente',
+  id: 'licitacoes',
+  client: 'Licitacoes',
   tag: 'Setor público',
   title: 'Burocracia tem UX. E a maioria é péssima.',
   summary: 'Redesenho do sistema de licitações + área logada com recomendação personalizada de editais.',
@@ -1214,7 +1214,7 @@ const POSTS = [{
   mode: 'cream',
   label: 'Receipts',
   headline: 'Burocracia tem UX. E a maioria é péssima.',
-  subhead: 'Cliente — descoberta transformada em produto.'
+  subhead: 'Licitacoes — descoberta transformada em produto.'
 }, {
   mode: 'navy',
   label: 'Positioning',
