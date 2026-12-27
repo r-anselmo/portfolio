@@ -10,7 +10,7 @@ export { localizeCase } from "./localize";
 import georgiapro from "./georgiapro";
 import plataformaDeLicitacoes from "./cliente-licitacoes";
 import aionSolution from "./aion-solution";
-import sebrae from "./sebrae";
+import eadtech from "./eadtech";
 
 import type { LocalizedCaseData } from "./types";
 
@@ -18,5 +18,5 @@ export const cases: LocalizedCaseData[] = [
   georgiapro,
   plataformaDeLicitacoes,
   aionSolution,
-  sebrae,
+  eadtech,
 ];

@@ -1,27 +1,27 @@
 import type { LocalizedCaseData } from "./types";
 
-const sebrae: LocalizedCaseData = {
-  slug: "sebrae",
+const eadtech: LocalizedCaseData = {
+  slug: "eadtech",
   n: "04",
   cover: "cover.png",
-  client: "EaD Tech & Sebrae",
+  client: "EaD Tech",
   tools: ["Figma", "Hotjar"],
   year: "2024",
   roles: ["UX/UI Design"],
-  title: { pt: "Sebrae", en: "Sebrae", es: "Sebrae" },
+  title: { pt: "EaD Tech", en: "EaD Tech", es: "EaD Tech" },
   summary: {
-    pt: "Transformando uma LMS em LXP para aumentar retenção e engajamento na plataforma do Sebrae.",
-    en: "Transforming an LMS into an LXP to increase retention and engagement on the Sebrae platform.",
-    es: "Transformando un LMS en LXP para aumentar la retención y el engagement en la plataforma del Sebrae.",
+    pt: "Transformando uma LMS em LXP para aumentar retenção e engajamento na plataforma da EaD Tech.",
+    en: "Transforming an LMS into an LXP to increase retention and engagement on the EaD Tech platform.",
+    es: "Transformando un LMS en LXP para aumentar la retención y el engagement en la plataforma de EaD Tech.",
   },
   sections: [
     {
       title: { pt: "O Desafio", en: "The Challenge", es: "El Desafío" },
       subtitle: { pt: "Transformar uma LMS em uma plataforma de experiência de aprendizado", en: "Transforming an LMS into a learning experience platform", es: "Transformar un LMS en una plataforma de experiencia de aprendizaje" },
       body: {
-        pt: "O desafio era reimaginar completamente a experiência de consumo de cursos online da plataforma da EAD Tech, tendo o Sebrae como principal cliente. O objetivo de negócio era claro: aumentar o tempo de retenção dentro da plataforma. A solicitação inicial envolvia três grandes frentes — reconstruir a jornada de estudos, elevar a interface visual para um padrão mais atual e investir em gamificação para aumentar recorrência. Mas o projeto rapidamente se mostrou muito maior do que um redesign visual.",
-        en: "The challenge was to completely reimagine the online course experience on the EAD Tech platform, with Sebrae as its main client. The business goal was clear: increase retention time within the platform. The initial brief covered three major areas — rebuilding the study journey, elevating the visual interface to a more current standard, and investing in gamification to drive recurrence. But the project quickly revealed itself to be much larger than a visual redesign.",
-        es: "El desafío era reimaginar por completo la experiencia de consumo de cursos online de la plataforma de EAD Tech, con Sebrae como principal cliente. El objetivo de negocio era claro: aumentar el tiempo de retención dentro de la plataforma. La solicitud inicial abarcaba tres grandes frentes: reconstruir la jornada de estudios, elevar la interfaz visual a un estándar más actual e invertir en gamificación para aumentar la recurrencia. Pero el proyecto rápidamente se reveló mucho mayor que un rediseño visual.",
+        pt: "O desafio era reimaginar completamente a experiência de consumo de cursos online da plataforma da EaD Tech, tendo um grande cliente institucional como principal conta. O objetivo de negócio era claro: aumentar o tempo de retenção dentro da plataforma. A solicitação inicial envolvia três grandes frentes — reconstruir a jornada de estudos, elevar a interface visual para um padrão mais atual e investir em gamificação para aumentar recorrência. Mas o projeto rapidamente se mostrou muito maior do que um redesign visual.",
+        en: "The challenge was to completely reimagine the online course experience on the EaD Tech platform, with a large institutional client as its main account. The business goal was clear: increase retention time within the platform. The initial brief covered three major areas — rebuilding the study journey, elevating the visual interface to a more current standard, and investing in gamification to drive recurrence. But the project quickly revealed itself to be much larger than a visual redesign.",
+        es: "El desafío era reimaginar por completo la experiencia de consumo de cursos online de la plataforma de EaD Tech, con un gran cliente institucional como cuenta principal. El objetivo de negocio era claro: aumentar el tiempo de retención dentro de la plataforma. La solicitud inicial abarcaba tres grandes frentes: reconstruir la jornada de estudios, elevar la interfaz visual a un estándar más actual e invertir en gamificación para aumentar la recurrencia. Pero el proyecto rápidamente se reveló mucho mayor que un rediseño visual.",
       },
     },
     {
@@ -63,12 +63,12 @@ const sebrae: LocalizedCaseData = {
     {
       title: { pt: "O Resultado", en: "The Outcome", es: "El Resultado" },
       body: {
-        pt: "Esse projeto para o Sebrae foi mais do que uma evolução de interface — foi a construção de uma experiência orientada a comportamento, engajamento e crescimento contínuo. Ao integrar personalização, senso de pertencimento e mecânicas de progressão, conseguimos transformar a jornada de aprendizado em algo mais relevante, dinâmico e alinhado aos objetivos do usuário e do negócio. O resultado é uma plataforma mais viva, que não apenas entrega conteúdo, mas estimula ação, recorrência e evolução constante.",
-        en: "This project for Sebrae was more than an interface evolution — it was the construction of an experience driven by behavior, engagement, and continuous growth. By integrating personalization, a sense of belonging, and progression mechanics, we transformed the learning journey into something more relevant, dynamic, and aligned with both user and business goals. The result is a more alive platform — one that does not just deliver content, but stimulates action, recurrence, and constant evolution.",
-        es: "Este proyecto para Sebrae fue más que una evolución de interfaz — fue la construcción de una experiencia orientada al comportamiento, el engagement y el crecimiento continuo. Al integrar personalización, sentido de pertenencia y mecánicas de progresión, logramos transformar la jornada de aprendizaje en algo más relevante, dinámico y alineado con los objetivos del usuario y del negocio. El resultado es una plataforma más viva, que no solo entrega contenido, sino que estimula la acción, la recurrencia y la evolución constante.",
+        pt: "Esse projeto para a EaD Tech foi mais do que uma evolução de interface — foi a construção de uma experiência orientada a comportamento, engajamento e crescimento contínuo. Ao integrar personalização, senso de pertencimento e mecânicas de progressão, conseguimos transformar a jornada de aprendizado em algo mais relevante, dinâmico e alinhado aos objetivos do usuário e do negócio. O resultado é uma plataforma mais viva, que não apenas entrega conteúdo, mas estimula ação, recorrência e evolução constante.",
+        en: "This project for EaD Tech was more than an interface evolution — it was the construction of an experience driven by behavior, engagement, and continuous growth. By integrating personalization, a sense of belonging, and progression mechanics, we transformed the learning journey into something more relevant, dynamic, and aligned with both user and business goals. The result is a more alive platform — one that does not just deliver content, but stimulates action, recurrence, and constant evolution.",
+        es: "Este proyecto para EaD Tech fue más que una evolución de interfaz — fue la construcción de una experiencia orientada al comportamiento, el engagement y el crecimiento continuo. Al integrar personalización, sentido de pertenencia y mecánicas de progresión, logramos transformar la jornada de aprendizaje en algo más relevante, dinámico y alineado con los objetivos del usuario y del negocio. El resultado es una plataforma más viva, que no solo entrega contenido, sino que estimula la acción, la recurrencia y la evolución constante.",
       },
     },
   ],
 };
 
-export default sebrae;
+export default eadtech;
