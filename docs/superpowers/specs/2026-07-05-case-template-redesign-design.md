@@ -7,7 +7,7 @@ Claude Design ("Rodrigo Anselmo — Design System", palette "Marinho & Sangue" /
 The handoff bundle lives at `Claude Design/rodrigo-growth-designer/` in the repo root and
 contains, among other files, `Case Template.dc.html` — an HTML/CSS/JS prototype of the
 case-study detail page — plus the design system's tokens, component specs, and a filled
-reference example (`Case Cliente.dc.html`).
+reference example (`Case Licitacoes.dc.html`).
 
 The goal, stated by the user, is to apply the new layout **exactly** as designed. This is
 not a light reskin: colors, type, spacing, motion, and page structure all change.
@@ -132,11 +132,11 @@ Section-for-section port of `Case Template.dc.html`, mapped onto existing data:
 | Next case strip | existing prev/next logic from current `CaseFooter` |
 | Footer | static, new i18n keys |
 
-**Important correction from the initial pass**: only the Cliente case data actually uses the
+**Important correction from the initial pass**: only the Licitacoes case data actually uses the
 template's Missão/Insight/Desafios/Solução/Resultado beat names. GeorgiaPro, Sebrae, and Aion
 Solution each use a different, free-form set of section titles and counts (e.g. "O Desafio" →
 3 custom-named sections → "O Resultado"/"O Impacto"), and none of the 5 cases currently
-populate `section.image`. A fixed 5-slot positional mapping would only work for Cliente and
+populate `section.image`. A fixed 5-slot positional mapping would only work for Licitacoes and
 silently mis-render the other four.
 
 So narrative sections are rendered **generically**: loop over `c.sections` (whatever its
@@ -145,8 +145,8 @@ every named beat — 2px blood left border, Cormorant Garamond H2 title, optiona
 caps subtitle line, DM Sans body paragraph, optional full-bleed image below if
 `section.image` is set. This reproduces the template's visual treatment exactly for however
 many sections a given case has, without requiring the other four cases' content to be
-rewritten to fit Cliente's specific 5-beat structure. The "image duo" (two side-by-side images)
-and multi-image choreography in the raw prototype's Cliente-shaped content is a one-off flourish
+rewritten to fit Licitacoes's specific 5-beat structure. The "image duo" (two side-by-side images)
+and multi-image choreography in the raw prototype's Licitacoes-shaped content is a one-off flourish
 this generic loop doesn't attempt to reproduce (no case currently has more than zero images
 per section) — a `section.images?: string[]` extension is easy to add later if/when real
 imagery is authored per case.

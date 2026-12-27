@@ -217,7 +217,7 @@ export type {
 export { localizeCase } from "./localize";
 
 import georgiapro from "./georgiapro";
-import plataformaDeLicitacoes from "./cliente-licitacoes";
+import plataformaDeLicitacoes from "./licitacoes";
 import aionSolution from "./aion-solution";
 import sebrae from "./sebrae";
 
@@ -1554,7 +1554,7 @@ Expected: exit 0.
 - [ ] **Step 4: Manual smoke test**
 
 Run: `npm run dev`
-Visit `http://localhost:5173/portfolio/pt/cases/cliente` (adjust port/base path if the terminal
+Visit `http://localhost:5173/portfolio/pt/cases/licitacoes` (adjust port/base path if the terminal
 output differs) and confirm the page renders without console errors: navy meta bar, cream
 narrative sections with blood accent borders, next-case strip at the bottom, custom cursor
 follows the mouse, and the page wipes on load.
@@ -1585,7 +1585,7 @@ Expected: exit 0, `dist/` produced with no errors.
 - [ ] **Step 3: Manual QA across all cases and locales**
 
 Run: `npm run preview` and visit each of:
-- `/portfolio/pt/cases/georgiapro`, `/portfolio/pt/cases/cliente`, `/portfolio/pt/cases/aion-solution`, `/portfolio/pt/cases/sebrae`
+- `/portfolio/pt/cases/georgiapro`, `/portfolio/pt/cases/licitacoes`, `/portfolio/pt/cases/aion-solution`, `/portfolio/pt/cases/sebrae`
 - Same 4 slugs under `/portfolio/en/...` and `/portfolio/es/...`
 
 For each, confirm: cover title/summary render, meta bar shows Client/Role/Year (Platform
