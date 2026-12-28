@@ -102,19 +102,23 @@
   overflow: hidden;
   view-transition-name: case;
 }
+/* As telas aparecem inteiras: a do meio em destaque no celular, lado a lado no desktop. */
 .st .panel.is-phones {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(16px, 4vw, 56px);
-  height: clamp(440px, 52vw, 720px);
-  padding-top: clamp(40px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  gap: 24px 16px;
+  padding: 40px 24px;
 }
 .st .is-phones .ho {
-  flex: none;
-  width: clamp(224px, 23vw, 320px);
-  margin-top: calc(var(--k) * clamp(24px, 4vw, 64px));
-  transform: translateY(calc((1 - var(--p)) * (40px + var(--k) * 90px)));
+  width: 100%;
+  max-width: 200px;
+  transform: translateY(calc((1 - var(--p)) * (24px + var(--k) * 48px)));
+}
+.st .is-phones .ho.lead {
+  grid-column: 1 / -1;
+  order: -1;
+  max-width: 232px;
 }
 .st .panel.is-wide {
   padding: clamp(24px, 6vw, 96px) clamp(16px, 8vw, 136px);
@@ -375,7 +379,7 @@
   max-width: 420px;
 }
 .st .figs.square figure {
-  max-width: 560px !important;
+  max-width: 560px;
 }
 .st .figs.small figcaption {
   text-align: center;
@@ -515,6 +519,20 @@
   }
 }
 @media (min-width: 768px) {
+  .st .panel.is-phones {
+    display: flex;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 56px);
+    padding: clamp(40px, 5vw, 72px) 24px;
+  }
+  .st .is-phones .ho,
+  .st .is-phones .ho.lead {
+    order: var(--o);
+    flex: none;
+    /* Cabe inteira na janela, qualquer que seja a altura dela. */
+    width: clamp(168px, min(23vw, 36svh), 320px);
+    max-width: none;
+  }
   .st .under,
   .st .full {
     display: none;

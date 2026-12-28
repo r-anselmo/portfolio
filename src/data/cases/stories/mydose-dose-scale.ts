@@ -178,11 +178,7 @@ const story: CaseStory = {
             body: [
               "Ela escreve “um carrossel para sexta sobre colesterol” e o Dose entende o formato e o dia. Cada post guarda a própria conversa: dias depois, basta tocar nele no calendário e pedir a mudança ali mesmo.",
             ],
-            why: "Pedir em uma frase é mais natural do que aprender um sistema novo.",
-            trade: {
-              label: "Ficou de fora",
-              text: "Pedir só dentro de um dia do calendário. Quem tem a ideia antes da data não teria onde começar.",
-            },
+            why: "Pedir em uma frase é mais natural do que aprender um sistema novo. E quem tem a ideia antes da data já pode começar.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -194,13 +190,10 @@ const story: CaseStory = {
           {
             title: "O exemplo vem antes da página em branco",
             body: [
+              "Antes, os times de marketing e vendas tinham criado templates para ganhar qualidade e velocidade. Com o tempo, eles viraram um emaranhado de regras fixas no código. As peças saíam todas parecidas e longe do que a pessoa tinha pedido.",
               "Muita gente não sabe o que pedir. O Início passou a mostrar exemplos por profissão, e “Quero um assim” abre a conversa com aquela referência.",
             ],
             why: "Reconhecer algo de que gosta é mais fácil do que descrever do zero.",
-            trade: {
-              label: "Ficou de fora",
-              text: "O modelo de preencher campos, que deixaria todo mundo com o mesmo post.",
-            },
             figures: [
               {
                 screen: "vitrine",
@@ -219,11 +212,7 @@ const story: CaseStory = {
             body: [
               "As sugestões viraram uma pilha: para a direita aprova, para a esquerda recusa, para cima guarda. A peça ocupa a tela e a próxima aparece atrás.",
             ],
-            why: "É uma escolha rápida, feita com uma mão, entre dois pacientes.",
-            trade: {
-              label: "Ficou de fora",
-              text: "A minha primeira versão, em lista, com filtros e contador. Ela transformava as sugestões em uma fila para zerar.",
-            },
+            why: "É uma escolha rápida, feita com uma mão, entre dois pacientes. Uma peça por vez não vira uma fila para zerar.",
             figures: [
               {
                 screen: "pilha",
@@ -238,10 +227,6 @@ const story: CaseStory = {
               "Hoje dá para navegar pelo produto e fazer o primeiro pedido sem conta. O cadastro aparece no momento em que o Dose vai começar a criar, e o pedido segue sozinho depois dele.",
             ],
             why: "O valor vem antes do compromisso.",
-            trade: {
-              label: "Ficou para depois",
-              text: "Mostrar o plano do post, em texto, antes do cadastro. Estava no protótipo, mas exigia rodar IA para visitantes, com custo sem teto.",
-            },
             figures: [
               {
                 screen: "nova-conta",
@@ -437,11 +422,7 @@ const story: CaseStory = {
             body: [
               "She writes “a carousel for Friday about cholesterol” and Dose understands the format and the day. Each post keeps its own conversation: days later, she just taps it on the calendar and asks for the change right there.",
             ],
-            why: "Asking in one sentence is more natural than learning a new system.",
-            trade: {
-              label: "Left out",
-              text: "Asking only from inside a calendar day. Anyone with an idea before a date would have nowhere to start.",
-            },
+            why: "Asking in one sentence is more natural than learning a new system. And anyone with an idea before a date can already start.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -453,13 +434,10 @@ const story: CaseStory = {
           {
             title: "The example comes before the blank page",
             body: [
+              "Before, the marketing and sales teams had created templates to gain quality and speed. Over time, they became a tangle of hardcoded rules. Every piece came out looking alike and far from what the person had asked for.",
               "Many people don't know what to ask for. The home screen now shows examples by profession, and “I want one like this” opens the conversation with that reference.",
             ],
             why: "Recognizing something you like is easier than describing it from scratch.",
-            trade: {
-              label: "Left out",
-              text: "The fill-in-the-fields template, which would leave everyone with the same post.",
-            },
             figures: [
               {
                 screen: "vitrine",
@@ -478,11 +456,7 @@ const story: CaseStory = {
             body: [
               "Suggestions became a stack: right approves, left rejects, up saves for later. The piece fills the screen and the next one shows behind it.",
             ],
-            why: "It is a quick choice, made with one hand, between two patients.",
-            trade: {
-              label: "Left out",
-              text: "My first version, a list with filters and a counter. It turned suggestions into a queue to clear.",
-            },
+            why: "It is a quick choice, made with one hand, between two patients. One piece at a time never becomes a queue to clear.",
             figures: [
               {
                 screen: "pilha",
@@ -497,10 +471,6 @@ const story: CaseStory = {
               "Today people can browse the product and make their first request without an account. Sign-up appears when Dose is about to start creating, and the request carries on by itself afterwards.",
             ],
             why: "Value comes before commitment.",
-            trade: {
-              label: "Left for later",
-              text: "Showing the post plan, in text, before sign-up. It was in the prototype, but it meant running AI for visitors, with no cost ceiling.",
-            },
             figures: [
               {
                 screen: "nova-conta",
@@ -695,11 +665,7 @@ const story: CaseStory = {
             body: [
               "Ella escribe “un carrusel para el viernes sobre colesterol” y Dose entiende el formato y el día. Cada publicación guarda su propia conversación: días después, basta tocarla en el calendario y pedir el cambio ahí mismo.",
             ],
-            why: "Pedir en una frase es más natural que aprender un sistema nuevo.",
-            trade: {
-              label: "Quedó fuera",
-              text: "Pedir solo dentro de un día del calendario. Quien tiene la idea antes que la fecha no tendría dónde empezar.",
-            },
+            why: "Pedir en una frase es más natural que aprender un sistema nuevo. Y quien tiene la idea antes que la fecha ya puede empezar.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -712,13 +678,10 @@ const story: CaseStory = {
           {
             title: "El ejemplo viene antes de la página en blanco",
             body: [
+              "Antes, los equipos de marketing y ventas habían creado plantillas para ganar calidad y velocidad. Con el tiempo, se volvieron una maraña de reglas fijas en el código. Todas las piezas salían parecidas y lejos de lo que la persona había pedido.",
               "Mucha gente no sabe qué pedir. El Inicio pasó a mostrar ejemplos por profesión, y “Quiero uno así” abre la conversación con esa referencia.",
             ],
             why: "Reconocer algo que gusta es más fácil que describirlo desde cero.",
-            trade: {
-              label: "Quedó fuera",
-              text: "La plantilla de rellenar campos, que dejaría a todo el mundo con la misma publicación.",
-            },
             figures: [
               {
                 screen: "vitrine",
@@ -737,11 +700,7 @@ const story: CaseStory = {
             body: [
               "Las sugerencias se volvieron una pila: a la derecha aprueba, a la izquierda rechaza, hacia arriba guarda. La pieza ocupa la pantalla y la siguiente aparece detrás.",
             ],
-            why: "Es una elección rápida, hecha con una mano, entre dos pacientes.",
-            trade: {
-              label: "Quedó fuera",
-              text: "Mi primera versión, en lista, con filtros y contador. Convertía las sugerencias en una cola por vaciar.",
-            },
+            why: "Es una elección rápida, hecha con una mano, entre dos pacientes. Una pieza por vez no se vuelve una cola por vaciar.",
             figures: [
               {
                 screen: "pilha",
@@ -756,10 +715,6 @@ const story: CaseStory = {
               "Hoy se puede navegar por el producto y hacer el primer pedido sin cuenta. El registro aparece cuando Dose va a empezar a crear, y el pedido sigue solo después.",
             ],
             why: "El valor viene antes que el compromiso.",
-            trade: {
-              label: "Quedó para después",
-              text: "Mostrar el plan de la publicación, en texto, antes del registro. Estaba en el prototipo, pero exigía ejecutar IA para visitantes, con un costo sin techo.",
-            },
             figures: [
               {
                 screen: "nova-conta",

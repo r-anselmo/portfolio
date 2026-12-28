@@ -136,13 +136,9 @@ const story: CaseStory = {
           {
             title: "Primeiro olhar, depois convidar",
             body: [
-              "Antes, logo após o cadastro, uma janela pedia para escolher entre achar ou criar um encontro. Agora a pessoa entra direto nos convites perto dela. A localização, que era opcional, é pedida cedo.",
+              "Antes, logo após o cadastro, uma janela pedia para escolher entre achar ou criar um encontro, e travava quem só queria conhecer o app. Agora a pessoa entra direto nos convites perto dela. A localização, que era opcional, é pedida cedo.",
             ],
             why: "Ninguém sabe que convite quer fazer antes de ver alguns. E um convite em outra cidade não serve.",
-            trade: {
-              label: "Ficou de fora",
-              text: "A escolha obrigatória na entrada. Ela apresentava as duas funções de uma vez e travava quem só queria conhecer.",
-            },
             figures: [
               {
                 screen: "encontros",
@@ -353,13 +349,9 @@ const story: CaseStory = {
           {
             title: "Browse first, invite later",
             body: [
-              "Before, right after sign-up, a window asked people to choose between finding or creating a date. Now they go straight to invitations nearby. Location, once optional, is asked for early.",
+              "Before, right after sign-up, a window asked people to choose between finding or creating a date, which blocked anyone who just wanted to look around. Now they go straight to invitations nearby. Location, once optional, is asked for early.",
             ],
             why: "Nobody knows what invitation to make before seeing a few. And an invitation in another city is no use.",
-            trade: {
-              label: "What stayed out",
-              text: "The mandatory choice at the start. It introduced both features at once and blocked those who just wanted to look around.",
-            },
             figures: [
               {
                 screen: "encontros",
@@ -570,13 +562,9 @@ const story: CaseStory = {
           {
             title: "Primero mirar, después invitar",
             body: [
-              "Antes, justo después del registro, una ventana pedía elegir entre encontrar o crear una cita. Ahora la persona entra directo a las invitaciones cercanas. La ubicación, que era opcional, se pide temprano.",
+              "Antes, justo después del registro, una ventana pedía elegir entre encontrar o crear una cita, y frenaba a quien solo quería conocer la app. Ahora la persona entra directo a las invitaciones cercanas. La ubicación, que era opcional, se pide temprano.",
             ],
             why: "Nadie sabe qué invitación quiere hacer antes de ver algunas. Y una invitación en otra ciudad no sirve.",
-            trade: {
-              label: "Lo que quedó fuera",
-              text: "La elección obligatoria al entrar. Presentaba las dos funciones a la vez y frenaba a quien solo quería conocer.",
-            },
             figures: [
               {
                 screen: "encontros",
