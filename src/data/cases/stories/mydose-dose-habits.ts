@@ -239,11 +239,7 @@ const story: CaseStory = {
               "O profissional grava a consulta de dentro do atendimento, ao iniciar ou a qualquer momento, pela mesma barra que tem salvar e finalizar. Antes, confirma que o paciente autorizou.",
               "Depois, a transcrição aparece separada por falante e com o tempo de cada fala, ao lado dos documentos que a IA escreve a partir dela: anamnese, evolução, atestado, encaminhamento. O texto pode ir para um campo do prontuário, e um selo lembra que ele precisa de revisão.",
             ],
-            why: "Ouvir e digitar ao mesmo tempo piora os dois. A gravação já existia, solta do prontuário, e no teste interno as duas telas disputavam espaço. Com o time de desenvolvimento, ela virou parte do atendimento.",
-            trade: {
-              label: "Ficou de fora",
-              text: "Deixar a IA preencher e assinar direto. Pouparia mais tempo, mas a responsabilidade pelo registro é de quem atende.",
-            },
+            why: "Ouvir e digitar ao mesmo tempo piora os dois. A gravação já existia, solta do prontuário, e no teste interno as duas telas disputavam espaço. Com o time de desenvolvimento, ela virou parte do atendimento. A IA adianta a escrita, e quem atende revisa e assina.",
             figures: [
               {
                 screen: "transcricao",
@@ -258,11 +254,7 @@ const story: CaseStory = {
             body: [
               "O registro nasce como texto livre. Viram campo as informações que o sistema usa: alergias e medicações, que geram alerta, e medidas, que viram gráfico. Quem prefere um roteiro parte de um modelo da própria área.",
             ],
-            why: "Cada profissional conta a consulta do próprio jeito. O formulário longo ficava vazio.",
-            trade: {
-              label: "Ficou de fora",
-              text: "O índice SOAP, padrão em livros de medicina. Eu cheguei a desenhar com ele e tirei: a maioria dos médicos da plataforma não trabalha assim.",
-            },
+            why: "Cada profissional conta a consulta do próprio jeito, e o formulário longo ficava vazio. A maioria dos médicos da plataforma também não segue o SOAP, o roteiro padrão dos livros de medicina. O registro precisava caber na rotina deles.",
             figures: [
               {
                 screen: "modelo",
@@ -276,11 +268,7 @@ const story: CaseStory = {
             body: [
               "Existe um prontuário só, com dois estados: leitura e edição. Durante a consulta, uma barra acompanha o profissional por todo o produto. Ele abre um exame antigo ou a agenda e volta para onde estava.",
             ],
-            why: "A consulta não é linear, e quem atende precisa consultar o passado enquanto escreve o presente.",
-            trade: {
-              label: "Ficou de fora",
-              text: "Prender a pessoa na tela até ela finalizar. Protegia o registro e atrapalhava o atendimento.",
-            },
+            why: "A consulta não é linear, e quem atende precisa consultar o passado enquanto escreve o presente. A barra mantém o registro à mão sem prender a pessoa em uma tela.",
             figures: [
               {
                 screen: "gravar",
@@ -550,11 +538,7 @@ const story: CaseStory = {
               "The professional records from inside the appointment, at the start or at any moment, using the same bar that holds save and complete. Before that, they confirm the patient has agreed.",
               "Afterwards, the transcript appears split by speaker, with the time of each line, next to the documents AI writes from it: intake, progress notes, medical certificate, referral. The text can go into a field of the record, and a label reminds that it needs review.",
             ],
-            why: "Listening and typing at the same time makes both worse. Recording already existed, detached from the record, and in our internal test the two screens competed for space. With the engineering team, it became part of the appointment.",
-            trade: {
-              label: "What stayed out",
-              text: "Letting AI fill in and sign on its own. It would save more time, but responsibility for the record belongs to the clinician.",
-            },
+            why: "Listening and typing at the same time makes both worse. Recording already existed, detached from the record, and in our internal test the two screens competed for space. With the engineering team, it became part of the appointment. AI gets the writing started, and the clinician reviews and signs.",
             figures: [
               {
                 screen: "transcricao",
@@ -569,11 +553,7 @@ const story: CaseStory = {
             body: [
               "The record starts as free text. Information the system uses becomes a field: allergies and medications, which trigger alerts, and measurements, which become charts. Those who prefer a script start from a template for their specialty.",
             ],
-            why: "Each professional tells the story of an appointment their own way. The long form stayed empty.",
-            trade: {
-              label: "What stayed out",
-              text: "The SOAP index, a textbook standard in medicine. I designed with it and took it out: most doctors on the platform don't work that way.",
-            },
+            why: "Each professional tells the story of an appointment their own way, and the long form stayed empty. Most doctors on the platform don't follow SOAP, the textbook script, either. The record had to fit their routine.",
             figures: [
               {
                 screen: "modelo",
@@ -587,11 +567,7 @@ const story: CaseStory = {
             body: [
               "There is a single record with two states: reading and editing. During the appointment, a bar follows the professional across the product. They can open an old exam or the calendar and return to where they were.",
             ],
-            why: "Appointments aren't linear, and clinicians need to check the past while writing the present.",
-            trade: {
-              label: "What stayed out",
-              text: "Locking the person on the screen until they finished. It protected the record and disrupted the appointment.",
-            },
+            why: "Appointments aren't linear, and clinicians need to check the past while writing the present. The bar keeps the record at hand without locking anyone to one screen.",
             figures: [
               {
                 screen: "gravar",
@@ -860,11 +836,7 @@ const story: CaseStory = {
               "El profesional graba desde la propia atención, al iniciar o en cualquier momento, con la misma barra que tiene guardar y finalizar. Antes, confirma que el paciente lo autorizó.",
               "Después, la transcripción aparece separada por hablante y con el tiempo de cada intervención, al lado de los documentos que la IA escribe a partir de ella: anamnesis, evolución, certificado, derivación. El texto puede ir a un campo de la historia, y una etiqueta recuerda que necesita revisión.",
             ],
-            why: "Escuchar y escribir al mismo tiempo empeora las dos cosas. La grabación ya existía, separada de la historia, y en la prueba interna las dos pantallas se disputaban el espacio. Con el equipo de desarrollo, pasó a ser parte de la atención.",
-            trade: {
-              label: "Lo que quedó fuera",
-              text: "Dejar que la IA complete y firme sola. Ahorraría más tiempo, pero la responsabilidad por el registro es de quien atiende.",
-            },
+            why: "Escuchar y escribir al mismo tiempo empeora las dos cosas. La grabación ya existía, separada de la historia, y en la prueba interna las dos pantallas se disputaban el espacio. Con el equipo de desarrollo, pasó a ser parte de la atención. La IA adelanta la escritura, y quien atiende revisa y firma.",
             figures: [
               {
                 screen: "transcricao",
@@ -879,11 +851,7 @@ const story: CaseStory = {
             body: [
               "El registro nace como texto libre. Se vuelve campo la información que el sistema usa: alergias y medicaciones, que generan alertas, y medidas, que se vuelven gráficos. Quien prefiere un guion parte de un modelo de su propia área.",
             ],
-            why: "Cada profesional cuenta la consulta a su manera. El formulario largo quedaba vacío.",
-            trade: {
-              label: "Lo que quedó fuera",
-              text: "El índice SOAP, estándar en los libros de medicina. Llegué a diseñar con él y lo quité: la mayoría de los médicos de la plataforma no trabaja así.",
-            },
+            why: "Cada profesional cuenta la consulta a su manera, y el formulario largo quedaba vacío. La mayoría de los médicos de la plataforma tampoco sigue el SOAP, el guion estándar de los libros de medicina. El registro tenía que caber en su rutina.",
             figures: [
               {
                 screen: "modelo",
@@ -897,11 +865,7 @@ const story: CaseStory = {
             body: [
               "Existe una sola historia clínica, con dos estados: lectura y edición. Durante la consulta, una barra acompaña al profesional por todo el producto. Abre un examen antiguo o la agenda y vuelve a donde estaba.",
             ],
-            why: "La consulta no es lineal, y quien atiende necesita mirar el pasado mientras escribe el presente.",
-            trade: {
-              label: "Lo que quedó fuera",
-              text: "Retener a la persona en la pantalla hasta finalizar. Protegía el registro y estorbaba la atención.",
-            },
+            why: "La consulta no es lineal, y quien atiende necesita mirar el pasado mientras escribe el presente. La barra mantiene el registro a mano sin retener a la persona en una pantalla.",
             figures: [
               {
                 screen: "gravar",

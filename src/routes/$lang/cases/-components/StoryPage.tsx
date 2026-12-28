@@ -288,11 +288,8 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
             {(wideHero ? c.hero.slice(0, 1) : c.hero).map((figure, i) => (
               <div
                 key={figure.screen}
-                className="ho"
-                style={css({
-                  "--k": i === 1 ? 0 : 1,
-                  order: figure.screen === "exemplo" ? 1 : i,
-                })}
+                className={`ho ${c.hero.length === 3 && i === 1 ? "lead" : ""}`}
+                style={css({ "--k": i === 1 ? 0 : 1, "--o": i })}
               >
                 <Screen story={story} figure={figure} eager />
               </div>

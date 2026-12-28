@@ -47,7 +47,7 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
         if (b.bottom > 0 && b.top < h)
           panel.style.setProperty(
             "--p",
-            clamp((h - b.top) / (h + b.height * 0.4)).toFixed(3),
+            clamp((h - b.top) / Math.min(b.height, h)).toFixed(3),
           );
       }
       if (big) {
