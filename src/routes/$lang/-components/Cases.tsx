@@ -8,6 +8,8 @@ import {
 } from "motion/react";
 import { Reveal, Eyebrow, useRgaNavigate } from "@/components/rga";
 import { cases, localizeCase } from "@/data/cases";
+import { homeCases } from "@/data/cases/home";
+import { stories } from "@/data/cases/stories";
 import type { Dictionary } from "@/i18n/types";
 import type { Locale } from "@/i18n/config";
 
@@ -20,8 +22,23 @@ export function Cases({
   locale: Locale;
   lang: string;
 }) {
-  const localizedCases = cases.map((c) => localizeCase(c, locale));
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const covers = [
+    ...stories.flatMap((s) =>
+      s.cover
+        ? [
+            {
+              slug: s.slug,
+              cover: s.cover,
+              title: s.content[locale].product,
+            },
+          ]
+        : [],
+    ),
+    ...cases
+      .filter((c) => !stories.some((s) => s.slug === c.slug))
+      .map((c) => localizeCase(c, locale)),
+  ];
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const navigateWithWipe = useRgaNavigate();
   const router = useRouter();
 
@@ -29,7 +46,7 @@ export function Cases({
   const y = useMotionValue(0);
   const springX = useSpring(x, { damping: 24, stiffness: 220 });
   const springY = useSpring(y, { damping: 24, stiffness: 220 });
-  const transform = useMotionTemplate`translate(${springX}px, ${springY}px) translate(-50%, -50%) scale(${hoveredIndex !== null ? 1 : 0.92})`;
+  const transform = useMotionTemplate`translate(${springX}px, ${springY}px) translate(-50%, -50%) scale(${hoveredSlug !== null ? 1 : 0.92})`;
 
   useEffect(() => {
     const fine = window.matchMedia(
@@ -70,66 +87,93 @@ export function Cases({
         </div>
 
         <div>
-          {localizedCases.map((c, i) => (
-            <Link
-              key={c.slug}
-              to="/$lang/cases/$slug"
-              params={{ lang, slug: c.slug }}
-              data-cursor-link="1"
-              className="grid items-center gap-4 border-t py-6 no-underline last:border-b md:gap-12 md:py-10"
-              style={{
-                gridTemplateColumns: "64px 1fr auto 44px",
-                borderColor: "#D4CFC6",
-                color: "inherit",
-                opacity: hoveredIndex === null || hoveredIndex === i ? 1 : 0.35,
-                paddingLeft: hoveredIndex === i ? 18 : 0,
-                transition:
-                  "opacity 400ms ease, padding-left 500ms cubic-bezier(0.16,1,0.3,1)",
-              }}
-              onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
-                  return;
-                e.preventDefault();
-                navigateWithWipe(() =>
-                  router.navigate({
-                    to: "/$lang/cases/$slug",
-                    params: { lang, slug: c.slug },
-                  }),
-                );
-              }}
-            >
-              <span className="tabular-nums text-[13px] tracking-[0.12em] text-rga-text-muted">
-                {c.n}
-              </span>
-              <span
-                className="font-rga-display font-medium"
-                style={{
-                  fontSize: "clamp(30px,4.6vw,64px)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.01em",
-                  color: hoveredIndex === i ? "#B8220E" : undefined,
-                  transition: "color 400ms ease",
+          {homeCases.map((c, i) => {
+            const { slug } = c;
+            const content = (
+              <>
+                <span className="tabular-nums text-[13px] tracking-[0.12em] text-rga-text-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0">
+                  <span
+                    className="block font-rga-display font-medium"
+                    style={{
+                      fontSize: "clamp(28px,3.8vw,54px)",
+                      lineHeight: 1.05,
+                      letterSpacing: "-0.01em",
+                      color:
+                        hoveredSlug && hoveredSlug === slug
+                          ? "#B8220E"
+                          : undefined,
+                      transition: "color 400ms ease",
+                    }}
+                  >
+                    {c.title}
+                  </span>
+                  <span
+                    className="mt-2 block max-w-[60ch] text-rga-navy-mid"
+                    style={{
+                      fontSize: "clamp(15px,1.3vw,18px)",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {c.line[locale]}
+                  </span>
+                  {!slug && (
+                    <span className="mt-3 block text-[12px] uppercase tracking-[0.14em] text-rga-text-muted">
+                      {t.casesV2.soon}
+                    </span>
+                  )}
+                </span>
+              </>
+            );
+            const rowClass =
+              "grid grid-cols-[32px_1fr_24px] items-start gap-3 border-t border-rga-border py-6 text-inherit no-underline last:border-b md:grid-cols-[64px_1fr_44px] md:gap-12 md:py-9";
+
+            if (!slug) {
+              return (
+                <div key={c.title} className={rowClass}>
+                  {content}
+                </div>
+              );
+            }
+
+            const hovered = hoveredSlug === slug;
+            return (
+              <Link
+                key={c.title}
+                to="/$lang/cases/$slug"
+                params={{ lang, slug }}
+                data-cursor-link="1"
+                className={rowClass}
+                onMouseEnter={() => setHoveredSlug(slug)}
+                onMouseLeave={() => setHoveredSlug(null)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
+                    return;
+                  e.preventDefault();
+                  navigateWithWipe(() =>
+                    router.navigate({
+                      to: "/$lang/cases/$slug",
+                      params: { lang, slug },
+                    }),
+                  );
                 }}
               >
-                {c.title}
-              </span>
-              <span className="hidden text-right text-[12px] uppercase tracking-[0.14em] text-rga-text-muted sm:inline">
-                {c.roles.join(" · ")}
-              </span>
-              <span
-                className="justify-self-end -translate-x-2 text-[20px] text-rga-blood opacity-0 [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100"
-                style={{
-                  opacity: hoveredIndex === i ? 1 : undefined,
-                  transform: hoveredIndex === i ? "translateX(0)" : undefined,
-                  transition: "all 400ms cubic-bezier(0.16,1,0.3,1)",
-                }}
-              >
-                →
-              </span>
-            </Link>
-          ))}
+                {content}
+                <span
+                  aria-hidden="true"
+                  className="justify-self-end text-[20px] text-rga-blood"
+                  style={{
+                    transform: hovered ? "translateX(0)" : "translateX(-8px)",
+                    transition: "transform 400ms cubic-bezier(0.16,1,0.3,1)",
+                  }}
+                >
+                  →
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
@@ -140,11 +184,11 @@ export function Cases({
           width: "clamp(260px,24vw,380px)",
           aspectRatio: "4/3",
           transform,
-          opacity: hoveredIndex !== null ? 1 : 0,
+          opacity: covers.some((c) => c.slug === hoveredSlug) ? 1 : 0,
           transition: "opacity 360ms ease",
         }}
       >
-        {localizedCases.map((c, i) => (
+        {covers.map((c) => (
           <img
             key={c.slug}
             src={`${import.meta.env.BASE_URL}cases/${c.slug}/${c.cover}`}
@@ -152,7 +196,7 @@ export function Cases({
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
             style={{
-              opacity: hoveredIndex === i ? 1 : 0,
+              opacity: hoveredSlug === c.slug ? 1 : 0,
               transition: "opacity 260ms ease",
             }}
           />

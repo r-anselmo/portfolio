@@ -13,8 +13,4 @@ import eadtech from "./eadtech";
 
 import type { LocalizedCaseData } from "./types";
 
-export const cases: LocalizedCaseData[] = [
-  georgiapro,
-  aionSolution,
-  eadtech,
-];
+export const cases: LocalizedCaseData[] = [georgiapro, aionSolution, eadtech];

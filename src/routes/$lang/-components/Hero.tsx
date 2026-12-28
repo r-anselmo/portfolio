@@ -1,9 +1,7 @@
-import { Reveal, Eyebrow, useWordRotator } from "@/components/rga";
+import { Reveal, Eyebrow } from "@/components/rga";
 import type { Dictionary } from "@/i18n/types";
 
 export function Hero({ t }: { t: Dictionary }) {
-  const { word } = useWordRotator(t.heroV2.rotatorWords);
-
   return (
     <section
       id="top"
@@ -22,14 +20,16 @@ export function Hero({ t }: { t: Dictionary }) {
           style={{
             lineHeight: 1.08,
             letterSpacing: "-0.015em",
-            fontSize: "clamp(44px,9vw,150px)",
+            fontSize: "clamp(40px,7.6vw,128px)",
           }}
         >
           <Reveal>
-            <span className="inline-block">{t.heroV2.titlePrefix}</span>
+            <span className="inline-block">{t.heroV2.titlePlain}</span>
           </Reveal>
           <Reveal>
-            <span className="inline-block italic text-rga-blood">{word}</span>
+            <span className="inline-block italic text-rga-blood">
+              {t.heroV2.titleItalic}
+            </span>
           </Reveal>
         </h1>
 

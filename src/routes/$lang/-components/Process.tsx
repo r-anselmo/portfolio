@@ -22,6 +22,12 @@ export function Process({ t }: { t: Dictionary }) {
       >
         {t.process.title}
       </h2>
+      <p
+        className="m-0 mt-6 max-w-[30ch] font-rga-display italic text-rga-cream"
+        style={{ fontSize: "clamp(22px,2.4vw,34px)", lineHeight: 1.25 }}
+      >
+        {t.process.lead}
+      </p>
       <div className="mt-9 flex items-center gap-3.5 text-[12px] uppercase tracking-[0.16em] text-rga-cream opacity-50">
         <span>{t.process.scrollLabel}</span>
         <span style={{ fontSize: 16 }}>→</span>
@@ -61,6 +67,30 @@ export function Process({ t }: { t: Dictionary }) {
     </div>
   ));
 
+  const example = (
+    <aside
+      className="flex-none self-start border-l-2 border-rga-blood"
+      style={{
+        flexBasis: "clamp(300px,40vw,540px)",
+        paddingLeft: "clamp(20px,2vw,32px)",
+        marginTop: isFlat ? 0 : "clamp(100px,22vh,220px)",
+      }}
+    >
+      <div className="mb-5 text-[12px] uppercase tracking-[0.16em] text-rga-cream/70">
+        {t.process.example.label}
+      </div>
+      <p
+        className="m-0 max-w-[30ch] font-rga-display text-rga-cream"
+        style={{ fontSize: "clamp(22px,2.2vw,32px)", lineHeight: 1.3 }}
+      >
+        {t.process.example.body}
+      </p>
+      <p className="m-0 mt-5 max-w-[48ch] text-[14px] leading-[1.6] text-rga-cream/70">
+        {t.process.example.note}
+      </p>
+    </aside>
+  );
+
   if (isFlat) {
     return (
       <section
@@ -71,6 +101,7 @@ export function Process({ t }: { t: Dictionary }) {
         <div className="flex flex-col gap-10 md:gap-16">
           {titlePanel}
           {steps}
+          {example}
         </div>
       </section>
     );
@@ -95,6 +126,7 @@ export function Process({ t }: { t: Dictionary }) {
           >
             {titlePanel}
             {steps}
+            {example}
           </motion.div>
           <div
             className="absolute bottom-10"
