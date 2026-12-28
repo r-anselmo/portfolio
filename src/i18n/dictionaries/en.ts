@@ -2,9 +2,10 @@ import type { Dictionary } from "../types";
 
 const en: Dictionary = {
   meta: {
-    title: "Rodrigo Anselmo — Product & Design Strategist",
+    title:
+      "Rodrigo Anselmo | Product Manager, Product Designer and Growth Designer",
     description:
-      "Product and design strategist. Building systems, products and ideas at the intersection of strategy, narrative and design.",
+      "Everyone has a strategy. I ship it. Growth, product and UX, from problem to execution.",
   },
   common: {
     backToTop: "Back to top",
@@ -73,12 +74,36 @@ const en: Dictionary = {
     title: "More than a process: decisions with consequence.",
     hoverHint: "Hover each stage to reveal",
     nodes: [
-      { id: "research", label: "Research", body: "Inhabit the territory before drawing the map." },
-      { id: "insight", label: "Insight", body: "Compress the noise into a single load-bearing truth." },
-      { id: "strategy", label: "Strategy", body: "Sequence the moves that compound." },
-      { id: "design", label: "Design", body: "Translate intention into form, ritual and constraint." },
-      { id: "execution", label: "Execution", body: "Ship with the discipline of someone who must live with it." },
-      { id: "scale", label: "Scale", body: "Build the structure that lets the system grow without losing its shape." },
+      {
+        id: "research",
+        label: "Research",
+        body: "Inhabit the territory before drawing the map.",
+      },
+      {
+        id: "insight",
+        label: "Insight",
+        body: "Compress the noise into a single load-bearing truth.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        body: "Sequence the moves that compound.",
+      },
+      {
+        id: "design",
+        label: "Design",
+        body: "Translate intention into form, ritual and constraint.",
+      },
+      {
+        id: "execution",
+        label: "Execution",
+        body: "Ship with the discipline of someone who must live with it.",
+      },
+      {
+        id: "scale",
+        label: "Scale",
+        body: "Build the structure that lets the system grow without losing its shape.",
+      },
     ],
   },
   projects: {
@@ -126,6 +151,7 @@ const en: Dictionary = {
     ctaLead: "Tell me what you're building — I reply fast.",
     ctaEmail: "Send an email",
     ctaWhatsapp: "WhatsApp",
+    openImage: "View full size",
     nextCaseLabel: "Next case",
     prevCaseLabel: "Previous case",
     footerLine: "Growth Designer · Florianópolis, Brazil · 2025",
@@ -141,58 +167,63 @@ const en: Dictionary = {
     location: "Florianópolis, Brazil",
   },
   heroV2: {
-    eyebrowGrowth: "Growth Designer",
+    eyebrowGrowth: "Rodrigo Anselmo · Growth Designer",
     eyebrowLawDesign: "· Law + Design",
-    titlePrefix: "Rodrigo Anselmo is a",
-    rotatorWords: ["designer", "strategist", "dreamer", "human"],
-    lead: "Dedicated to crafting strategic solutions where business, narrative and design meet. From the problem to what ships.",
+    titlePlain: "Everyone has a strategy.",
+    titleItalic: "I ship it.",
+    lead: "Dedicated to designing strategic solutions where business, narrative and design meet. From problem to execution.",
     locationLine: "currently in Florianópolis, Brazil",
     scrollCue: "scroll",
   },
   manifesto: {
     eyebrow: "Manifesto",
-    titlePlain: "Truly great work requires",
-    titleItalic: "strategy.",
-    lead: "Without it, the difference between you and everyone else is hard to see.",
-    subtitlePlain: "I'm here to help you",
-    subtitleItalic: "stand out.",
+    titlePlain: "Growth that starts with listening, becomes an experiment and",
+    titleItalic: "ends in results.",
+    lead: "I listen to the people using it, read the data, choose the bet and take it live. What people do with each release shows what comes next.",
   },
   casesV2: {
-    eyebrow: "Selected work",
-    countLabel: "Four / four",
+    eyebrow: "Selected cases",
+    countLabel: "2023 – today",
+    soon: "Case coming soon",
   },
   diferencial: {
-    eyebrow: "The edge",
-    title: "Someone maps it. Someone counts the treasure. Nobody asked the dragon.",
-    body: "Good products are born from the right questions. Direction and speed shouldn't compete. That's the work: using the logic of experimentation, discovery and agile development, backed by AI to move fast without losing the read on behavior and business that decides where to go.",
+    eyebrow: "The difference",
+    title: "From experiment to result, without losing direction.",
+    body: "Good products come from the right questions, and direction and speed shouldn't compete. I use the logic of experimentation, discovery and agile development, supported by AI, to move fast without losing the reading of behavior and business that shows where to go.",
   },
   process: {
     eyebrow: "How I work",
     title: "The Process",
+    lead: "Data shows where. People explain why.",
     scrollLabel: "scroll",
     movementsLabel: "four movements",
     steps: [
       {
         num: "01",
-        title: "The right question",
-        body: "Kick-off with stakeholders, alignment on business goals and definition of success metrics. We map importance vs. feasibility of each opportunity, document assumptions and set scope before any creative decision.",
+        title: "Read the numbers",
+        body: "I start with the North Star and the funnel: acquisition, activation, retention, revenue and referral. Analytics, heatmaps and CRM data show where people move forward, stop or disappear.",
       },
       {
         num: "02",
-        title: "The system behind it",
-        body: "Business and user research in parallel. Interviews, competitive analysis, real requirements — what people say they need, what they actually need, and what they don't know they need. Result: documented direction and validated prioritization.",
+        title: "Understand why",
+        body: "Data points to the place, and conversation explains the reason. I interview, watch real use and look for what people are trying to get done, because they don't always do what they say. Before “can we build it?” comes “should we build it?”.",
       },
       {
         num: "03",
-        title: "What goes live",
-        body: "Information architecture, navigation paths, prototyping and user testing. We validate every flow before launch — because fixing later costs more than testing before.",
+        title: "Bet and test",
+        body: "Every opportunity becomes a hypothesis, with an audience, an expected behavior and a metric. I prioritize by impact, confidence and ease (ICE), and the riskiest assumption goes first. Then I pick the smallest test that answers it: prototype, fake door, MVP or A/B test.",
       },
       {
         num: "04",
-        title: "What grows after",
-        body: "Post-launch is where Growth Design truly begins. Short experimentation cycles with AI, tracking the KPIs defined at kick-off — LTV, CAC, retention, average ticket — and finding new opportunities from real user behavior. What shipped is the starting point, not the destination.",
+        title: "Ship, measure and scale",
+        body: "I design, follow the code and take it to production with the tracking events defined. Activation, retention, LTV, CAC and average order value show what to expand, adjust or switch off. What we learn opens the next cycle.",
       },
     ],
+    example: {
+      label: "In practice · Mercado Farma",
+      body: "The goal was to sell to pharmacies that had never been visited by a sales rep. In the first week, we saw the platform had no sign-up button. No campaign would fix that.",
+      note: "Found in the heuristic review, run in parallel with internal research.",
+    },
   },
   servicos: {
     title: "What I do",
@@ -200,22 +231,26 @@ const en: Dictionary = {
     items: [
       {
         title: "Strategy",
-        body: "Reading the business before the pixel. I map goals, define success metrics and prioritize opportunities by what truly matters — not by what looks urgent. We leave this stage with a direction that holds, before any creative decision.",
-        tags: ["Discovery & Research", "Metrics & Prioritization", "Product Direction"],
+        body: "Reading the business before the pixel. I map goals, define success metrics and prioritize opportunities by importance and feasibility, so the team knows where to put its energy first.",
+        tags: [
+          "Discovery & Research",
+          "Metrics & Prioritization",
+          "Product Direction",
+        ],
       },
       {
         title: "Growth Design",
-        body: "Testing whether the direction is right — in fast cycles, with evidence. I define hypotheses, structure experiments and track the metrics that signal product-market fit: LTV, CAC, retention, average ticket. AI speeds up execution; the judgment on what's worth testing stays human.",
-        tags: ["Experimentation", "Product-Market Fit", "Metrics Optimization"],
+        body: "A steady rhythm of hypotheses, experiments and learning, from acquisition to retention. AI speeds up execution. Judging what is worth testing remains human.",
+        tags: ["Funnel & North Star", "A/B Testing", "Retention & Churn"],
       },
       {
         title: "UX/UI Design",
-        body: "Interfaces designed to move numbers, not just to please. Prototyping, user testing and validation cycles — so speed never costs the read on behavior.",
-        tags: ["Prototyping & Testing", "Interaction Design", "User Validation"],
+        body: "Interfaces that are clear for the people using them and do a job for the business. I prototype, test with users and adjust based on observed behavior.",
+        tags: ["Prototyping & Testing", "Interaction Design", "Accessibility"],
       },
       {
         title: "Product Design",
-        body: "From system to product. Design systems, roadmap, AI products and end-to-end delivery — for teams that need someone who sees the whole product, not just the current screen.",
+        body: "From system to product. Design systems, roadmap, AI products and end-to-end delivery, for teams that need someone who sees the whole product beyond the current screen.",
         tags: ["Design Systems", "AI Products", "Roadmap & Delivery"],
       },
     ],
@@ -223,17 +258,18 @@ const en: Dictionary = {
   sobre: {
     eyebrow: "About",
     paragraphs: [
-      "Most products don't fail for lack of design. They fail because someone made the wrong decision before a single pixel existed — and nobody had the courage to question it.",
-      "I studied law not to practice it, but because I always wanted to understand how systems of power, rules and human behavior intersect. I graduated studying how Algeria mediated the hostage crisis between Iran and the United States — two sides with irreconcilable interests, and someone in the middle finding the only path that worked for both.",
-      "That's exactly what I do in product. Business, user and technology rarely want the same thing. My job is to find where the three meet — before the budget decides for everyone.",
+      "I studied Law because I always wanted to understand how systems of power, rules and human behavior intersect. I graduated studying how Algeria mediated the hostage crisis between Iran and the United States: two sides with irreconcilable interests and someone in the middle finding the only path that worked for both.",
+      "I brought that into product. Business, users and technology rarely want the same thing, and my job is to find where the three meet. From Law, I bring rules, risk and data privacy to the same table as users and business.",
+      "Today I do this at MyDOSE, from research to code in production. The part I like most comes after launch, when people use it in a way nobody predicted and we find out what comes next.",
     ],
-    quote: "I live for the problem no one has solved yet — and for the product that will leave a mark after solving it.",
+    quote:
+      "I live for the curiosity of seeing what people do with the things we put into the world.",
     photoLabel: "Rodrigo Anselmo",
   },
   contatoV2: {
     eyebrow: "Contact",
-    title: "Got a product ready to grow?",
-    lead: "Let's understand what's between it and the next level.",
+    title: "Have a product that wants to grow?",
+    lead: "Tell me where it is now and where you want to take it.",
     formName: "Name",
     formEmail: "Email",
     formMessage: "Message",

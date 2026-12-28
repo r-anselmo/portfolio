@@ -49,11 +49,11 @@ export function Manifesto({ t }: { t: Dictionary }) {
 
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-24 md:items-end">
           <h2
-            className="m-0 max-w-[13ch] font-rga-display font-medium"
+            className="m-0 max-w-[16ch] font-rga-display font-medium"
             style={{
               lineHeight: 1.1,
               letterSpacing: "-0.01em",
-              fontSize: "clamp(34px,5.6vw,86px)",
+              fontSize: "clamp(34px,5vw,76px)",
             }}
           >
             <Reveal>
@@ -67,7 +67,7 @@ export function Manifesto({ t }: { t: Dictionary }) {
           </h2>
 
           <div>
-            <Reveal className="mb-8">
+            <Reveal>
               <p
                 className="m-0 max-w-[34ch] text-rga-cream/[70%]"
                 style={{ fontSize: "clamp(16px,1.5vw,20px)", lineHeight: 1.6 }}
@@ -75,19 +75,6 @@ export function Manifesto({ t }: { t: Dictionary }) {
                 {t.manifesto.lead}
               </p>
             </Reveal>
-            <h3
-              className="m-0 max-w-[16ch] font-rga-display font-medium"
-              style={{ lineHeight: 1.14, fontSize: "clamp(24px,2.8vw,42px)" }}
-            >
-              <Reveal>
-                <span className="inline-block">
-                  {t.manifesto.subtitlePlain}{" "}
-                  <span className="italic text-rga-blood">
-                    {t.manifesto.subtitleItalic}
-                  </span>
-                </span>
-              </Reveal>
-            </h3>
           </div>
         </div>
       </div>

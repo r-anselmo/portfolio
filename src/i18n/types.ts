@@ -86,6 +86,7 @@ export interface Dictionary {
     ctaLead: string;
     ctaEmail: string;
     ctaWhatsapp: string;
+    openImage: string;
     nextCaseLabel: string;
     prevCaseLabel: string;
     footerLine: string;
@@ -103,8 +104,8 @@ export interface Dictionary {
   heroV2: {
     eyebrowGrowth: string;
     eyebrowLawDesign: string;
-    titlePrefix: string;
-    rotatorWords: string[];
+    titlePlain: string;
+    titleItalic: string;
     lead: string;
     locationLine: string;
     scrollCue: string;
@@ -114,12 +115,11 @@ export interface Dictionary {
     titlePlain: string;
     titleItalic: string;
     lead: string;
-    subtitlePlain: string;
-    subtitleItalic: string;
   };
   casesV2: {
     eyebrow: string;
     countLabel: string;
+    soon: string;
   };
   diferencial: {
     eyebrow: string;
@@ -129,9 +129,11 @@ export interface Dictionary {
   process: {
     eyebrow: string;
     title: string;
+    lead: string;
     scrollLabel: string;
     movementsLabel: string;
     steps: { num: string; title: string; body: string }[];
+    example: { label: string; body: string; note: string };
   };
   servicos: {
     title: string;
@@ -160,4 +162,3 @@ export interface Dictionary {
     tagline: string;
   };
 }
-

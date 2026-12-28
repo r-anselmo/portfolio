@@ -1,0 +1,424 @@
+import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { CASE_COLORS } from "@/data/cases/colors";
+import { nextHomeCase } from "@/data/cases/home";
+import type { CaseStory, StoryChange, StoryFigure } from "@/data/cases/stories";
+import type { StoryChart } from "@/data/cases/stories/types";
+import type { Locale } from "@/i18n/config";
+import { useI18n, useLocale } from "@/i18n/context";
+import { homeCopy } from "@/i18n/home";
+import {
+  Arrow,
+  Bar,
+  Languages,
+  Talk,
+  Title,
+  css,
+  useDarkRoot,
+} from "../../-components/parts";
+import { useStoryMotion } from "./useStoryMotion";
+import "../../-components/home.css";
+import "./story.css";
+
+const inkOn = (slug: string) =>
+  slug === "mydose-dose-scale" ? "#fff" : "#0A0A0B";
+
+function frameOf(story: CaseStory, figure: StoryFigure) {
+  return story.screens[figure.screen].frame ?? "phone";
+}
+
+function isWide(story: CaseStory, figure: StoryFigure) {
+  const frame = frameOf(story, figure);
+  return frame === "desktop" || frame === "plain";
+}
+
+function screenUrl(story: CaseStory, figure: StoryFigure) {
+  return `${import.meta.env.BASE_URL}cases/${story.slug}/${story.screens[figure.screen].file}`;
+}
+
+/** A última palavra do título leva a cor, como na home. */
+function split(title: string): [string, string] {
+  const at = title.lastIndexOf(" ");
+  return at < 0 ? ["", title] : [title.slice(0, at), title.slice(at + 1)];
+}
+
+function Screen({
+  story,
+  figure,
+  eager = false,
+}: {
+  story: CaseStory;
+  figure: StoryFigure;
+  eager?: boolean;
+}) {
+  const screen = story.screens[figure.screen];
+  return (
+    <div className={`sc f-${frameOf(story, figure)}`}>
+      <picture>
+        {screen.mobile && (
+          <source
+            media="(max-width: 767px)"
+            srcSet={`${import.meta.env.BASE_URL}cases/${story.slug}/${screen.mobile.file}`}
+            width={screen.mobile.width}
+            height={screen.mobile.height}
+          />
+        )}
+        <img
+          src={screenUrl(story, figure)}
+          width={screen.width}
+          height={screen.height}
+          alt={figure.alt}
+          loading={eager ? "eager" : "lazy"}
+        />
+      </picture>
+    </div>
+  );
+}
+
+/** Tela de computador fica pequena demais no celular: abre a imagem inteira. */
+function OpenImage({
+  story,
+  figure,
+}: {
+  story: CaseStory;
+  figure: StoryFigure;
+}) {
+  const t = useI18n();
+  return (
+    <a
+      className="full"
+      href={screenUrl(story, figure)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${t.case.openImage}: ${figure.caption}`}
+    >
+      {t.case.openImage}
+    </a>
+  );
+}
+
+function Figure({ story, figure }: { story: CaseStory; figure: StoryFigure }) {
+  return (
+    <figure>
+      <Screen story={story} figure={figure} />
+      <figcaption>{figure.caption}</figcaption>
+      {isWide(story, figure) && <OpenImage story={story} figure={figure} />}
+    </figure>
+  );
+}
+
+function Chart({ chart }: { chart: StoryChart }) {
+  const max = Math.max(...chart.bars.map((bar) => bar.value));
+  return (
+    <figure className="chart" data-in>
+      <h3>{chart.title}</h3>
+      <dl>
+        {chart.bars.map((bar, i) => (
+          <div key={bar.label}>
+            <dt>{bar.label}</dt>
+            <dd>{bar.display}</dd>
+            <span
+              aria-hidden="true"
+              style={css({ "--n": i, "--v": bar.value / max })}
+            />
+          </div>
+        ))}
+      </dl>
+      <figcaption>{chart.note}</figcaption>
+    </figure>
+  );
+}
+
+function Change({
+  story,
+  change,
+  index,
+  whyLabel,
+}: {
+  story: CaseStory;
+  change: StoryChange;
+  index: number;
+  whyLabel: string;
+}) {
+  const wide = change.figures.some((figure) => isWide(story, figure));
+  const stacked = wide || change.figures.length === 0;
+  const cards = change.figures.some((f) => frameOf(story, f) === "card");
+  // Uma imagem larga com um cartão: lado a lado no desktop.
+  const mixed = wide && cards && change.figures.length === 2;
+  const squarish = change.figures.every((figure) => {
+    const { width, height } = story.screens[figure.screen];
+    return width / height > 0.8;
+  });
+  const notes = [
+    { label: whyLabel, text: change.why },
+    ...(change.trade ? [change.trade] : []),
+  ];
+  const kind = [
+    "figs",
+    wide ? "large" : "small",
+    mixed && "mixed",
+    change.figures.length > 1 && !wide && "pair",
+    cards && squarish && "square",
+  ];
+  return (
+    <article
+      className={`change ${stacked ? "stacked" : index % 2 ? "flip" : ""}`}
+    >
+      <div className="say" data-in>
+        <div>
+          <span className="num">{index + 1}</span>
+          <h3>{change.title}</h3>
+          {change.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        <dl className="why">
+          {notes.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      {change.figures.length > 0 && (
+        <div className={kind.filter(Boolean).join(" ")} data-in>
+          {change.figures.map((figure) => (
+            <Figure key={figure.screen} story={story} figure={figure} />
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+function Items({ items }: { items: { title: string; body: string }[] }) {
+  return items.map((item, i) => (
+    <li key={item.title} data-in style={css({ "--n": i % 3 })}>
+      <h3>{item.title}</h3>
+      <p>{item.body}</p>
+    </li>
+  ));
+}
+
+function Section({
+  id,
+  title,
+  className = "",
+  children,
+}: {
+  id: string;
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={className} aria-labelledby={`h-${id}`}>
+      <Title id={`h-${id}`} parts={split(title)} />
+      {children}
+    </section>
+  );
+}
+
+export function StoryPage({ story, lang }: { story: CaseStory; lang: string }) {
+  // Um case por montagem: o movimento recomeça ao ir para o próximo.
+  return <StoryBody key={story.slug} story={story} lang={lang as Locale} />;
+}
+
+function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
+  const t = useI18n();
+  const locale = useLocale();
+  const h = homeCopy[locale];
+  const c = story.content[locale];
+  const next = nextHomeCase(story.slug);
+  const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useDarkRoot();
+  useStoryMotion(root);
+
+  useEffect(() => {
+    document.title = `${c.product} | Rodrigo Anselmo`;
+    return () => {
+      document.title = t.meta.title;
+    };
+  }, [c.product, t.meta.title]);
+
+  const wideHero = c.hero.length > 0 && isWide(story, c.hero[0]);
+
+  return (
+    <div
+      className="hm st"
+      ref={root}
+      style={css({
+        "--c": CASE_COLORS[story.slug],
+        "--t": inkOn(story.slug),
+      })}
+    >
+      <div className="prog" aria-hidden="true" />
+      <header className="top">
+        <Link className="back" to="/$lang" params={{ lang }} hash="cases">
+          <span aria-hidden="true">←</span> {t.case.backToPortfolio}
+        </Link>
+        <Languages t={h} locale={locale} />
+      </header>
+
+      <main>
+        <section className="open">
+          <p className="tag">
+            {c.product} <span>{c.status}</span>
+          </p>
+          <h1>{c.title}</h1>
+          <p className="sum">{c.summary}</p>
+          <dl className="facts">
+            {c.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {c.hero.length > 0 && (
+          <div
+            ref={panel}
+            className={`panel ${wideHero ? "is-wide" : `is-phones n${c.hero.length}`}`}
+          >
+            {(wideHero ? c.hero.slice(0, 1) : c.hero).map((figure, i) => (
+              <div
+                key={figure.screen}
+                className="ho"
+                style={css({
+                  "--k": i === 1 ? 0 : 1,
+                  order: figure.screen === "exemplo" ? 1 : i,
+                })}
+              >
+                <Screen story={story} figure={figure} eager />
+              </div>
+            ))}
+          </div>
+        )}
+        {wideHero && (
+          <div className="under">
+            <OpenImage story={story} figure={c.hero[0]} />
+          </div>
+        )}
+
+        <Section id="contexto" title={c.context.title}>
+          <div className="prose">
+            {c.context.body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          {c.context.figures && (
+            <div className="row" data-in>
+              {c.context.figures.map((figure) => (
+                <Figure key={figure.screen} story={story} figure={figure} />
+              ))}
+            </div>
+          )}
+          {c.context.stats && (
+            <dl className="stats">
+              {c.context.stats.map((stat, i) => (
+                <div key={stat.value} data-in style={css({ "--n": i })}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {c.context.statsNote && <p className="note">{c.context.statsNote}</p>}
+          {c.context.chart && <Chart chart={c.context.chart} />}
+          {c.context.closing && <p className="close">{c.context.closing}</p>}
+        </Section>
+
+        {c.bet && (
+          <Section id="aposta" title={c.bet.title}>
+            <blockquote className="big">
+              {c.bet.statement.split(" ").map((w, i) => (
+                <span key={i}>{w} </span>
+              ))}
+            </blockquote>
+            {c.bet.note && <p className="note after">{c.bet.note}</p>}
+          </Section>
+        )}
+
+        {c.path && (
+          <Section id="caminho" title={c.path.title}>
+            <ol className="steps spot">
+              <Items items={c.path.steps} />
+            </ol>
+          </Section>
+        )}
+
+        <Section id="mudancas" title={c.changes.title} className="changes">
+          {c.changes.items.map((change, i) => (
+            <Change
+              key={change.title}
+              story={story}
+              change={change}
+              index={i}
+              whyLabel={c.changes.whyLabel}
+            />
+          ))}
+        </Section>
+
+        <Section id="resultado" title={c.results.title}>
+          <ol className="log">
+            {c.results.items.map((item) => (
+              <li key={item.date + item.text} data-in style={css({ "--n": 0 })}>
+                <span>{item.date}</span>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="next-steps" data-in>
+            <h3>{c.results.pendingTitle}</h3>
+            <p>{c.results.pending}</p>
+          </div>
+        </Section>
+
+        {c.lessons && (
+          <Section id="aprendi" title={c.lessons.title}>
+            <ul className={`lessons n${c.lessons.items.length}`}>
+              <Items items={c.lessons.items} />
+            </ul>
+          </Section>
+        )}
+
+        <nav className="nx" aria-label={t.case.nextCaseLabel}>
+          <Link
+            to="/$lang/cases/$slug"
+            params={{ lang, slug: next.slug }}
+            viewTransition
+            style={css({
+              "--c": CASE_COLORS[next.slug],
+              "--t": inkOn(next.slug),
+            })}
+            onClick={(e) => {
+              if (panel.current)
+                panel.current.style.viewTransitionName = "none";
+              e.currentTarget.style.viewTransitionName = "case";
+            }}
+          >
+            <span>{t.case.nextCaseLabel}</span>
+            <strong>{next.title}</strong>
+            <Arrow />
+          </Link>
+        </nav>
+
+        <Talk t={h} />
+      </main>
+
+      <Bar
+        label={c.product}
+        items={[
+          { id: "contexto", label: h.story.context },
+          { id: "mudancas", label: h.story.changes },
+          { id: "resultado", label: h.story.results },
+        ]}
+      />
+    </div>
+  );
+}

@@ -10,6 +10,7 @@ import {
 } from "@/components/rga";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { cases, localizeCase } from "@/data/cases";
+import { findStory } from "@/data/cases/stories";
 import type {
   CaseData,
   CaseSection,
@@ -20,12 +21,19 @@ import { useI18n, useLocale } from "@/i18n/context";
 import { isLocale, OG_LOCALES, SITE_ORIGIN } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/types";
+import { StoryPage } from "./-components/StoryPage";
 
 export const Route = createFileRoute("/$lang/cases/$slug")({
   loader: ({ params }) => {
+    const locale = isLocale(params.lang) ? params.lang : "pt";
+    const story = findStory(params.slug);
+    if (story) {
+      const { product, summary } = story.content[locale];
+      return { kind: "story" as const, title: product, summary, story };
+    }
     const c = cases.find((c) => c.slug === params.slug);
     if (!c) throw notFound();
-    return localizeCase(c, isLocale(params.lang) ? params.lang : "pt");
+    return { kind: "classic" as const, ...localizeCase(c, locale) };
   },
   head: ({ loaderData, params }) => {
     const locale = isLocale(params.lang) ? (params.lang as Locale) : "pt";
@@ -76,7 +84,16 @@ function CaseNotFound() {
 }
 
 function CasePage() {
-  const c = Route.useLoaderData();
+  const data = Route.useLoaderData();
+  const { lang } = Route.useParams();
+  return data.kind === "story" ? (
+    <StoryPage story={data.story} lang={lang} />
+  ) : (
+    <ClassicCasePage c={data} />
+  );
+}
+
+function ClassicCasePage({ c }: { c: CaseData }) {
   const locale = useLocale();
   const { lang } = Route.useParams();
   const t = useI18n();
