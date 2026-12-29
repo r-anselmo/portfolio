@@ -536,6 +536,43 @@
 .hm.mo .big span.v {
   color: #fff;
 }
+.hm .bel {
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.hm .bel h3 {
+  color: var(--y);
+  font-size: clamp(20px, 5.4vw, 28px);
+}
+.hm .bel ul {
+  display: grid;
+  gap: 40px;
+  margin-top: 32px;
+}
+.hm .bel li {
+  border-top: 2px solid #fff;
+  padding-top: 20px;
+}
+.hm .bel h4 {
+  font-family: inherit;
+  font-size: clamp(24px, 6.4vw, 40px);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.hm .bel p {
+  margin-top: 16px;
+  max-width: 52ch;
+  color: #e9e8ec;
+}
+@media (min-width: 900px) {
+  .hm .bel ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px 48px;
+  }
+}
 .hm .xp {
   --p: 1;
   position: relative;
@@ -1118,4 +1155,108 @@
 }
 .hm .role .rest {
   visibility: hidden;
+}
+
+/* Respiro da home no computador. Dentro do grupo, menos espaço; entre grupos, mais. */
+@media (min-width: 900px) {
+  .hm:not(.st) {
+    --sy: clamp(120px, 11.5vw, 200px);
+    --in: clamp(96px, 10vw, 168px);
+  }
+  .hm:not(.st) .role,
+  .hm:not(.st) .lead {
+    margin-top: clamp(16px, 3svh, 28px);
+  }
+  .hm:not(.st) .role {
+    font-size: clamp(20px, 2.25vw, 40px);
+  }
+  .hm:not(.st) .acts {
+    gap: 16px;
+    margin-top: clamp(24px, 4.4svh, 40px);
+  }
+  .hm:not(.st) .run {
+    padding: var(--in) 0;
+  }
+  .hm:not(.st) h2.t {
+    margin-bottom: clamp(56px, 6vw, 104px);
+  }
+  .hm:not(.st) .card {
+    margin-bottom: 40px;
+  }
+  .hm:not(.st) .card h3 {
+    margin-top: 16px;
+  }
+  .hm:not(.st) .card .d {
+    margin-top: 24px;
+  }
+  .hm:not(.st) .go {
+    margin-top: 24px;
+  }
+  .hm:not(.st) .more ul {
+    gap: 40px 32px;
+  }
+  .hm:not(.st) .more a {
+    gap: 24px;
+    padding: 20px 20px 40px;
+  }
+  .hm:not(.st) .more p {
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .hm:not(.st) .big {
+    font-size: clamp(32px, 3.1vw, 52px);
+    line-height: 1.36;
+    max-width: 27em;
+  }
+  .hm:not(.st) :is(.bel, .xp) {
+    margin-top: var(--in);
+  }
+  .hm:not(.st) .bel ul {
+    gap: 88px 80px;
+    margin-top: 48px;
+  }
+  .hm:not(.st) .bel li {
+    padding-top: 32px;
+  }
+  .hm:not(.st) .bel h4 {
+    font-size: clamp(28px, 2.5vw, 40px);
+    line-height: 1.16;
+  }
+  .hm:not(.st) .bel p {
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  .hm:not(.st) .xp {
+    gap: 96px;
+  }
+  .hm:not(.st) .courses {
+    row-gap: 24px;
+  }
+  .hm:not(.st) .how {
+    padding-top: var(--sy) !important;
+  }
+  .hm:not(.st) .how ol {
+    gap: 32px;
+  }
+  .hm:not(.st) .how li {
+    padding: 56px;
+  }
+  .hm:not(.st) .how h3 {
+    margin-top: 40px;
+  }
+  .hm:not(.st) .how p {
+    margin-top: 16px;
+  }
+  .hm:not(.st) .talk h2 {
+    margin-bottom: 48px !important;
+  }
+  .hm:not(.st) .talk .acts {
+    margin-top: 48px;
+  }
+  .hm:not(.st) .mail {
+    margin-top: 48px !important;
+  }
+  .hm:not(.st) .clock {
+    margin-top: 72px !important;
+  }
 }
