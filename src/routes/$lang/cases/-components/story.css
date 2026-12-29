@@ -165,6 +165,9 @@
   );
   animation: st-sweep 1.8s ease-in-out infinite;
 }
+.st.mo .sc:not([data-near]) picture::before {
+  content: none;
+}
 .st .sc picture {
   position: relative;
   display: block;

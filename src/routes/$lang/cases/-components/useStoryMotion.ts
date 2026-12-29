@@ -10,6 +10,7 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
     if (!root) return;
     const progress = root.querySelector<HTMLElement>(".prog")!;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
     const off = new AbortController();
     const on = { passive: true, signal: off.signal };
     if (!still) root.classList.add("mo");
@@ -28,6 +29,16 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
       { rootMargin: "0px 0px -12% 0px" },
     );
     root.querySelectorAll("[data-in]").forEach((e) => entering.observe(e));
+
+    // O brilho de "carregando" só roda nas imagens perto da tela.
+    const near = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) =>
+          e.target.toggleAttribute("data-near", e.isIntersecting),
+        ),
+      { rootMargin: "25% 0px" },
+    );
+    root.querySelectorAll(".sc").forEach((e) => near.observe(e));
 
     const panel = root.querySelector<HTMLElement>(".panel");
     const big = root.querySelector<HTMLElement>(".big");
@@ -57,6 +68,8 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
           s.classList.toggle("v", i / words.length < read),
         );
       }
+      // No toque a luz dos cartões fica parada, no CSS.
+      if (!mouse) return;
       const at = spot ?? {
         x: innerWidth * (0.5 + 0.42 * Math.sin(scrollY / 170)),
         y: h * 0.5,
@@ -73,7 +86,6 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
     };
     addEventListener("scroll", ask, on);
     addEventListener("resize", ask, on);
-    const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (mouse && !still && panel) {
       const aim = (x: number, y: number) => {
         panel.style.setProperty("--mx", x.toFixed(3));
@@ -114,6 +126,7 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
     return () => {
       off.abort();
       entering.disconnect();
+      near.disconnect();
       cancelAnimationFrame(frame);
       root.classList.remove("mo");
     };

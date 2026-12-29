@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/generate-static-pages.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "covers": "node scripts/generate-covers.mjs",
     "previews": "node scripts/generate-previews.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."

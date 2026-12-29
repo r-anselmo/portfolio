@@ -789,6 +789,17 @@
   display: grid;
   gap: 12px;
 }
+/* No toque as luzes ficam paradas: movê-las redesenha tudo a cada quadro. A foto
+   da abertura ganha uma camada própria, para deslizar sem ser redesenhada. */
+@media not all and (hover: hover) and (pointer: fine) {
+  .hm .face {
+    will-change: transform;
+  }
+  .hm .spot > li {
+    --sx: 78%;
+    --sy: 0%;
+  }
+}
 .hm .how li {
   position: relative;
   border-radius: 24px;

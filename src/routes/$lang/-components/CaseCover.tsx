@@ -1,69 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { COVERS, smallCover } from "@/data/cases/covers";
 import { css } from "./parts";
 
 const BASE = import.meta.env.BASE_URL;
-
-/**
- * As telas de cada capa, em public/cases/<slug>/. A primeira é a que fica à
- * vista; as outras passam dentro do aparelho quando a capa está em destaque.
- * Só telas cheias: imagem que já é mockup vira um aparelho dentro do outro.
- * A largura aparece sempre inteira e a sobra sai por baixo, como numa página
- * aberta. Para não faltar altura, no notebook a imagem vai até 1,83:1.
- */
-const COVERS: Record<
-  string,
-  { device: "laptop" | "phone"; screens: string[] }
-> = {
-  "mydose-dose-scale": {
-    device: "phone",
-    screens: ["pilha.jpg", "vitrine.jpg", "exemplo.jpg"],
-  },
-  "mydose-dose-habits": {
-    device: "laptop",
-    screens: ["prontuario.webp", "transcricao.webp"],
-  },
-  "mercado-farma": { device: "laptop", screens: ["entrada.webp"] },
-  "pier-x": {
-    device: "laptop",
-    screens: ["horas.webp", "acessos.webp", "planilha.webp"],
-  },
-  "vitamine-se": {
-    device: "laptop",
-    screens: ["produto.webp", "catalogo.webp", "tela-depois.webp"],
-  },
-  pieracciani: {
-    device: "laptop",
-    screens: ["inicio.webp", "consultoria.webp"],
-  },
-  "radar-da-inovacao": {
-    device: "laptop",
-    screens: ["editais.webp", "hub.webp", "projeto.webp"],
-  },
-  moodbe: {
-    device: "phone",
-    screens: ["encontros.webp", "habitos.webp", "meus-encontros.webp"],
-  },
-  sara: {
-    device: "phone",
-    screens: ["inicio.webp", "bula.webp", "lembretes.webp"],
-  },
-  georgiapro: {
-    device: "laptop",
-    screens: ["produto.webp", "conta.webp", "retirada.webp"],
-  },
-  "aion-solution": {
-    device: "laptop",
-    screens: ["painel.webp", "simulador.webp"],
-  },
-  eadtech: {
-    device: "laptop",
-    screens: ["torneios.webp", "colecoes.webp", "loja.webp"],
-  },
-  "portal-de-licitacoes": {
-    device: "laptop",
-    screens: ["portal.webp", "inicio.webp", "manuais.webp"],
-  },
-};
 
 const FIRST = 600;
 const EACH = 1800;
@@ -168,17 +107,24 @@ export function CaseCover({ slug }: { slug: string }) {
   // O aparelho de trás começa uma tela à frente.
   const screen = (shift: number) => (
     <span className="mk-scr">
-      {list.map((_, i) =>
-        i === 0 || armed ? (
-          <img
-            key={i}
-            className={state(i)}
-            src={`${BASE}cases/${slug}/${list[(i + shift) % size]}`}
-            alt=""
-            loading={i === 0 ? "lazy" : "eager"}
-          />
-        ) : null,
-      )}
+      {list.map((_, i) => {
+        if (i > 0 && !armed) return null;
+        const file = list[(i + shift) % size];
+        return (
+          <picture key={i}>
+            <source
+              media="(max-width: 899px)"
+              srcSet={`${BASE}cases/${slug}/${smallCover(file)}`}
+            />
+            <img
+              className={state(i)}
+              src={`${BASE}cases/${slug}/${file}`}
+              alt=""
+              loading={i === 0 ? "lazy" : "eager"}
+            />
+          </picture>
+        );
+      })}
     </span>
   );
 
