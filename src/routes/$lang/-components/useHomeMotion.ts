@@ -110,8 +110,11 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       const t = (h - run.getBoundingClientRect().top) / h;
       if (t > -0.2 && t < 1.6)
         runs.forEach((r, i) => {
-          const m = w * 0.55 * t;
-          r.style.transform = `translateX(${i ? m - w * 1.1 : -m}px)`;
+          // No meio da tela, uma cópia da frase fica inteira e centralizada.
+          const copy = r.children[i ? 5 : 1] as HTMLElement;
+          const middle = w / 2 - (copy.offsetLeft + copy.offsetWidth / 2);
+          const m = w * 0.55 * (t - 0.5);
+          r.style.transform = `translateX(${middle + (i ? m : -m)}px)`;
         });
 
       cards.forEach((c, i) => {

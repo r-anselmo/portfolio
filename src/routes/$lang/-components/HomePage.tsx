@@ -215,7 +215,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="run" aria-hidden="true">
           {[t.said, t.done].map((line, r) => (
             <div key={r} className={r ? "f" : "o"}>
-              {Array.from({ length: r ? 7 : 4 }, (_, i) => (
+              {Array.from({ length: r ? 11 : 4 }, (_, i) => (
                 <span key={i}>
                   {line}
                   <b />
