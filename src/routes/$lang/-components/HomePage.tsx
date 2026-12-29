@@ -300,6 +300,17 @@ export function HomePage({ locale }: { locale: Locale }) {
               <span key={i}>{w} </span>
             ))}
           </p>
+          <div className="bel">
+            <h3>{t.beliefs.title}</h3>
+            <ul>
+              {t.beliefs.items.map((b, i) => (
+                <li key={b.title} data-in style={css({ "--n": i % 2 })}>
+                  <h4>{b.title}</h4>
+                  <p>{b.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
           <ol className="xp">
             {t.path.map((p) => (
               <li

@@ -24,6 +24,7 @@ export interface HomeCopy {
   others: Record<string, string>;
   about: [string, string];
   aboutText: string;
+  beliefs: { title: string; items: { title: string; text: string }[] };
   /** Trabalho e estudo têm nós diferentes na linha do tempo. */
   path: {
     kind: "work" | "study";
@@ -94,7 +95,28 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     about: ["Do Direito", "ao design"],
     aboutText:
-      "Estudei Direito porque queria entender como regras, poder e comportamento se cruzam. Levei isso para produto: negócio, usuário e tecnologia raramente querem a mesma coisa, e meu trabalho é encontrar onde os três se encontram.",
+      "Estudei Direito por paixão por história, sociedade e comportamento humano. Cheguei ao design sem saber nada de tecnologia, mas trouxe sociologia, filosofia, leis e mediação. Por isso, não olho só para o usuário: olho para o acordo entre pessoas e negócio, e para o que um produto muda na sociedade.",
+    beliefs: {
+      title: "No que acredito",
+      items: [
+        {
+          title: "O UX Designer de antes não existe mais",
+          text: "A IA já ajuda a pesquisar, desenhar e montar protótipos. Nosso papel agora é estudar pessoas e mercados, encontrar as oportunidades e dar direção. É ser a empatia que a máquina não consegue.",
+        },
+        {
+          title: "Velocidade sem direção vira retrabalho",
+          text: "Com IA, qualquer pessoa pode criar qualquer coisa. Pesquisa, ideação e validação continuam, mas em um caminho flexível, com testes controlados e em ritmo acelerado. É por isso que trabalho com Growth Design.",
+        },
+        {
+          title: "UX é mediação",
+          text: "Defender só o usuário não basta. Meu trabalho é mediar o que o negócio precisa e o que as pessoas precisam, até funcionar para os dois.",
+        },
+        {
+          title: "Um bom produto muda a sociedade",
+          text: "A Uber mudou como entendemos o transporte. O Airbnb, como planejamos uma viagem. Quero ajudar a criar experiências com impacto financeiro, social e histórico.",
+        },
+      ],
+    },
     path: [
       {
         kind: "study",
@@ -247,7 +269,28 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     about: ["From law", "to design"],
     aboutText:
-      "I studied law because I wanted to understand how rules, power and behavior intersect. I brought that to product: business, users and technology rarely want the same thing, and my job is to find where the three meet.",
+      "I studied law out of a passion for history, society and human behavior. I came to design knowing nothing about technology, but I brought sociology, philosophy, law and mediation. That is why I don't look only at the user: I look at the agreement between people and business, and at what a product changes in society.",
+    beliefs: {
+      title: "What I believe",
+      items: [
+        {
+          title: "The UX Designer of the past is gone",
+          text: "AI already helps with research, design and prototypes. Our role now is to study people and markets, find the opportunities and set direction. It is to be the empathy a machine cannot be.",
+        },
+        {
+          title: "Speed without direction becomes rework",
+          text: "With AI, anyone can create anything. Research, ideation and validation remain, but on a flexible path, with controlled tests at a fast pace. That is why I work with Growth Design.",
+        },
+        {
+          title: "UX is mediation",
+          text: "Standing up only for the user is not enough. My job is to mediate between what the business needs and what people need, until it works for both.",
+        },
+        {
+          title: "A good product changes society",
+          text: "Uber changed how we understand transportation. Airbnb, how we plan a trip. I want to help create experiences with financial, social and historical impact.",
+        },
+      ],
+    },
     path: [
       {
         kind: "study",
@@ -405,7 +448,28 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     },
     about: ["Del Derecho", "al diseño"],
     aboutText:
-      "Estudié Derecho porque quería entender cómo se cruzan las reglas, el poder y el comportamiento. Llevé eso al producto: negocio, usuario y tecnología rara vez quieren lo mismo, y mi trabajo es encontrar dónde coinciden los tres.",
+      "Estudié Derecho por pasión por la historia, la sociedad y el comportamiento humano. Llegué al diseño sin saber nada de tecnología, pero traje sociología, filosofía, leyes y mediación. Por eso no miro solo al usuario: miro el acuerdo entre las personas y el negocio, y lo que un producto cambia en la sociedad.",
+    beliefs: {
+      title: "En qué creo",
+      items: [
+        {
+          title: "El UX Designer de antes ya no existe",
+          text: "La IA ya ayuda a investigar, diseñar y armar prototipos. Nuestro papel ahora es estudiar personas y mercados, encontrar las oportunidades y dar dirección. Es ser la empatía que la máquina no logra ser.",
+        },
+        {
+          title: "La velocidad sin dirección se vuelve retrabajo",
+          text: "Con IA, cualquier persona puede crear cualquier cosa. La investigación, la ideación y la validación siguen, pero en un camino flexible, con pruebas controladas y a ritmo acelerado. Por eso trabajo con Growth Design.",
+        },
+        {
+          title: "UX es mediación",
+          text: "Defender solo al usuario no basta. Mi trabajo es mediar entre lo que necesita el negocio y lo que necesitan las personas, hasta que funcione para ambos.",
+        },
+        {
+          title: "Un buen producto cambia la sociedad",
+          text: "Uber cambió cómo entendemos el transporte. Airbnb, cómo planeamos un viaje. Quiero ayudar a crear experiencias con impacto financiero, social e histórico.",
+        },
+      ],
+    },
     path: [
       {
         kind: "study",
