@@ -187,12 +187,9 @@ const story: CaseStory = {
             title: "Pontos que viram algo",
             body: [
               "Estudar e participar rende pontos, que podem ser trocados em uma loja. Torneios por tempo limitado ajudam a chamar de volta quem se afastou.",
+              "Ao analisar as telas de competição, percebi que um placar motiva alguns alunos e pressiona outros. No desenho final, demos menos peso aos primeiros colocados e mais às regras, aos prêmios e à posição de cada um, com o próximo passo para avançar.",
             ],
             why: "O progresso em um curso longo é difícil de sentir. Os pontos dão um retorno pequeno a cada passo.",
-            trade: {
-              label: "Um cuidado",
-              text: "Um ranking também pode gerar ansiedade. Levantamos esse risco durante o projeto, e ele merece ser acompanhado com os alunos.",
-            },
             figures: [
               {
                 screen: "loja",
@@ -358,12 +355,9 @@ const story: CaseStory = {
             title: "Points that become something",
             body: [
               "Studying and taking part earns points, which can be exchanged in a store. Limited-time tournaments help bring back those who drifted away.",
+              "While analyzing the competition screens, I realized that a leaderboard motivates some students and pressures others. In the final design, we gave less weight to the top places and more to the rules, the prizes and each student's own position, with the next step to move forward.",
             ],
             why: "Progress in a long course is hard to feel. Points give a small return at every step.",
-            trade: {
-              label: "A caution",
-              text: "A ranking can also create anxiety. We raised that risk during the project, and it deserves to be followed with students.",
-            },
             figures: [
               {
                 screen: "loja",
@@ -529,12 +523,9 @@ const story: CaseStory = {
             title: "Puntos que se vuelven algo",
             body: [
               "Estudiar y participar da puntos, que se pueden cambiar en una tienda. Los torneos por tiempo limitado ayudan a traer de vuelta a quien se alejó.",
+              "Al analizar las pantallas de competencia, noté que una tabla de posiciones motiva a algunos alumnos y presiona a otros. En el diseño final, dimos menos peso a los primeros puestos y más a las reglas, a los premios y a la posición de cada uno, con el próximo paso para avanzar.",
             ],
             why: "El progreso en un curso largo es difícil de sentir. Los puntos dan una pequeña respuesta en cada paso.",
-            trade: {
-              label: "Un cuidado",
-              text: "Un ranking también puede generar ansiedad. Planteamos ese riesgo durante el proyecto, y merece seguirse con los alumnos.",
-            },
             figures: [
               {
                 screen: "loja",

@@ -217,11 +217,11 @@ const story: CaseStory = {
           },
           {
             title: "A regra antes da tela",
-            body: "Para o prontuário, estudei as normas dos conselhos de medicina e de psicologia, a lei de assinatura eletrônica e a LGPD. Elas definiram o que a tela podia prometer.",
+            body: "Para o prontuário, estudei as normas dos conselhos de medicina e de psicologia, a lei de assinatura eletrônica e a LGPD. Mapeei a consulta do início ao fim, presencial e a distância, com o que é obrigatório em cada passo. Isso definiu o que a tela podia prometer.",
           },
           {
             title: "O uso real",
-            body: "Uma cliente passou quase um ano sem conseguir adotar o prontuário anterior. E nenhuma das anamneses existentes tinha mais de um campo preenchido: a estrutura estava sobrando.",
+            body: "Uma cliente passou quase um ano sem conseguir adotar o registro anterior. E nenhuma das anamneses existentes tinha mais de um campo preenchido: a estrutura estava sobrando.",
           },
           {
             title: "A implantação",
@@ -252,9 +252,11 @@ const story: CaseStory = {
           {
             title: "Escrever primeiro, estruturar só o necessário",
             body: [
-              "O registro nasce como texto livre. Viram campo as informações que o sistema usa: alergias e medicações, que geram alerta, e medidas, que viram gráfico. Quem prefere um roteiro parte de um modelo da própria área.",
+              "Comecei desenhando com o SOAP, o roteiro padrão dos livros de medicina. Nos grupos de suporte, os médicos contavam que não trabalhavam assim. Tirei o roteiro e deixei um formulário mais simples.",
+              "Logo depois do lançamento, uma cliente simulou um atendimento ao vivo com a gente. Os campos não acompanhavam o jeito dela de trabalhar, e o prontuário atrasava a consulta. O retorno virou um campo só, de texto livre.",
+              "Em seguida vieram os modelos. Médicos, psicólogos e nutricionistas queriam montar os próprios, com as escalas que aplicam, e hoje cada profissional ou clínica cria o seu. Vira campo só o que o sistema usa: alergias e medicações, que geram alerta, e medidas e escalas, que viram gráfico.",
             ],
-            why: "Cada profissional conta a consulta do próprio jeito, e o formulário longo ficava vazio. A maioria dos médicos da plataforma também não segue o SOAP, o roteiro padrão dos livros de medicina. O registro precisava caber na rotina deles.",
+            why: "Cada profissional conta a consulta do próprio jeito. Quando o formulário impõe o mesmo roteiro a todos, quem espera é o paciente.",
             figures: [
               {
                 screen: "modelo",
@@ -266,9 +268,11 @@ const story: CaseStory = {
           {
             title: "Ler e atender no mesmo lugar",
             body: [
-              "Existe um prontuário só, com dois estados: leitura e edição. Durante a consulta, uma barra acompanha o profissional por todo o produto. Ele abre um exame antigo ou a agenda e volta para onde estava.",
+              "O MyDose não tinha um prontuário. Tinha um espaço de anotações, apelidado de “bloco de notas”: guardava texto, sem a estrutura de um prontuário eletrônico.",
+              "O primeiro plano era bloquear a saída até a pessoa encerrar o atendimento. A rotina das clínicas mostrou outra necessidade: finalizar sem assinar e voltar depois para revisar. E, nos testes internos da gravação, vimos que o médico precisa circular pelo produto para rever o histórico do paciente.",
+              "Hoje existe um prontuário só, com dois estados: leitura e edição. Uma barra acompanha o profissional por todo o produto, e o texto é salvo sozinho. Ele abre um exame antigo ou a agenda e volta para onde estava.",
             ],
-            why: "A consulta não é linear, e quem atende precisa consultar o passado enquanto escreve o presente. A barra mantém o registro à mão sem prender a pessoa em uma tela.",
+            why: "A consulta não é linear, e quem atende precisa consultar o passado enquanto escreve o presente. Com o texto salvo e a barra à mão, a pessoa circula pelo produto sem perder o registro.",
             figures: [
               {
                 screen: "gravar",
@@ -281,7 +285,7 @@ const story: CaseStory = {
           {
             title: "Assinar com o certificado que o médico já tem",
             body: [
-              "A assinatura com validade jurídica usa os certificados que os profissionais já usavam em outros lugares. Se o celular não está à mão, dá para finalizar a consulta e assinar depois: a pendência fica visível.",
+              "A assinatura com validade jurídica usa os certificados que os profissionais já usavam em outros lugares. Nas clínicas, uma consulta emenda na outra, e o texto às vezes ainda precisa de revisão. Por isso, dá para finalizar e assinar depois: a pendência fica visível.",
             ],
             why: "Assinar tem que custar menos do que adiar. E a tela nunca diz que algo está assinado quando não está.",
             figures: [
@@ -516,11 +520,11 @@ const story: CaseStory = {
           },
           {
             title: "The rules before the screen",
-            body: "For the health record, I studied the medical and psychology council standards, the electronic signature law and Brazil's data protection law. They defined what the screen could promise.",
+            body: "For the health record, I studied the medical and psychology council standards, the electronic signature law and Brazil's data protection law. I mapped the appointment from start to finish, in person and remote, with what is mandatory at each step. That defined what the screen could promise.",
           },
           {
             title: "Real use",
-            body: "One client spent almost a year unable to adopt the previous record. And none of the existing intake forms had more than one field filled in: the structure was getting in the way.",
+            body: "One client spent almost a year unable to adopt the old notes space. And none of the existing intake forms had more than one field filled in: the structure was getting in the way.",
           },
           {
             title: "The rollout",
@@ -551,9 +555,11 @@ const story: CaseStory = {
           {
             title: "Write first, structure only what matters",
             body: [
-              "The record starts as free text. Information the system uses becomes a field: allergies and medications, which trigger alerts, and measurements, which become charts. Those who prefer a script start from a template for their specialty.",
+              "I started designing with SOAP, the textbook script for medical notes. In our support groups, doctors told us they didn't work that way. I dropped the script and kept a simpler form.",
+              "Soon after launch, a client simulated an appointment live with us. The fields didn't follow the way she worked, and the record was slowing the appointment down. The follow-up became a single free-text field.",
+              "Templates came next. Doctors, psychologists and nutritionists wanted to build their own, with the scales they apply, and today each professional or clinic creates theirs. Only what the system uses becomes a field: allergies and medications, which trigger alerts, and measurements and scales, which become charts.",
             ],
-            why: "Each professional tells the story of an appointment their own way, and the long form stayed empty. Most doctors on the platform don't follow SOAP, the textbook script, either. The record had to fit their routine.",
+            why: "Each professional tells the story of an appointment their own way. When the form imposes the same script on everyone, the patient is the one who waits.",
             figures: [
               {
                 screen: "modelo",
@@ -565,9 +571,11 @@ const story: CaseStory = {
           {
             title: "Read and see patients in the same place",
             body: [
-              "There is a single record with two states: reading and editing. During the appointment, a bar follows the professional across the product. They can open an old exam or the calendar and return to where they were.",
+              "MyDose didn't have a health record. It had a space for notes, nicknamed “the notepad”: it stored text, without the structure of an electronic health record.",
+              "The first plan was to block the exit until the appointment was closed. The clinics' routine showed a different need: finishing without signing and coming back later to review. And in our internal tests of the recording, we saw that doctors need to move around the product to go back to the patient's history.",
+              "Today there is a single record with two states: reading and editing. A bar follows the professional across the product, and the text saves itself. They can open an old exam or the calendar and return to where they were.",
             ],
-            why: "Appointments aren't linear, and clinicians need to check the past while writing the present. The bar keeps the record at hand without locking anyone to one screen.",
+            why: "Appointments aren't linear, and clinicians need to check the past while writing the present. With the text saved and the bar at hand, they can move around the product without losing the record.",
             figures: [
               {
                 screen: "gravar",
@@ -579,7 +587,7 @@ const story: CaseStory = {
           {
             title: "Sign with the certificate doctors already have",
             body: [
-              "The legally valid signature uses certificates professionals already used elsewhere. If the phone isn't at hand, they can complete the appointment and sign later: the pending item stays visible.",
+              "The legally valid signature uses certificates professionals already used elsewhere. In clinics, one appointment runs into the next, and the text sometimes still needs a review. That's why they can finish now and sign later: the pending item stays visible.",
             ],
             why: "Signing has to cost less than postponing. And the screen never says something is signed when it isn't.",
             figures: [
@@ -814,11 +822,11 @@ const story: CaseStory = {
           },
           {
             title: "La norma antes que la pantalla",
-            body: "Para la historia clínica, estudié las normas de los consejos de medicina y de psicología, la ley de firma electrónica y la ley brasileña de protección de datos. Definieron lo que la pantalla podía prometer.",
+            body: "Para la historia clínica, estudié las normas de los consejos de medicina y de psicología, la ley de firma electrónica y la ley brasileña de protección de datos. Mapeé la consulta de principio a fin, presencial y a distancia, con lo que es obligatorio en cada paso. Eso definió lo que la pantalla podía prometer.",
           },
           {
             title: "El uso real",
-            body: "Una clienta pasó casi un año sin lograr adoptar la historia clínica anterior. Y ninguna de las anamnesis existentes tenía más de un campo completo: la estructura sobraba.",
+            body: "Una clienta pasó casi un año sin lograr adoptar el registro anterior. Y ninguna de las anamnesis existentes tenía más de un campo completo: la estructura sobraba.",
           },
           {
             title: "La implantación",
@@ -849,9 +857,11 @@ const story: CaseStory = {
           {
             title: "Escribir primero, estructurar solo lo necesario",
             body: [
-              "El registro nace como texto libre. Se vuelve campo la información que el sistema usa: alergias y medicaciones, que generan alertas, y medidas, que se vuelven gráficos. Quien prefiere un guion parte de un modelo de su propia área.",
+              "Empecé diseñando con el SOAP, el guion estándar de los libros de medicina. En los grupos de soporte, los médicos contaban que no trabajaban así. Quité el guion y dejé un formulario más simple.",
+              "Poco después del lanzamiento, una clienta simuló una consulta en vivo con nosotros. Los campos no seguían su forma de trabajar, y la historia clínica retrasaba la consulta. El control pasó a ser un solo campo, de texto libre.",
+              "Después llegaron los modelos. Médicos, psicólogos y nutricionistas querían armar los suyos, con las escalas que aplican, y hoy cada profesional o clínica crea el propio. Solo se vuelve campo lo que el sistema usa: alergias y medicaciones, que generan alertas, y medidas y escalas, que se vuelven gráficos.",
             ],
-            why: "Cada profesional cuenta la consulta a su manera, y el formulario largo quedaba vacío. La mayoría de los médicos de la plataforma tampoco sigue el SOAP, el guion estándar de los libros de medicina. El registro tenía que caber en su rutina.",
+            why: "Cada profesional cuenta la consulta a su manera. Cuando el formulario impone el mismo guion a todos, quien espera es el paciente.",
             figures: [
               {
                 screen: "modelo",
@@ -863,9 +873,11 @@ const story: CaseStory = {
           {
             title: "Leer y atender en el mismo lugar",
             body: [
-              "Existe una sola historia clínica, con dos estados: lectura y edición. Durante la consulta, una barra acompaña al profesional por todo el producto. Abre un examen antiguo o la agenda y vuelve a donde estaba.",
+              "MyDose no tenía una historia clínica. Tenía un espacio de notas, apodado “bloc de notas”: guardaba texto, sin la estructura de una historia clínica electrónica.",
+              "El primer plan era bloquear la salida hasta cerrar la consulta. La rutina de las clínicas mostró otra necesidad: finalizar sin firmar y volver después para revisar. Y, en las pruebas internas de la grabación, vimos que el médico necesita moverse por el producto para revisar el historial del paciente.",
+              "Hoy existe una sola historia clínica, con dos estados: lectura y edición. Una barra acompaña al profesional por todo el producto, y el texto se guarda solo. Abre un examen antiguo o la agenda y vuelve a donde estaba.",
             ],
-            why: "La consulta no es lineal, y quien atiende necesita mirar el pasado mientras escribe el presente. La barra mantiene el registro a mano sin retener a la persona en una pantalla.",
+            why: "La consulta no es lineal, y quien atiende necesita mirar el pasado mientras escribe el presente. Con el texto guardado y la barra a mano, la persona se mueve por el producto sin perder el registro.",
             figures: [
               {
                 screen: "gravar",
@@ -878,7 +890,7 @@ const story: CaseStory = {
           {
             title: "Firmar con el certificado que el médico ya tiene",
             body: [
-              "La firma con validez jurídica usa los certificados que los profesionales ya usaban en otros lugares. Si el celular no está a mano, se puede finalizar la consulta y firmar después: el pendiente queda visible.",
+              "La firma con validez jurídica usa los certificados que los profesionales ya usaban en otros lugares. En las clínicas, una consulta sigue a la otra, y el texto a veces todavía necesita revisión. Por eso se puede finalizar y firmar después: el pendiente queda visible.",
             ],
             why: "Firmar tiene que costar menos que postergar. Y la pantalla nunca dice que algo está firmado cuando no lo está.",
             figures: [
