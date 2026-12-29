@@ -161,7 +161,9 @@ export function Bar({
         });
         setActive(seen.size ? Math.max(...seen) : -1);
       },
-      { rootMargin: "-50% 0px -49% 0px" },
+      // Conta toda seção que já passou do meio da tela: os trechos sem item
+      // próprio na barra continuam na última seção alcançada.
+      { rootMargin: "9999999px 0px -50% 0px" },
     );
     all.forEach((id) => {
       const el = document.getElementById(id);

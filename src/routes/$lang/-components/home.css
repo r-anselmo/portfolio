@@ -2,6 +2,10 @@
   background: #0a0a0b;
   scroll-behavior: smooth;
 }
+/* O Safari do iPhone pinta as barras dele com o fundo do body. */
+.hm-root body {
+  background: #0a0a0b;
+}
 .hm-root::-webkit-scrollbar-track {
   background: #0a0a0b;
 }
