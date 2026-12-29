@@ -173,6 +173,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <a className="skip" href="#cases">
         {t.skip}
       </a>
+      <div className="cap" aria-hidden="true" />
       <div className="prog" aria-hidden="true" />
       <header className="top">
         <Languages t={t} locale={locale} />

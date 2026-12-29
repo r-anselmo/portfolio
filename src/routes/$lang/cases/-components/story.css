@@ -894,3 +894,73 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Abertura: o mesmo aparelho das capas da home. A tela aparece inteira, então
+   aqui é a altura do aparelho que acompanha a imagem. */
+.st .panel {
+  --mx: 0;
+  --my: 0;
+  --on: 0;
+  position: relative;
+  isolation: isolate;
+}
+.st .panel.live {
+  --on: 1;
+}
+.st .panel > .mk-glow {
+  z-index: -1;
+  inset: -20% 0;
+}
+.st .panel .ho {
+  container-type: inline-size;
+  perspective: 1400px;
+}
+.st .panel .mk-dev {
+  position: relative;
+  inset: auto;
+  width: 100%;
+}
+.st .panel .sc {
+  border: 0;
+}
+.st .is-wide .mk-lap {
+  --u: calc(100cqw / 78);
+}
+.st .is-wide .ho {
+  width: 88%;
+  margin-inline: auto;
+}
+.st .is-wide .sc {
+  border-radius: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.5);
+}
+.st .is-phones .mk-pho {
+  --u: calc(100cqw / 28);
+  transform: translate(calc(var(--mx) * var(--k) * -3%), calc(var(--on) * -2%))
+    rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 12deg));
+}
+.st .is-phones .sc {
+  border-radius: calc(var(--u) * 4.4);
+}
+@media (min-width: 900px) {
+  /* A mesma altura em todos os cases, e tudo cabe na janela. */
+  .st .panel:is(.is-wide, .is-phones) {
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5%;
+    height: min(55vw, max(88svh, 440px));
+    padding: 0;
+  }
+  .st .is-wide .ho {
+    /* Altura do aparelho = 74,6 / proporção + 9,1, para 78 de largura. */
+    width: min(70cqw, 78 * 80cqh / (74.6 / var(--r) + 9.1));
+    margin: 0;
+  }
+  .st .is-phones .ho {
+    width: 36cqh;
+  }
+  .st .is-phones .ho.lead {
+    width: 41cqh;
+  }
+}

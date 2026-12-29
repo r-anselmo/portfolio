@@ -86,14 +86,17 @@ function Screen({
   story,
   figure,
   eager = false,
+  whole = false,
 }: {
   story: CaseStory;
   figure: StoryFigure;
   eager?: boolean;
+  /** Tela inteira também no celular, sem o recorte ampliado. */
+  whole?: boolean;
 }) {
   const t = homeCopy[useLocale()];
   const screen = story.screens[figure.screen];
-  const { mobile } = screen;
+  const mobile = whole ? undefined : screen.mobile;
   const box = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const [tries, setTries] = useState(0);
@@ -118,12 +121,12 @@ function Screen({
       })}
     >
       <picture key={tries}>
-        {screen.mobile && (
+        {mobile && (
           <source
             media="(max-width: 767px)"
-            srcSet={`${import.meta.env.BASE_URL}cases/${story.slug}/${screen.mobile.file}`}
-            width={screen.mobile.width}
-            height={screen.mobile.height}
+            srcSet={`${import.meta.env.BASE_URL}cases/${story.slug}/${mobile.file}`}
+            width={mobile.width}
+            height={mobile.height}
           />
         )}
         <img
@@ -455,13 +458,32 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
             ref={panel}
             className={`panel ${wideHero ? "is-wide" : `is-phones n${c.hero.length}`}`}
           >
+            <div className="mk-glow" />
             {(wideHero ? c.hero.slice(0, 1) : c.hero).map((figure, i) => (
               <div
                 key={figure.screen}
                 className={`ho ${c.hero.length === 3 && i === 1 ? "lead" : ""}`}
-                style={css({ "--k": i === 1 ? 0 : 1, "--o": i })}
+                style={css({
+                  "--k": i === 1 ? 0 : 1,
+                  "--o": i,
+                  "--r":
+                    story.screens[figure.screen].width /
+                    story.screens[figure.screen].height,
+                })}
               >
-                <Screen story={story} figure={figure} eager />
+                {wideHero ? (
+                  <div className="mk-dev mk-lap">
+                    <div className="mk-lid">
+                      <div className="mk-tabs" />
+                      <Screen story={story} figure={figure} eager whole />
+                    </div>
+                    <div className="mk-base" />
+                  </div>
+                ) : (
+                  <div className="mk-dev mk-pho">
+                    <Screen story={story} figure={figure} eager />
+                  </div>
+                )}
               </div>
             ))}
           </div>

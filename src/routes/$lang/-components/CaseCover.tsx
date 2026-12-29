@@ -167,7 +167,7 @@ export function CaseCover({ slug }: { slug: string }) {
   };
   // O aparelho de trás começa uma tela à frente.
   const screen = (shift: number) => (
-    <span className="scr">
+    <span className="mk-scr">
       {list.map((_, i) =>
         i === 0 || armed ? (
           <img
@@ -183,21 +183,21 @@ export function CaseCover({ slug }: { slug: string }) {
   );
 
   return (
-    <span className="mock" ref={root} style={css({ "--mx": 0, "--my": 0 })}>
-      <span className="rig">
-        <span className="glow" />
+    <span className="mk-mock" ref={root} style={css({ "--mx": 0, "--my": 0 })}>
+      <span className="mk-rig">
+        <span className="mk-glow" />
         {device === "laptop" ? (
-          <span className="dev lap">
-            <span className="lid">
-              <span className="tabs" />
+          <span className="mk-dev mk-lap">
+            <span className="mk-lid">
+              <span className="mk-tabs" />
               {screen(0)}
             </span>
-            <span className="base" />
+            <span className="mk-base" />
           </span>
         ) : (
           <>
-            <span className="dev pho back">{screen(1)}</span>
-            <span className="dev pho front">{screen(0)}</span>
+            <span className="mk-dev mk-pho mk-back">{screen(1)}</span>
+            <span className="mk-dev mk-pho mk-front">{screen(0)}</span>
           </>
         )}
       </span>
