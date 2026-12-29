@@ -1,6 +1,6 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { isLocale, DEFAULT_LOCALE } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/context";
 import { dictionaries } from "@/i18n/dictionaries";
@@ -8,11 +8,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 export const Route = createFileRoute("/$lang")({
   beforeLoad: ({ params }) => {
     if (!isLocale(params.lang)) {
-      throw redirect({
-        to: "/$lang",
-        params: { lang: DEFAULT_LOCALE },
-        replace: true,
-      });
+      throw notFound();
     }
     return { locale: params.lang as Locale };
   },

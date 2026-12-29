@@ -1,0 +1,147 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { closestCase } from "@/data/cases/closest";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  LOCALE_LABELS,
+  LOCALES,
+} from "@/i18n/config";
+import type { Locale } from "@/i18n/config";
+import { homeCopy } from "@/i18n/home";
+import { notFoundCopy } from "@/i18n/not-found";
+import { Arrow, css, useDarkRoot } from "@/routes/$lang/-components/parts";
+import "@/routes/$lang/-components/home.css";
+import "./not-found.css";
+
+const FALLBACK = { slug: "mydose-dose-scale", title: "Dose Scale" };
+
+/** O idioma do endereço; sem ele, o do navegador. */
+function localeFor(pathname: string): Locale {
+  const first = pathname.split("/")[1] ?? "";
+  if (isLocale(first)) return first;
+  const wanted = navigator.languages
+    .map((l) => l.slice(0, 2))
+    .find((l) => isLocale(l));
+  return (wanted as Locale | undefined) ?? DEFAULT_LOCALE;
+}
+
+export default function NotFoundPage() {
+  const { pathname } = useLocation();
+  const [locale, setLocale] = useState(() => localeFor(pathname));
+  const t = notFoundCopy[locale];
+  const h = homeCopy[locale];
+  const guess = closestCase(pathname);
+  const pick = guess ?? FALLBACK;
+  const line =
+    (h.cards as Record<string, string>)[pick.slug] ?? h.others[pick.slug];
+  const notes = useRef<HTMLDivElement>(null);
+  useDarkRoot();
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "pt" ? "pt-BR" : locale;
+    document.title = t.docTitle;
+  }, [locale, t.docTitle]);
+
+  return (
+    <div className="hm nf">
+      <header className="nf-top">
+        <Link className="nf-home" to="/$lang" params={{ lang: locale }}>
+          Rodrigo Anselmo
+        </Link>
+        <nav className="langs" aria-label={h.languages}>
+          {LOCALES.map((l) => (
+            <button
+              key={l}
+              type="button"
+              lang={l}
+              aria-current={l === locale ? "true" : undefined}
+              onClick={() => setLocale(l)}
+            >
+              {LOCALE_LABELS[l]}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        <h1>
+          <span>{t.title[0]}</span> <em>{t.title[1]}</em>
+        </h1>
+        <p className="lead">{t.lead}</p>
+
+        <div className="fork">
+          <div className="map">
+            {/* O caminho chega ao erro e se abre em três. */}
+            <svg
+              viewBox="0 0 100 60"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path className="in" d="M0 30H34" />
+              <path className="p3" d="M34 30C68 30 62 50 100 50" />
+              <path className="p2" d="M34 30H100" />
+              <path className="p1" d="M34 30C68 30 62 10 100 10" />
+            </svg>
+            <p className="node">{t.error}</p>
+          </div>
+          <ul aria-label={t.paths}>
+            <li>
+              <Link
+                to="/$lang/cases/$slug"
+                params={{ lang: locale, slug: pick.slug }}
+              >
+                <span>
+                  <b>{guess ? t.guess(pick.title) : t.seeCase(pick.title)}</b>
+                  <small>{line}</small>
+                </span>
+                <Arrow />
+              </Link>
+            </li>
+            <li>
+              <Link to="/$lang" params={{ lang: locale }} hash="sobre">
+                <span>
+                  <b>{t.about}</b>
+                  <small>{t.aboutText}</small>
+                </span>
+                <Arrow />
+              </Link>
+            </li>
+            <li>
+              <a href="https://wa.me/5548991304511">
+                <span>
+                  <b>{t.talk}</b>
+                  <small>{t.talkText}</small>
+                </span>
+                <Arrow />
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <details
+          onToggle={(e) => {
+            if (e.currentTarget.open)
+              notes.current?.scrollIntoView({ block: "nearest" });
+          }}
+        >
+          <summary>
+            {t.why}
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path className="v" d="M12 5v14" />
+            </svg>
+          </summary>
+          <div className="notes" ref={notes}>
+            {t.notes.map((n, i) => (
+              <div key={n.title} style={css({ "--n": i })}>
+                <h2>{n.title}</h2>
+                <p>{n.text}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      </main>
+    </div>
+  );
+}
