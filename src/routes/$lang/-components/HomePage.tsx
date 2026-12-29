@@ -58,7 +58,7 @@ const OTHERS = [
   ["georgiapro", "GeorgiaPro", "produto"],
   ["aion-solution", "Aion Solution", "painel"],
   ["eadtech", "EaD Tech", "torneios"],
-  ["portal-de-licitacoes", "Portal de Licitações", "licitacoes"],
+  ["portal-de-licitacoes", "Portal de Licitações", "portal"],
 ] as const;
 
 const SEP = " · ";
