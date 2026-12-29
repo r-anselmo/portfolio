@@ -49,6 +49,11 @@ const story: CaseStory = {
       width: 1170,
       height: 2532,
     },
+    "escolha-antes": {
+      file: "escolha-antes.webp",
+      width: 738,
+      height: 1600,
+    },
     objetivo: {
       file: "objetivo.webp",
       width: 1170,
@@ -136,14 +141,20 @@ const story: CaseStory = {
           {
             title: "Primeiro olhar, depois convidar",
             body: [
-              "Antes, logo após o cadastro, uma janela pedia para escolher entre achar ou criar um encontro, e travava quem só queria conhecer o app. Agora a pessoa entra direto nos convites perto dela. A localização, que era opcional, é pedida cedo.",
+              "Para entender o app, me cadastrei nele e analisei cada tela. Logo depois do perfil, uma janela obrigava a escolher entre achar ou criar um encontro. Em seguida vinha um filtro com 12 tipos de encontro. A pessoa decidia tudo isso antes de ver o primeiro convite.",
+              "No novo desenho, ela entra direto nos convites perto dela, e criar um encontro vem depois. A localização, que era opcional, passou a ser pedida cedo, com o motivo explicado na tela.",
             ],
-            why: "Ninguém sabe que convite quer fazer antes de ver alguns. E um convite em outra cidade não serve.",
+            why: "Ninguém sabe que convite quer fazer antes de ver alguns. E, sem a localização, o app podia parecer vazio.",
             figures: [
+              {
+                screen: "escolha-antes",
+                alt: "App original: uma janela pede para escolher entre Find a Date e Create a Date, sobre a tela de preferências.",
+                caption: "Antes: escolher sem conhecer o app",
+              },
               {
                 screen: "encontros",
                 alt: "Convite em destaque com o lugar e a pessoa que convida.",
-                caption: "Lugar e pessoa no mesmo convite",
+                caption: "Depois: direto nos convites por perto",
               },
             ],
           },
@@ -349,14 +360,20 @@ const story: CaseStory = {
           {
             title: "Browse first, invite later",
             body: [
-              "Before, right after sign-up, a window asked people to choose between finding or creating a date, which blocked anyone who just wanted to look around. Now they go straight to invitations nearby. Location, once optional, is asked for early.",
+              "To understand the app, I signed up and analyzed every screen. Right after the profile, a window forced a choice between finding or creating a date. Then came a filter with 12 types of date. People had to decide all of that before seeing the first invitation.",
+              "In the new design, they go straight to invitations nearby, and creating a date comes later. Location, once optional, is now asked for early, with the reason explained on screen.",
             ],
-            why: "Nobody knows what invitation to make before seeing a few. And an invitation in another city is no use.",
+            why: "Nobody knows what invitation to make before seeing a few. And without a location, the app could look empty.",
             figures: [
+              {
+                screen: "escolha-antes",
+                alt: "Original app: a window asks people to choose between Find a Date and Create a Date, over the preferences screen.",
+                caption: "Before: choosing without knowing the app",
+              },
               {
                 screen: "encontros",
                 alt: "Featured invitation with the place and the person inviting.",
-                caption: "Place and person in one invitation",
+                caption: "After: straight to invitations nearby",
               },
             ],
           },
@@ -562,14 +579,20 @@ const story: CaseStory = {
           {
             title: "Primero mirar, después invitar",
             body: [
-              "Antes, justo después del registro, una ventana pedía elegir entre encontrar o crear una cita, y frenaba a quien solo quería conocer la app. Ahora la persona entra directo a las invitaciones cercanas. La ubicación, que era opcional, se pide temprano.",
+              "Para entender la app, me registré en ella y analicé cada pantalla. Justo después del perfil, una ventana obligaba a elegir entre encontrar o crear una cita. Enseguida venía un filtro con 12 tipos de cita. La persona decidía todo eso antes de ver la primera invitación.",
+              "En el nuevo diseño, entra directo a las invitaciones cercanas, y crear una cita viene después. La ubicación, que era opcional, ahora se pide temprano, con el motivo explicado en la pantalla.",
             ],
-            why: "Nadie sabe qué invitación quiere hacer antes de ver algunas. Y una invitación en otra ciudad no sirve.",
+            why: "Nadie sabe qué invitación quiere hacer antes de ver algunas. Y, sin la ubicación, la app podía parecer vacía.",
             figures: [
+              {
+                screen: "escolha-antes",
+                alt: "App original: una ventana pide elegir entre Find a Date y Create a Date, sobre la pantalla de preferencias.",
+                caption: "Antes: elegir sin conocer la app",
+              },
               {
                 screen: "encontros",
                 alt: "Invitación destacada con el lugar y la persona que invita.",
-                caption: "Lugar y persona en la misma invitación",
+                caption: "Después: directo a las invitaciones cercanas",
               },
             ],
           },

@@ -4,6 +4,20 @@ const story: CaseStory = {
   slug: "mydose-dose-scale",
   cover: "exemplo.jpg",
   screens: {
+    "sono-antes": {
+      file: "sono-antes.webp",
+      width: 2400,
+      height: 580,
+      frame: "plain",
+      mobile: { file: "sono-antes-m.webp", width: 1060, height: 650 },
+    },
+    "sono-depois": {
+      file: "sono-depois.webp",
+      width: 2400,
+      height: 580,
+      frame: "plain",
+      mobile: { file: "sono-depois-m.webp", width: 1060, height: 650 },
+    },
     vitrine: {
       file: "vitrine.jpg",
       width: 780,
@@ -154,12 +168,9 @@ const story: CaseStory = {
             body: [
               "Um cliente pagou o plano anual e pediu o dinheiro de volta dois dias depois. Refizemos o caminho dele passo a passo: nenhuma falha técnica, seis de produto. Ele tinha enviado um carrossel pronto para publicar, e o Dose criou outro no lugar.",
               "Agora, as imagens que a pessoa manda prontas são a peça. E ela escolhe o ritmo: Normal, que entrega rápido, ou Qualidade, que revisa a arte antes de mostrar.",
+              "No nosso teste, o Normal foi cerca de seis vezes mais rápido e custou metade. De lá para cá, ele melhorou bastante. Quem quer mais cuidado pede a revisão com um toque, com a arte já pronta.",
             ],
             why: "A revisão redesenhava 99% dos carrosséis, e um de seis telas levava cerca de 8 minutos só de arte.",
-            trade: {
-              label: "O preço da escolha",
-              text: "No nosso teste, o Normal foi cerca de seis vezes mais rápido e custou metade, mas 3 de 5 carrosséis saíram com algum defeito visível. Por isso a revisão continua a um toque.",
-            },
             figures: [
               {
                 screen: "modos",
@@ -174,11 +185,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Pedir virou conversar",
+            title: "Um time de agentes virou um Dose só",
             body: [
-              "Ela escreve “um carrossel para sexta sobre colesterol” e o Dose entende o formato e o dia. Cada post guarda a própria conversa: dias depois, basta tocar nele no calendário e pedir a mudança ali mesmo.",
+              "O Dose nasceu como um time de agentes: um escrevia roteiro, outro criava arte, outro cuidava do marketing. Todos falavam no mesmo chat. A pessoa pedia uma coisa, o agente de marketing entendia outra, e o de arte só seguia depois do roteiro. Ela ficava presa no meio.",
+              "Juntamos tudo em um Dose só, que aprende e lembra. Por trás, um modelo orquestra: entende o pedido e aciona a IA ou a área certa, sem perder o contexto. Se é vídeo, pergunta se ela já gravou ou quer um roteiro. Se é uma página, leva para Páginas. Esse papel começou com o Claude Opus e hoje é do Gemini: conseguimos créditos no programa de startups do Google e aproveitamos para testar a troca.",
+              "Também testamos o contrário: mais cara de sistema e menos chat, para um caminho mais linear. Mostramos a algumas pessoas do time, e ninguém gostou. Voltamos à conversa e ampliamos o que ela entende. Hoje, cada post guarda a sua: dias depois, basta tocar nele no calendário e pedir a mudança.",
             ],
-            why: "Pedir em uma frase é mais natural do que aprender um sistema novo. E quem tem a ideia antes da data já pode começar.",
+            why: "Pedir em uma frase é mais natural do que aprender um sistema novo. Quem organiza o trabalho entre as IAs é o Dose, não a pessoa.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -188,10 +201,32 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "O pedido manda, não o template",
+            body: [
+              "Antes, os times de marketing e vendas tinham criado templates para ganhar qualidade e velocidade. Eles viraram um emaranhado de regras fixas no código. Conta de nutricionista pedia mesa de madeira e comida, até em um post sobre sono. Texto e imagem eram gerados separados e colados no lugar marcado, então saía texto sem contraste ou por cima do rosto.",
+              "Apagamos os templates. Agora o pedido vai para o modelo de imagem, o Nano Banana ou o GPT Image, junto com a identidade visual e as regras de marca de quem pediu. A arte nasce inteira, com texto e imagem pensados juntos.",
+            ],
+            why: "Quem sabe o assunto do post é quem pede. A profissão ajuda a entender o pedido, mas não decide a imagem.",
+            figures: [
+              {
+                screen: "sono-antes",
+                alt: "Carrossel sobre sono, antes: cinco telas escuras, todas com comida sobre mesa de madeira.",
+                caption:
+                  "Antes: um post sobre sono, com comida em todas as telas",
+              },
+              {
+                screen: "sono-depois",
+                alt: "O mesmo carrossel, depois: cama, despertador, celular na cabeceira, jantar leve e uma consulta.",
+                caption:
+                  "Depois, com os mesmos textos: cada imagem mostra o que a tela diz",
+              },
+            ],
+          },
+          {
             title: "O exemplo vem antes da página em branco",
             body: [
-              "Antes, os times de marketing e vendas tinham criado templates para ganhar qualidade e velocidade. Com o tempo, eles viraram um emaranhado de regras fixas no código. As peças saíam todas parecidas e longe do que a pessoa tinha pedido.",
-              "Muita gente não sabe o que pedir. O Início passou a mostrar exemplos por profissão, e “Quero um assim” abre a conversa com aquela referência.",
+              "Sem os templates, apareceu outra dificuldade: muita gente não sabia o que pedir. Trouxemos os modelos de volta, agora como exemplos. O Início mostra peças por profissão, e “Quero um assim” abre a conversa com aquela referência.",
+              "O exemplo entra só como inspiração. O pedido, a identidade visual e as regras de marca continuam no comando.",
             ],
             why: "Reconhecer algo de que gosta é mais fácil do que descrever do zero.",
             figures: [
@@ -208,11 +243,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Aprovar a semana com o polegar",
+            title: "50 posts prontos para aprovar",
             body: [
-              "As sugestões viraram uma pilha: para a direita aprova, para a esquerda recusa, para cima guarda. A peça ocupa a tela e a próxima aparece atrás.",
+              "O plano anual incluía 50 posts, mas eles chegavam como ideias em texto, no calendário, e a pessoa nem sempre percebia. Para transformar cada uma em post, ela ainda usava os próprios créditos.",
+              "Assim que entrei, criei as Sugestões. Os posts chegam prontos, em uma pilha: para a direita aprova, para a esquerda recusa, para cima guarda. Quem não sabe o que pedir já começa com algo na mão.",
+              "Eles vêm de 10 em 10, e a próxima leva só é criada quando a pessoa decide sobre a atual. Quem usa recebe os 50 prontos, e o custo de IA acompanha o uso real.",
             ],
-            why: "É uma escolha rápida, feita com uma mão, entre dois pacientes. Uma peça por vez não vira uma fila para zerar.",
+            why: "Aprovar dá menos trabalho do que pedir. É uma escolha rápida, feita com uma mão, entre dois pacientes.",
             figures: [
               {
                 screen: "pilha",
@@ -224,15 +261,16 @@ const story: CaseStory = {
           {
             title: "A porta ficou aberta",
             body: [
-              "Hoje dá para navegar pelo produto e fazer o primeiro pedido sem conta. O cadastro aparece no momento em que o Dose vai começar a criar, e o pedido segue sozinho depois dele.",
+              "As pessoas chegavam por anúncio ou pelo time de vendas e compravam pelo site sem conhecer o Dose por dentro. Das 59 contas que pagaram entre outubro e 25 de novembro, 56 não tinham feito nenhum pedido antes. Muita gente comprava por curiosidade, esperava outra coisa e se arrependia. Era um dos principais motivos do cancelamento.",
+              "Abrimos o produto. Hoje dá para navegar por ele e fazer o primeiro pedido sem conta. O cadastro aparece no momento em que o Dose vai começar a criar, e o pedido segue sozinho depois dele.",
+              "A venda também ganha com isso: recebe contatos que já usaram o Dose, e quem compra um plano sabe o que está levando.",
             ],
-            why: "O valor vem antes do compromisso.",
+            why: "A expectativa passa a vir do uso, e não só do anúncio. O valor vem antes do compromisso.",
             figures: [
               {
                 screen: "nova-conta",
                 alt: "Pedido de carrossel sobre hidratação, o plano em texto e o cartão para entrar com Google ou e-mail.",
-                caption:
-                  "Protótipo: com o plano em texto que ficou para depois",
+                caption: "Protótipo: o plano do post, em texto",
               },
             ],
           },
@@ -398,12 +436,9 @@ const story: CaseStory = {
             body: [
               "A customer paid for the annual plan and asked for the money back two days later. We retraced their path step by step: no technical failures, six product ones. They had sent a finished carousel to publish, and Dose created another one instead.",
               "Now, the finished images people send are the piece. And they choose the pace: Normal, which delivers fast, or Quality, which reviews the art before showing it.",
+              "In our test, Normal was about six times faster and cost half as much. It has improved a lot since then. Anyone who wants more care can ask for the review with one tap, with the art already finished.",
             ],
             why: "The review redrew 99% of carousels, and one with six screens took about 8 minutes on art alone.",
-            trade: {
-              label: "The price of the choice",
-              text: "In our test, Normal was about six times faster and cost half as much, but 3 out of 5 carousels came out with a visible flaw. That is why the review is still one tap away.",
-            },
             figures: [
               {
                 screen: "modos",
@@ -418,11 +453,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Asking became a conversation",
+            title: "A team of agents became a single Dose",
             body: [
-              "She writes “a carousel for Friday about cholesterol” and Dose understands the format and the day. Each post keeps its own conversation: days later, she just taps it on the calendar and asks for the change right there.",
+              "Dose was born as a team of agents: one wrote scripts, another created art, another handled marketing. They all spoke in the same chat. The person asked for one thing, the marketing agent understood another, and the art agent would only move on after the script. She was stuck in the middle.",
+              "We brought everything into a single Dose, which learns and remembers. Behind it, one model orchestrates: it understands the request and calls the right AI or area, without losing context. If it is a video, it asks whether she has already recorded it or wants a script. If it is a page, it takes her to Pages. Claude Opus had this role at first, and today it is Gemini: we got credits from Google's startup program and used them to test the switch.",
+              "We also tested the opposite: more of a system and less of a chat, for a more linear path. We showed it to a few people on the team, and nobody liked it. We went back to the conversation and expanded what it understands. Today each post keeps its own: days later, she just taps it on the calendar and asks for the change.",
             ],
-            why: "Asking in one sentence is more natural than learning a new system. And anyone with an idea before a date can already start.",
+            why: "Asking in one sentence is more natural than learning a new system. Organizing the work between AIs is up to Dose, not the person.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -432,10 +469,32 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "The request leads, not the template",
+            body: [
+              "Before, the marketing and sales teams had created templates to gain quality and speed. They became a tangle of hardcoded rules. A nutritionist's account called for wooden tables and food, even in a post about sleep. Text and image were generated separately and pasted into marked spots, so text came out with no contrast or over someone's face.",
+              "We deleted the templates. Now the request goes to the image model, Nano Banana or GPT Image, along with the visual identity and brand rules of whoever is asking. The art is created as a whole, with text and image designed together.",
+            ],
+            why: "The person asking knows what the post is about. Their profession helps to understand the request, but it doesn't decide the image.",
+            figures: [
+              {
+                screen: "sono-antes",
+                alt: "Carousel about sleep, before: five dark screens, all with food on a wooden table.",
+                caption:
+                  "Before: a post about sleep, with food on every screen",
+              },
+              {
+                screen: "sono-depois",
+                alt: "The same carousel, after: a bed, an alarm clock, a phone on the nightstand, a light dinner and an appointment.",
+                caption:
+                  "After, with the same text: each image shows what the screen says",
+              },
+            ],
+          },
+          {
             title: "The example comes before the blank page",
             body: [
-              "Before, the marketing and sales teams had created templates to gain quality and speed. Over time, they became a tangle of hardcoded rules. Every piece came out looking alike and far from what the person had asked for.",
-              "Many people don't know what to ask for. The home screen now shows examples by profession, and “I want one like this” opens the conversation with that reference.",
+              "Without the templates, another difficulty appeared: many people didn't know what to ask for. We brought the models back, now as examples. The home screen shows pieces by profession, and “I want one like this” opens the conversation with that reference.",
+              "The example is only inspiration. The request, the visual identity and the brand rules stay in charge.",
             ],
             why: "Recognizing something you like is easier than describing it from scratch.",
             figures: [
@@ -452,11 +511,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Approving the week with a thumb",
+            title: "50 posts ready to approve",
             body: [
-              "Suggestions became a stack: right approves, left rejects, up saves for later. The piece fills the screen and the next one shows behind it.",
+              "The annual plan included 50 posts, but they arrived as text ideas on the calendar, and people didn't always notice. To turn each one into a post, they still used their own credits.",
+              "As soon as I joined, I created Suggestions. Posts arrive finished, in a stack: right approves, left rejects, up saves for later. Anyone who doesn't know what to ask for already starts with something in hand.",
+              "They come 10 at a time, and the next batch is only created once the person has decided on the current one. Those who use it get all 50 finished, and AI costs follow actual use.",
             ],
-            why: "It is a quick choice, made with one hand, between two patients. One piece at a time never becomes a queue to clear.",
+            why: "Approving takes less work than asking. It is a quick choice, made with one hand, between two patients.",
             figures: [
               {
                 screen: "pilha",
@@ -468,14 +529,16 @@ const story: CaseStory = {
           {
             title: "The door is open",
             body: [
-              "Today people can browse the product and make their first request without an account. Sign-up appears when Dose is about to start creating, and the request carries on by itself afterwards.",
+              "People arrived through an ad or the sales team and bought on the website without knowing Dose from the inside. Of the 59 accounts that paid between October and November 25, 56 had made no request beforehand. Many bought out of curiosity, expected something else and regretted it. It was one of the main reasons for cancellations.",
+              "We opened the product. Today people can browse it and make their first request without an account. Sign-up appears when Dose is about to start creating, and the request carries on by itself afterwards.",
+              "Sales benefits too: it receives leads who have already used Dose, and anyone who buys a plan knows what they are getting.",
             ],
-            why: "Value comes before commitment.",
+            why: "Expectations now come from using it, not just from the ad. Value comes before commitment.",
             figures: [
               {
                 screen: "nova-conta",
                 alt: "A request for a carousel about hydration, the plan in text and a card to sign in with Google or email.",
-                caption: "Prototype: with the text plan left for later",
+                caption: "Prototype: the post plan, in text",
               },
             ],
           },
@@ -641,12 +704,9 @@ const story: CaseStory = {
             body: [
               "Un cliente pagó el plan anual y pidió el dinero de vuelta dos días después. Rehicimos su camino paso a paso: ninguna falla técnica, seis de producto. Había enviado un carrusel listo para publicar, y Dose creó otro en su lugar.",
               "Ahora, las imágenes que la persona envía listas son la pieza. Y elige el ritmo: Normal, que entrega rápido, o Calidad, que revisa el arte antes de mostrarlo.",
+              "En nuestra prueba, Normal fue unas seis veces más rápido y costó la mitad. Desde entonces, mejoró mucho. Quien quiere más cuidado pide la revisión con un toque, con el arte ya listo.",
             ],
             why: "La revisión rediseñaba el 99% de los carruseles, y uno de seis pantallas tardaba cerca de 8 minutos solo en el arte.",
-            trade: {
-              label: "El precio de la elección",
-              text: "En nuestra prueba, Normal fue unas seis veces más rápido y costó la mitad, pero 3 de 5 carruseles salieron con algún defecto visible. Por eso la revisión sigue a un toque.",
-            },
             figures: [
               {
                 screen: "modos",
@@ -661,11 +721,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Pedir se volvió conversar",
+            title: "Un equipo de agentes se volvió un solo Dose",
             body: [
-              "Ella escribe “un carrusel para el viernes sobre colesterol” y Dose entiende el formato y el día. Cada publicación guarda su propia conversación: días después, basta tocarla en el calendario y pedir el cambio ahí mismo.",
+              "Dose nació como un equipo de agentes: uno escribía guiones, otro creaba arte, otro se ocupaba del marketing. Todos hablaban en el mismo chat. La persona pedía una cosa, el agente de marketing entendía otra, y el de arte solo seguía después del guion. Ella quedaba atrapada en el medio.",
+              "Reunimos todo en un solo Dose, que aprende y recuerda. Por detrás, un modelo orquesta: entiende el pedido y activa la IA o el área correcta, sin perder el contexto. Si es un video, pregunta si ya lo grabó o quiere un guion. Si es una página, la lleva a Páginas. Ese papel empezó con Claude Opus y hoy es de Gemini: conseguimos créditos en el programa de startups de Google y los aprovechamos para probar el cambio.",
+              "También probamos lo contrario: más aspecto de sistema y menos chat, para un camino más lineal. Lo mostramos a algunas personas del equipo, y a nadie le gustó. Volvimos a la conversación y ampliamos lo que entiende. Hoy cada publicación guarda la suya: días después, basta tocarla en el calendario y pedir el cambio.",
             ],
-            why: "Pedir en una frase es más natural que aprender un sistema nuevo. Y quien tiene la idea antes que la fecha ya puede empezar.",
+            why: "Pedir en una frase es más natural que aprender un sistema nuevo. Quien organiza el trabajo entre las IA es Dose, no la persona.",
             figures: [
               {
                 screen: "conversa-do-post",
@@ -676,10 +738,32 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "El pedido manda, no la plantilla",
+            body: [
+              "Antes, los equipos de marketing y ventas habían creado plantillas para ganar calidad y velocidad. Se volvieron una maraña de reglas fijas en el código. Una cuenta de nutricionista pedía mesa de madera y comida, incluso en una publicación sobre el sueño. Texto e imagen se generaban por separado y se pegaban en el lugar marcado, así que salía texto sin contraste o encima de la cara.",
+              "Borramos las plantillas. Ahora el pedido va al modelo de imagen, Nano Banana o GPT Image, junto con la identidad visual y las reglas de marca de quien lo pidió. El arte nace entero, con texto e imagen pensados juntos.",
+            ],
+            why: "Quien sabe el tema de la publicación es quien pide. La profesión ayuda a entender el pedido, pero no decide la imagen.",
+            figures: [
+              {
+                screen: "sono-antes",
+                alt: "Carrusel sobre el sueño, antes: cinco pantallas oscuras, todas con comida sobre una mesa de madera.",
+                caption:
+                  "Antes: una publicación sobre el sueño, con comida en todas las pantallas",
+              },
+              {
+                screen: "sono-depois",
+                alt: "El mismo carrusel, después: cama, despertador, celular en la mesa de luz, cena liviana y una consulta.",
+                caption:
+                  "Después, con los mismos textos: cada imagen muestra lo que dice la pantalla",
+              },
+            ],
+          },
+          {
             title: "El ejemplo viene antes de la página en blanco",
             body: [
-              "Antes, los equipos de marketing y ventas habían creado plantillas para ganar calidad y velocidad. Con el tiempo, se volvieron una maraña de reglas fijas en el código. Todas las piezas salían parecidas y lejos de lo que la persona había pedido.",
-              "Mucha gente no sabe qué pedir. El Inicio pasó a mostrar ejemplos por profesión, y “Quiero uno así” abre la conversación con esa referencia.",
+              "Sin las plantillas, apareció otra dificultad: mucha gente no sabía qué pedir. Trajimos los modelos de vuelta, ahora como ejemplos. El Inicio muestra piezas por profesión, y “Quiero uno así” abre la conversación con esa referencia.",
+              "El ejemplo entra solo como inspiración. El pedido, la identidad visual y las reglas de marca siguen al mando.",
             ],
             why: "Reconocer algo que gusta es más fácil que describirlo desde cero.",
             figures: [
@@ -696,11 +780,13 @@ const story: CaseStory = {
             ],
           },
           {
-            title: "Aprobar la semana con el pulgar",
+            title: "50 publicaciones listas para aprobar",
             body: [
-              "Las sugerencias se volvieron una pila: a la derecha aprueba, a la izquierda rechaza, hacia arriba guarda. La pieza ocupa la pantalla y la siguiente aparece detrás.",
+              "El plan anual incluía 50 publicaciones, pero llegaban como ideas en texto, en el calendario, y la persona no siempre lo notaba. Para convertir cada una en publicación, todavía usaba sus propios créditos.",
+              "Apenas entré, creé las Sugerencias. Las publicaciones llegan listas, en una pila: a la derecha aprueba, a la izquierda rechaza, hacia arriba guarda. Quien no sabe qué pedir ya empieza con algo en la mano.",
+              "Vienen de 10 en 10, y la siguiente tanda solo se crea cuando la persona decide sobre la actual. Quien la usa recibe las 50 listas, y el costo de IA acompaña el uso real.",
             ],
-            why: "Es una elección rápida, hecha con una mano, entre dos pacientes. Una pieza por vez no se vuelve una cola por vaciar.",
+            why: "Aprobar da menos trabajo que pedir. Es una elección rápida, hecha con una mano, entre dos pacientes.",
             figures: [
               {
                 screen: "pilha",
@@ -712,15 +798,16 @@ const story: CaseStory = {
           {
             title: "La puerta quedó abierta",
             body: [
-              "Hoy se puede navegar por el producto y hacer el primer pedido sin cuenta. El registro aparece cuando Dose va a empezar a crear, y el pedido sigue solo después.",
+              "Las personas llegaban por un anuncio o por el equipo de ventas y compraban en el sitio sin conocer Dose por dentro. De las 59 cuentas que pagaron entre octubre y el 25 de noviembre, 56 no habían hecho ningún pedido antes. Mucha gente compraba por curiosidad, esperaba otra cosa y se arrepentía. Era uno de los principales motivos de cancelación.",
+              "Abrimos el producto. Hoy se puede navegar por él y hacer el primer pedido sin cuenta. El registro aparece en el momento en que Dose va a empezar a crear, y el pedido sigue solo después.",
+              "La venta también gana con esto: recibe contactos que ya usaron Dose, y quien compra un plan sabe lo que se lleva.",
             ],
-            why: "El valor viene antes que el compromiso.",
+            why: "La expectativa pasa a venir del uso, y no solo del anuncio. El valor viene antes que el compromiso.",
             figures: [
               {
                 screen: "nova-conta",
                 alt: "Pedido de un carrusel sobre hidratación, el plan en texto y la tarjeta para entrar con Google o e-mail.",
-                caption:
-                  "Prototipo: con el plan en texto que quedó para después",
+                caption: "Prototipo: el plan de la publicación, en texto",
               },
             ],
           },
