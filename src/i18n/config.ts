@@ -19,3 +19,7 @@ export const OG_LOCALES: Record<Locale, string> = {
   en: "en_US",
   es: "es_ES",
 };
+
+/** Drawn by scripts/generate-share-images.mjs, relative to public/. */
+export const shareImage = (locale: Locale, slug = "home"): string =>
+  `og/${slug}-${locale}.jpg`;
