@@ -22,7 +22,7 @@
       (function () {
         var p = new URLSearchParams(window.location.search).get("p");
         if (p) {
-          history.replaceState(null, "", "/portfolio/" + p);
+          history.replaceState(null, "", "/" + p);
         }
       })();
     </script>
