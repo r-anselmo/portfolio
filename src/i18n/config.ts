@@ -6,7 +6,7 @@ export function isLocale(value: string): value is Locale {
   return LOCALES.includes(value as Locale);
 }
 
-export const SITE_ORIGIN = "https://r-anselmo.github.io";
+export const SITE_ORIGIN = "https://rodrigoanselmo.com";
 
 export const LOCALE_LABELS: Record<Locale, string> = {
   pt: "PT",
