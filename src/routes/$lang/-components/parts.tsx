@@ -3,9 +3,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { LOCALES, LOCALE_LABELS } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
+import { consentCopy } from "@/i18n/consent";
+import { useLocale } from "@/i18n/context";
 import type { HomeCopy } from "@/i18n/home";
 
-const EMAIL = "rodrigoanselmodasilva@gmail.com";
+export const EMAIL = "rodrigoanselmodasilva@gmail.com";
 
 export const css = (vars: Record<string, string | number>) =>
   vars as CSSProperties;
@@ -73,6 +75,7 @@ function CopyEmail({ t }: { t: HomeCopy }) {
     <button
       type="button"
       className={done ? "copy done" : "copy"}
+      data-ev="contact_click:email_copy"
       onClick={() =>
         navigator.clipboard.writeText(EMAIL).then(
           () => setDone(true),
@@ -170,6 +173,7 @@ export function Languages({ t, locale }: { t: HomeCopy; locale: Locale }) {
           to="."
           params={(p: Record<string, string>) => ({ ...p, lang: l })}
           hrefLang={l}
+          data-ev={`language_change:${l}`}
           resetScroll={false}
           aria-current={l === locale ? "true" : undefined}
         >
@@ -182,6 +186,7 @@ export function Languages({ t, locale }: { t: HomeCopy; locale: Locale }) {
 
 /** O convite final, igual na home e no fim de cada case. */
 export function Talk({ t, children }: { t: HomeCopy; children?: ReactNode }) {
+  const locale = useLocale();
   return (
     <section className="talk" id="contato" aria-labelledby="h-talk">
       <Title id="h-talk" parts={t.talk} />
@@ -205,6 +210,11 @@ export function Talk({ t, children }: { t: HomeCopy; children?: ReactNode }) {
         <CopyEmail t={t} />
       </p>
       {children}
+      <p className="priv">
+        <Link to="/$lang/privacy" params={{ lang: locale }}>
+          {consentCopy[locale].privacy}
+        </Link>
+      </p>
     </section>
   );
 }

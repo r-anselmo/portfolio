@@ -851,6 +851,21 @@
   font-style: normal;
 }
 
+.hm .priv {
+  margin-top: 16px !important;
+  font-size: 16px;
+}
+.hm .priv a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mut);
+  text-underline-offset: 5px;
+}
+.hm .priv a:hover {
+  color: #fff;
+}
+
 /* Menu */
 .hm .bar {
   position: fixed;

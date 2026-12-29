@@ -27,7 +27,7 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 });
 
-let config, dictionaries, stories, homeCopy, renderRoute;
+let config, dictionaries, stories, homeCopy, privacyCopy, renderRoute;
 try {
   config = await server.ssrLoadModule("/src/i18n/config.ts");
   ({ dictionaries } = await server.ssrLoadModule(
@@ -37,6 +37,7 @@ try {
     "/src/data/cases/stories/index.ts",
   ));
   ({ homeCopy } = await server.ssrLoadModule("/src/i18n/home.ts"));
+  ({ privacyCopy } = await server.ssrLoadModule("/src/i18n/privacy.ts"));
   ({ renderRoute } = await server.ssrLoadModule("/src/entry-server.tsx"));
 } finally {
   await server.close();
@@ -88,6 +89,7 @@ function assetTags(routeFile) {
   ];
 }
 const HOME_ASSETS = assetTags("index.tsx");
+const PRIVACY_ASSETS = assetTags("privacy.tsx");
 const CASE_ASSETS = assetTags("cases/$slug.tsx");
 
 const PERSON_ID = `${SITE_ORIGIN}/#person`;
@@ -199,6 +201,21 @@ for (const locale of LOCALES) {
   await write(`${locale}.html`, home);
   await write(`${locale}/index.html`, home);
   if (locale === DEFAULT_LOCALE) await write("index.html", home);
+  count++;
+
+  // Reachable from every page, but left out of the sitemap.
+  await write(
+    `${locale}/privacy.html`,
+    await render({
+      locale,
+      route: "/privacy",
+      title: privacyCopy[locale].docTitle,
+      description: privacyCopy[locale].description,
+      type: "website",
+      assets: PRIVACY_ASSETS,
+      graph: [person(locale)],
+    }),
+  );
   count++;
 
   for (const story of stories) {
