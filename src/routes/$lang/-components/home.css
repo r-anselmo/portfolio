@@ -187,16 +187,17 @@
 .hm h1 .w {
   display: block;
 }
-.hm.mo h1 .w > span {
+/* A abertura é só CSS: começa com o HTML, sem esperar o script. */
+.hm h1 .w > span {
   animation: hm-rise 1s 0.25s var(--out) both;
 }
-.hm.mo h1 .w + .w > span {
+.hm h1 .w + .w > span {
   animation-delay: 0.36s;
 }
-.hm.mo .hero :is(.lead, .acts) {
+.hm .hero :is(.lead, .acts) {
   animation: hm-up 0.8s 0.7s var(--out) both;
 }
-.hm.mo .hero .acts {
+.hm .hero .acts {
   animation-delay: 0.85s;
 }
 .hm .role {
@@ -891,7 +892,7 @@
     width 0.5s var(--out),
     opacity 0.3s;
 }
-.hm.mo .bar {
+.hm .bar {
   animation: hm-bar 0.7s 1.1s var(--out) both;
 }
 
@@ -1155,6 +1156,19 @@
 }
 .hm .role .rest {
   visibility: hidden;
+}
+/* Espera o script para digitar; se ele não vier, o texto aparece sozinho. */
+.hm .role:not(.typing) > [aria-hidden] {
+  animation: hm-wait 3s both;
+}
+@keyframes hm-wait {
+  from,
+  99% {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
 }
 
 /* Respiro da home no computador. Dentro do grupo, menos espaço; entre grupos, mais. */

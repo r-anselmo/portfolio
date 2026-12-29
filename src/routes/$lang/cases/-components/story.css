@@ -81,16 +81,16 @@
   line-height: 1.4;
   margin-top: 4px;
 }
-.st.mo .open > * {
+.st .open > * {
   animation: hm-up 0.8s var(--out) both;
 }
-.st.mo .open > :nth-child(2) {
+.st .open > :nth-child(2) {
   animation-delay: 0.06s;
 }
-.st.mo .open > :nth-child(3) {
+.st .open > :nth-child(3) {
   animation-delay: 0.14s;
 }
-.st.mo .open > :nth-child(4) {
+.st .open > :nth-child(4) {
   animation-delay: 0.22s;
 }
 

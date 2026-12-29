@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { CASE_COLORS } from "@/data/cases/colors";
@@ -67,10 +67,12 @@ function Role({ t }: { t: HomeCopy }) {
   // Cada cargo é um bloco: a quebra de linha é a mesma do início ao fim.
   const roles = t.role.split(SEP);
   const [size, setSize] = useState(t.role.length);
+  const [typing, setTyping] = useState(false);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = 0;
     setSize(0);
+    setTyping(true);
     const id = setInterval(() => {
       setSize(++i);
       if (i >= t.role.length) clearInterval(id);
@@ -79,7 +81,7 @@ function Role({ t }: { t: HomeCopy }) {
   }, [t]);
   // O texto inteiro já ocupa o lugar dele: digitar não empurra a página.
   return (
-    <p className="role">
+    <p className={typing ? "role typing" : "role"}>
       <span className="sr">{t.role}</span>
       <span aria-hidden="true">
         {roles.map((role, n) => {
@@ -108,11 +110,14 @@ function Role({ t }: { t: HomeCopy }) {
 }
 
 function Clock({ t, locale }: { t: HomeCopy; locale: Locale }) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
+  // Sem hora no HTML: a do build estaria errada para quem abre a página.
+  const [now, setNow] = useState<Date | null>(null);
+  useLayoutEffect(() => {
+    setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 10_000);
     return () => clearInterval(id);
   }, []);
+  if (!now) return null;
   const [h, m] = new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     minute: "2-digit",
