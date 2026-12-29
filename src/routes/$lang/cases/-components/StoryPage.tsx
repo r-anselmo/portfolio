@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ReactNode, Ref } from "react";
 import { Link } from "@tanstack/react-router";
 import { CASE_COLORS } from "@/data/cases/colors";
 import { nextHomeCase } from "@/data/cases/home";
+import { PREVIEWS } from "@/data/cases/previews";
 import type { CaseStory, StoryChange, StoryFigure } from "@/data/cases/stories";
 import type { StoryChart, StoryContent } from "@/data/cases/stories/types";
 import type { Locale } from "@/i18n/config";
@@ -38,6 +39,43 @@ function screenUrl(story: CaseStory, figure: StoryFigure) {
   return `${import.meta.env.BASE_URL}cases/${story.slug}/${story.screens[figure.screen].file}`;
 }
 
+const preview = (story: CaseStory, file: string) => {
+  const tiny = PREVIEWS[`${story.slug}/${file}`];
+  return tiny ? `url(data:image/webp;base64,${tiny})` : "none";
+};
+
+/** Volta ao cartão do case na home, sem percorrer a página toda até lá. */
+function Exit({
+  lang,
+  to,
+  className,
+  label,
+  children,
+  ref,
+}: {
+  lang: Locale;
+  to: string;
+  className: string;
+  label?: string;
+  children: ReactNode;
+  ref?: Ref<HTMLAnchorElement>;
+}) {
+  return (
+    <Link
+      ref={ref}
+      className={className}
+      to="/$lang"
+      params={{ lang }}
+      hash={to}
+      hashScrollIntoView={{ behavior: "instant" }}
+      aria-label={label}
+      title={label}
+    >
+      {children}
+    </Link>
+  );
+}
+
 /** A última palavra do título leva a cor, como na home. */
 function split(title: string): [string, string] {
   const at = title.lastIndexOf(" ");
@@ -53,10 +91,33 @@ function Screen({
   figure: StoryFigure;
   eager?: boolean;
 }) {
+  const t = homeCopy[useLocale()];
   const screen = story.screens[figure.screen];
+  const { mobile } = screen;
+  const box = useRef<HTMLDivElement>(null);
+  const img = useRef<HTMLImageElement>(null);
+  const [tries, setTries] = useState(0);
+  // "late": chegou com a pessoa olhando, então entra suave.
+  const [state, setState] = useState<"wait" | "ok" | "late" | "fail">("wait");
+  // O HTML vem pronto: a imagem pode ter chegado (ou falhado) antes do React.
+  useEffect(() => {
+    if (img.current?.complete)
+      setState(img.current.naturalWidth ? "ok" : "fail");
+  }, []);
+
   return (
-    <div className={`sc f-${frameOf(story, figure)}`}>
-      <picture>
+    <div
+      ref={box}
+      tabIndex={-1}
+      className={`sc f-${frameOf(story, figure)} is-${state}`}
+      style={css({
+        "--pre": preview(story, screen.file),
+        "--pre-m": preview(story, (mobile ?? screen).file),
+        "--ar": screen.width / screen.height,
+        "--ar-m": (mobile ?? screen).width / (mobile ?? screen).height,
+      })}
+    >
+      <picture key={tries}>
         {screen.mobile && (
           <source
             media="(max-width: 767px)"
@@ -66,13 +127,31 @@ function Screen({
           />
         )}
         <img
+          ref={img}
+          onLoad={() => setState((s) => (s === "ok" ? s : "late"))}
+          onError={() => setState("fail")}
           src={screenUrl(story, figure)}
           width={screen.width}
           height={screen.height}
           alt={figure.alt}
-          loading={eager ? "eager" : "lazy"}
+          loading={eager || tries ? "eager" : "lazy"}
         />
       </picture>
+      {state === "fail" && (
+        <div className="oops">
+          <p>{t.imageFailed}</p>
+          <button
+            type="button"
+            onClick={() => {
+              box.current?.focus({ preventScroll: true });
+              setState("wait");
+              setTries((n) => n + 1);
+            }}
+          >
+            {t.retry}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -299,6 +378,16 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
   useStoryMotion(root);
 
   const end = useRef<HTMLElement>(null);
+  // O "voltar" entra na barra quando o do topo sai da tela.
+  const exit = useRef<HTMLAnchorElement>(null);
+  const [exitGone, setExitGone] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) =>
+      setExitGone(!e.isIntersecting),
+    );
+    seen.observe(exit.current!);
+    return () => seen.disconnect();
+  }, []);
   useEffect(
     () => whenMeasuring(() => track("case_open", story.slug)),
     [story.slug],
@@ -338,9 +427,9 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
     >
       <div className="prog" aria-hidden="true" />
       <header className="top">
-        <Link className="back" to="/$lang" params={{ lang }} hash="cases">
+        <Exit ref={exit} className="back" lang={lang} to={`case-${story.slug}`}>
           <span aria-hidden="true">←</span> {t.case.backToPortfolio}
-        </Link>
+        </Exit>
         <Languages t={h} locale={locale} />
       </header>
 
@@ -505,12 +594,30 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
             <Arrow />
           </Link>
         </nav>
+        <p className="all">
+          <Exit className="btn l" lang={lang} to="cases">
+            {h.allCases}
+          </Exit>
+        </p>
 
         <Talk t={h} />
       </main>
 
       <Bar
         label={c.product}
+        toTop={h.toTop}
+        back={
+          <Exit
+            className={exitGone ? "out on" : "out"}
+            lang={lang}
+            to={`case-${story.slug}`}
+            label={t.case.backToPortfolio}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12H4m6-6-6 6 6 6" />
+            </svg>
+          </Exit>
+        }
         items={[
           { id: "contexto", label: h.story.context },
           { id: "mudancas", label: h.story.changes },

@@ -92,19 +92,61 @@ function CopyEmail({ t }: { t: HomeCopy }) {
   );
 }
 
+/** Depois de duas telas, voltar ao topo vale um botão. */
+function ToTop({ label }: { label: string }) {
+  const [far, setFar] = useState(false);
+  // No celular ele cobre o texto: só aparece para quem já está subindo.
+  const [rising, setRising] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      setFar(scrollY > innerHeight * 2);
+      if (Math.abs(scrollY - last) < 8) return;
+      setRising(scrollY < last);
+      last = scrollY;
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <button
+      type="button"
+      className={`totop${far ? " far" : ""}${rising ? " rising" : ""}`}
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        // O botão some ao chegar: o foco segue para o título.
+        const h1 = document.querySelector("h1");
+        h1?.setAttribute("tabindex", "-1");
+        h1?.focus({ preventScroll: true });
+        scrollTo({ top: 0 });
+      }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20V4m-6 6 6-6 6 6" />
+      </svg>
+    </button>
+  );
+}
+
 /** Uma pílula só, que desliza até a seção em que a pessoa está. */
 export function Bar({
   label,
   items,
-  children,
+  toTop,
+  back,
 }: {
   label: string;
   items: { id: string; label: string }[];
-  children?: ReactNode;
+  toTop: string;
+  /** A saída da página, à esquerda das seções. */
+  back?: ReactNode;
 }) {
   const [active, setActive] = useState(-1);
   const [pill, setPill] = useState({ left: 0, width: 0 });
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  const tabs = useRef<HTMLDivElement>(null);
   const ids = items.map((i) => i.id).join(" ");
 
   useEffect(() => {
@@ -119,7 +161,9 @@ export function Bar({
         });
         setActive(seen.size ? Math.max(...seen) : -1);
       },
-      { rootMargin: "-50% 0px -49% 0px" },
+      // Conta toda seção que já passou do meio da tela: os trechos sem item
+      // próprio na barra continuam na última seção alcançada.
+      { rootMargin: "9999999px 0px -50% 0px" },
     );
     all.forEach((id) => {
       const el = document.getElementById(id);
@@ -134,32 +178,39 @@ export function Bar({
       if (a) setPill({ left: a.offsetLeft, width: a.offsetWidth });
     };
     place();
-    document.fonts?.ready.then(place);
-    addEventListener("resize", place);
-    return () => removeEventListener("resize", place);
+    // Os rótulos mudam de lugar com a janela, a fonte e o botão de voltar.
+    const o = new ResizeObserver(place);
+    links.current.forEach((a) => a && o.observe(a));
+    o.observe(tabs.current!);
+    return () => o.disconnect();
   }, [active, label]);
 
   return (
-    <nav className="bar" aria-label={label}>
-      {children}
-      <span
-        className="pill"
-        aria-hidden="true"
-        style={{ ...pill, opacity: active < 0 ? 0 : 1 }}
-      />
-      {items.map((item, i) => (
-        <a
-          key={item.id}
-          ref={(el) => {
-            links.current[i] = el;
-          }}
-          href={`#${item.id}`}
-          aria-current={active === i ? "true" : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <>
+      <nav className="bar" aria-label={label}>
+        {back}
+        <div className="tabs" ref={tabs}>
+          <span
+            className="pill"
+            aria-hidden="true"
+            style={{ ...pill, opacity: active < 0 ? 0 : 1 }}
+          />
+          {items.map((item, i) => (
+            <a
+              key={item.id}
+              ref={(el) => {
+                links.current[i] = el;
+              }}
+              href={`#${item.id}`}
+              aria-current={active === i ? "true" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+      <ToTop label={toTop} />
+    </>
   );
 }
 
