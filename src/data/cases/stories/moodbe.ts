@@ -4,6 +4,20 @@ const story: CaseStory = {
   slug: "moodbe",
   cover: "encontros.webp",
   screens: {
+    "matriz-csd": {
+      file: "matriz-csd.webp",
+      width: 2864,
+      height: 1206,
+      frame: "plain",
+      mobile: { file: "matriz-csd-m.webp", width: 1910, height: 2322 },
+    },
+    "analise-cadastro": {
+      file: "analise-cadastro.webp",
+      width: 2452,
+      height: 2452,
+      frame: "plain",
+      mobile: { file: "analise-cadastro-m.webp", width: 1140, height: 1470 },
+    },
     habitos: {
       file: "habitos.webp",
       width: 1170,
@@ -131,6 +145,20 @@ const story: CaseStory = {
           {
             title: "Redesenhar o fluxo",
             body: "Refiz o caminho do cadastro ao encontro confirmado, pedindo cada informação no momento em que ela ajuda.",
+          },
+        ],
+        figures: [
+          {
+            screen: "matriz-csd",
+            alt: "Quadro com três colunas: certezas, suposições e dúvidas sobre o app, com um cartão para cada hipótese.",
+            caption:
+              "O que era certeza, suposição ou dúvida antes das entrevistas",
+          },
+          {
+            screen: "analise-cadastro",
+            alt: "Trecho do quadro: telas do cadastro ligadas por setas, a descrição do problema e os vieses cognitivos envolvidos.",
+            caption:
+              "A análise do cadastro, tela a tela, com o que trava a decisão",
           },
         ],
       },
@@ -352,6 +380,20 @@ const story: CaseStory = {
             body: "I rebuilt the path from sign-up to confirmed date, asking for each piece of information when it helps.",
           },
         ],
+        figures: [
+          {
+            screen: "matriz-csd",
+            alt: "Board with three columns: certainties, suppositions and doubts about the app, with a card for each hypothesis.",
+            caption:
+              "What was certain, assumed or in doubt before the interviews",
+          },
+          {
+            screen: "analise-cadastro",
+            alt: "Part of the board: sign-up screens linked by arrows, the problem description and the cognitive biases involved.",
+            caption:
+              "The sign-up analysis, screen by screen, with what holds back the decision",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -569,6 +611,20 @@ const story: CaseStory = {
           {
             title: "Rediseñar el flujo",
             body: "Rehíce el camino del registro a la cita confirmada, pidiendo cada dato en el momento en que ayuda.",
+          },
+        ],
+        figures: [
+          {
+            screen: "matriz-csd",
+            alt: "Tablero con tres columnas: certezas, suposiciones y dudas sobre la app, con una tarjeta para cada hipótesis.",
+            caption:
+              "Lo que era certeza, suposición o duda antes de las entrevistas",
+          },
+          {
+            screen: "analise-cadastro",
+            alt: "Parte del tablero: pantallas del registro unidas por flechas, la descripción del problema y los sesgos cognitivos.",
+            caption:
+              "El análisis del registro, pantalla por pantalla, con lo que frena la decisión",
           },
         ],
       },

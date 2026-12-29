@@ -4,6 +4,13 @@ const story: CaseStory = {
   slug: "eadtech",
   cover: "interesses.webp",
   screens: {
+    "diagrama-afinidade": {
+      file: "diagrama-afinidade.webp",
+      width: 3310,
+      height: 1350,
+      frame: "plain",
+      mobile: { file: "diagrama-afinidade-m.webp", width: 660, height: 1050 },
+    },
     "aula-celular": {
       file: "aula-celular.webp",
       width: 1170,
@@ -124,6 +131,14 @@ const story: CaseStory = {
           {
             title: "Sentar com quem vai usar",
             body: "Sentei com a equipe do cliente, analisei tudo o que ela já tinha e recriei o projeto com base nas dores e necessidades dela.",
+          },
+        ],
+        figures: [
+          {
+            screen: "diagrama-afinidade",
+            alt: "Diagrama de afinidade com notas agrupadas em navegação, layout, funcionalidades, comunidade e gamificação.",
+            caption:
+              "O que encontramos na plataforma antiga, agrupado por tema",
           },
         ],
       },
@@ -294,6 +309,13 @@ const story: CaseStory = {
             body: "I sat down with the client's team, analyzed everything they already had and recreated the project based on their pains and needs.",
           },
         ],
+        figures: [
+          {
+            screen: "diagrama-afinidade",
+            alt: "Affinity diagram with notes grouped into navigation, layout, features, community and gamification.",
+            caption: "What we found on the old platform, grouped by topic",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -460,6 +482,14 @@ const story: CaseStory = {
           {
             title: "Sentarse con quien la va a usar",
             body: "Me senté con el equipo del cliente, analicé todo lo que ya tenía y recreé el proyecto a partir de sus dolores y necesidades.",
+          },
+        ],
+        figures: [
+          {
+            screen: "diagrama-afinidade",
+            alt: "Diagrama de afinidad con notas agrupadas en navegación, diseño, funcionalidades, comunidad y gamificación.",
+            caption:
+              "Lo que encontramos en la plataforma antigua, agrupado por tema",
           },
         ],
       },

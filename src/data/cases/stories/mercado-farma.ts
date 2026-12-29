@@ -4,6 +4,19 @@ const story: CaseStory = {
   slug: "mercado-farma",
   cover: "entrada.webp",
   screens: {
+    objetivos: {
+      file: "objetivos.webp",
+      width: 2246,
+      height: 1706,
+      frame: "plain",
+    },
+    "banco-de-ideias": {
+      file: "banco-de-ideias.webp",
+      width: 2730,
+      height: 1230,
+      frame: "plain",
+      mobile: { file: "banco-de-ideias-m.webp", width: 1350, height: 985 },
+    },
     entrada: {
       file: "entrada.webp",
       width: 2400,
@@ -120,6 +133,18 @@ const story: CaseStory = {
           {
             title: "Conferir a medição",
             body: "O GA4 não estava bem configurado, e faltavam gatilhos para reter, recuperar e avisar quem já comprava.",
+          },
+        ],
+        figures: [
+          {
+            screen: "objetivos",
+            alt: "Quadro com seis objetivos, como unificar pedidos e canais em um só ambiente e reduzir ferramentas paralelas.",
+            caption: "Os objetivos do Mercado Farma nas feiras",
+          },
+          {
+            screen: "banco-de-ideias",
+            alt: "Tabela de ideias para a feira, com o objetivo e as ações sugeridas para cada uma.",
+            caption: "O banco de ideias para as feiras, de onde saiu a Rota",
           },
         ],
       },
@@ -338,6 +363,19 @@ const story: CaseStory = {
             body: "GA4 wasn't well configured, and there were no triggers to retain, win back or notify existing buyers.",
           },
         ],
+        figures: [
+          {
+            screen: "objetivos",
+            alt: "Board with six goals, such as bringing orders and channels into one place and reducing side tools.",
+            caption: "Mercado Farma’s goals at trade fairs",
+          },
+          {
+            screen: "banco-de-ideias",
+            alt: "Table of ideas for the trade fair, with the goal and suggested actions for each one.",
+            caption:
+              "The idea bank for the trade fairs, where the Route came from",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -552,6 +590,19 @@ const story: CaseStory = {
           {
             title: "Revisar la medición",
             body: "GA4 no estaba bien configurado, y faltaban disparadores para retener, recuperar y avisar a quienes ya compraban.",
+          },
+        ],
+        figures: [
+          {
+            screen: "objetivos",
+            alt: "Tablero con seis objetivos, como unificar pedidos y canales en un solo ambiente y reducir herramientas paralelas.",
+            caption: "Los objetivos de Mercado Farma en las ferias",
+          },
+          {
+            screen: "banco-de-ideias",
+            alt: "Tabla de ideas para la feria, con el objetivo y las acciones sugeridas para cada una.",
+            caption:
+              "El banco de ideas para las ferias, de donde salió la Ruta",
           },
         ],
       },

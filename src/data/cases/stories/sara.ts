@@ -4,6 +4,18 @@ const story: CaseStory = {
   slug: "sara",
   cover: "inicio.webp",
   screens: {
+    prioridades: {
+      file: "prioridades.webp",
+      width: 1594,
+      height: 2074,
+      frame: "plain",
+    },
+    "matriz-prioridades": {
+      file: "matriz-prioridades.webp",
+      width: 1847,
+      height: 2086,
+      frame: "plain",
+    },
     "bula-video": {
       file: "bula-video.webp",
       width: 1170,
@@ -104,6 +116,35 @@ const story: CaseStory = {
           "A bula de papel tem tudo, em letra pequena e em linguagem técnica. Quem abre costuma ter uma pergunta só: posso tomar, quanto, e o que faço se esquecer?",
           "E quem pergunta muda muito. Idosos, mães e pessoas com enfermidades agem, pesquisam e buscam de formas diferentes. Por isso, a maior preocupação era a acessibilidade e a hierarquia da informação.",
           "Entramos com o design: éramos três designers, e eu liderava como head. O desenvolvimento e a PO eram da própria Sara.",
+        ],
+      },
+      path: {
+        title: "Como chegamos lá",
+        steps: [
+          {
+            title: "Listar o que podia melhorar",
+            body: "Reunimos em uma lista os problemas e as oportunidades: da busca e da página do produto aos lembretes pelo WhatsApp.",
+          },
+          {
+            title: "Dar nota a cada ideia",
+            body: "Cada item recebeu uma nota de importância e outra de viabilidade.",
+          },
+          {
+            title: "Ver o que não podia faltar",
+            body: "As notas foram para um gráfico. Conhecer o público e a entrada pelo QR code ficaram entre o que era fundamental.",
+          },
+        ],
+        figures: [
+          {
+            screen: "prioridades",
+            alt: "Tabela com os problemas e as oportunidades, cada um com nota de importância e de viabilidade.",
+            caption: "Cada oportunidade com a sua nota",
+          },
+          {
+            screen: "matriz-prioridades",
+            alt: "Gráfico que posiciona as oportunidades por importância e marca o que é fundamental incluir.",
+            caption: "As notas no gráfico, para ver o que não podia faltar",
+          },
         ],
       },
       changes: {
@@ -277,6 +318,35 @@ const story: CaseStory = {
           "We came in with design: we were three designers, and I led as head. The developers and the product owner were from Sara itself.",
         ],
       },
+      path: {
+        title: "How we got there",
+        steps: [
+          {
+            title: "Listing what could improve",
+            body: "We gathered the problems and opportunities in one list: from search and the product page to WhatsApp reminders.",
+          },
+          {
+            title: "Scoring each idea",
+            body: "Each item received one score for importance and another for viability.",
+          },
+          {
+            title: "Seeing what could not be missing",
+            body: "The scores went onto a chart. Knowing the audience and the QR code entry were among the essentials.",
+          },
+        ],
+        figures: [
+          {
+            screen: "prioridades",
+            alt: "Table with the problems and opportunities, each scored for importance and viability.",
+            caption: "Each opportunity with its score",
+          },
+          {
+            screen: "matriz-prioridades",
+            alt: "Chart that places the opportunities by importance and marks what is essential to include.",
+            caption: "The scores on a chart, to see what could not be missing",
+          },
+        ],
+      },
       changes: {
         title: "What changed",
         whyLabel: "Why",
@@ -446,6 +516,35 @@ const story: CaseStory = {
           "El prospecto en papel tiene todo, en letra pequeña y lenguaje técnico. Quien lo abre suele tener una sola pregunta: ¿puedo tomarlo, cuánto, y qué hago si me olvido?",
           "Y quien pregunta cambia mucho. Personas mayores, madres y personas con enfermedades actúan, investigan y buscan de formas distintas. Por eso, la mayor preocupación era la accesibilidad y la jerarquía de la información.",
           "Entramos con el diseño: éramos tres diseñadores, y yo lideraba como head. El desarrollo y la PO eran de la propia Sara.",
+        ],
+      },
+      path: {
+        title: "Cómo llegamos ahí",
+        steps: [
+          {
+            title: "Listar lo que podía mejorar",
+            body: "Reunimos en una lista los problemas y las oportunidades: de la búsqueda y la página del producto a los recordatorios por WhatsApp.",
+          },
+          {
+            title: "Dar nota a cada idea",
+            body: "Cada punto recibió una nota de importancia y otra de viabilidad.",
+          },
+          {
+            title: "Ver lo que no podía faltar",
+            body: "Las notas pasaron a un gráfico. Conocer al público y la entrada por el código QR quedaron entre lo fundamental.",
+          },
+        ],
+        figures: [
+          {
+            screen: "prioridades",
+            alt: "Tabla con los problemas y las oportunidades, cada uno con nota de importancia y de viabilidad.",
+            caption: "Cada oportunidad con su nota",
+          },
+          {
+            screen: "matriz-prioridades",
+            alt: "Gráfico que ubica las oportunidades por importancia y marca lo que es fundamental incluir.",
+            caption: "Las notas en el gráfico, para ver lo que no podía faltar",
+          },
         ],
       },
       changes: {

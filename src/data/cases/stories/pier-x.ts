@@ -4,6 +4,19 @@ const story: CaseStory = {
   slug: "pier-x",
   cover: "horas.webp",
   screens: {
+    "fluxo-da-planilha": {
+      file: "fluxo-da-planilha.webp",
+      width: 2379,
+      height: 1339,
+      frame: "plain",
+      mobile: { file: "fluxo-da-planilha-m.webp", width: 585, height: 936 },
+    },
+    "mapa-de-acessos": {
+      file: "mapa-de-acessos.webp",
+      width: 1183,
+      height: 994,
+      frame: "plain",
+    },
     horas: {
       file: "horas.webp",
       width: 2400,
@@ -74,6 +87,36 @@ const story: CaseStory = {
           "O cliente nos procurou com uma dor clara: estava difícil de usar. Muita gente com acesso não entrava na plataforma e mandava tudo para os consultores da Pieracciani, a empresa-mãe, que preenchiam no lugar dela.",
           "Os consultores também resistiam. A cultura do Excel era forte, e eles achavam que a plataforma demorava mais do que ajudava.",
           "No design, éramos eu e outra UX/UI designer. Testamos as mudanças ao longo do projeto, com protótipos no Figma e testes no Maze.",
+        ],
+      },
+      path: {
+        title: "Como chegamos lá",
+        steps: [
+          {
+            title: "Achar onde a planilha travava",
+            body: "Já dava para enviar as horas por planilha. O problema aparecia quando o arquivo não seguia os campos fixos do sistema.",
+          },
+          {
+            title: "Desenhar o caminho do arquivo",
+            body: "Da leitura à importação, definimos o que o sistema confere sozinho: linhas vazias, informações duplicadas, dados em conflito e limite de horas.",
+          },
+          {
+            title: "Mapear os acessos",
+            body: "Listamos as áreas da plataforma e separamos quem só visualiza de quem também edita.",
+          },
+        ],
+        figures: [
+          {
+            screen: "fluxo-da-planilha",
+            alt: "Parte do quadro: fluxo do envio da planilha, com o que o sistema lê, mapeia e confere em cada etapa.",
+            caption:
+              "O caminho da planilha, com o que o sistema confere sozinho",
+          },
+          {
+            screen: "mapa-de-acessos",
+            alt: "Parte do mapa de acessos: cada área da plataforma se divide em visualizar e editar.",
+            caption: "O mapa de acessos: quem só visualiza e quem também edita",
+          },
         ],
       },
       changes: {
@@ -217,6 +260,36 @@ const story: CaseStory = {
           "On design, it was me and another UX/UI designer. We tested the changes throughout the project, with Figma prototypes and Maze tests.",
         ],
       },
+      path: {
+        title: "How we got there",
+        steps: [
+          {
+            title: "Finding where the spreadsheet got stuck",
+            body: "Hours could already be sent by spreadsheet. The problem came when the file did not follow the system’s fixed fields.",
+          },
+          {
+            title: "Designing the file’s path",
+            body: "From reading to import, we defined what the system checks on its own: empty rows, duplicate information, conflicting data and hour limits.",
+          },
+          {
+            title: "Mapping access",
+            body: "We listed the areas of the platform and separated who can only view from who can also edit.",
+          },
+        ],
+        figures: [
+          {
+            screen: "fluxo-da-planilha",
+            alt: "Part of the board: spreadsheet upload flow, with what the system reads, maps and checks at each step.",
+            caption:
+              "The spreadsheet’s path, with what the system checks on its own",
+          },
+          {
+            screen: "mapa-de-acessos",
+            alt: "Part of the access map: each area of the platform splits into view and edit.",
+            caption: "The access map: who can only view and who can also edit",
+          },
+        ],
+      },
       changes: {
         title: "What changed",
         whyLabel: "Why",
@@ -357,6 +430,37 @@ const story: CaseStory = {
           "El cliente nos buscó con un dolor claro: era difícil de usar. Mucha gente con acceso no entraba a la plataforma y enviaba todo a los consultores de Pieracciani, la empresa matriz, que lo completaban en su lugar.",
           "Los consultores también se resistían. La cultura del Excel era fuerte, y sentían que la plataforma demoraba más de lo que ayudaba.",
           "En diseño, éramos yo y otra diseñadora UX/UI. Probamos los cambios a lo largo del proyecto, con prototipos en Figma y pruebas en Maze.",
+        ],
+      },
+      path: {
+        title: "Cómo llegamos ahí",
+        steps: [
+          {
+            title: "Encontrar dónde se trababa la planilla",
+            body: "Ya se podían enviar las horas por planilla. El problema aparecía cuando el archivo no seguía los campos fijos del sistema.",
+          },
+          {
+            title: "Diseñar el camino del archivo",
+            body: "De la lectura a la importación, definimos lo que el sistema revisa solo: filas vacías, información duplicada, datos en conflicto y límite de horas.",
+          },
+          {
+            title: "Mapear los accesos",
+            body: "Listamos las áreas de la plataforma y separamos a quien solo visualiza de quien también edita.",
+          },
+        ],
+        figures: [
+          {
+            screen: "fluxo-da-planilha",
+            alt: "Parte del tablero: flujo del envío de la planilla, con lo que el sistema lee, mapea y revisa en cada etapa.",
+            caption:
+              "El camino de la planilla, con lo que el sistema revisa solo",
+          },
+          {
+            screen: "mapa-de-acessos",
+            alt: "Parte del mapa de accesos: cada área de la plataforma se divide en visualizar y editar.",
+            caption:
+              "El mapa de accesos: quién solo visualiza y quién también edita",
+          },
         ],
       },
       changes: {

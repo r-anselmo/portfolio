@@ -4,6 +4,13 @@ const story: CaseStory = {
   slug: "georgiapro",
   cover: "produto.webp",
   screens: {
+    "arvore-de-produtos": {
+      file: "arvore-de-produtos.webp",
+      width: 3600,
+      height: 1420,
+      frame: "plain",
+      mobile: { file: "arvore-de-produtos-m.webp", width: 1620, height: 680 },
+    },
     produto: {
       file: "produto.webp",
       width: 2400,
@@ -105,6 +112,13 @@ const story: CaseStory = {
           {
             title: "Voltar ao Figma",
             body: "No meio do caminho, o dono trouxe uma informação nova: os principais clientes dele eram empresas. Voltamos à ideação e ajustamos também a arquitetura do código.",
+          },
+        ],
+        figures: [
+          {
+            screen: "arvore-de-produtos",
+            alt: "Diagrama do catálogo de pisos, dividido por tipo de material e coleção.",
+            caption: "O catálogo de pisos organizado antes de virar menu",
           },
         ],
       },
@@ -256,6 +270,13 @@ const story: CaseStory = {
             body: "Midway, the owner brought new information: his main customers were companies. We went back to ideation and adjusted the code architecture as well.",
           },
         ],
+        figures: [
+          {
+            screen: "arvore-de-produtos",
+            alt: "Diagram of the flooring catalog, split by type of material and collection.",
+            caption: "The flooring catalog, organized before it became a menu",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -403,6 +424,14 @@ const story: CaseStory = {
           {
             title: "Volver a Figma",
             body: "A mitad de camino, el dueño trajo una información nueva: sus principales clientes eran empresas. Volvimos a la ideación y ajustamos también la arquitectura del código.",
+          },
+        ],
+        figures: [
+          {
+            screen: "arvore-de-produtos",
+            alt: "Diagrama del catálogo de pisos, dividido por tipo de material y colección.",
+            caption:
+              "El catálogo de pisos organizado antes de convertirse en menú",
           },
         ],
       },
