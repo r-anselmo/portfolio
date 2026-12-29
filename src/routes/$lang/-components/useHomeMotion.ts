@@ -208,31 +208,6 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
         },
         on,
       );
-      cards.forEach((c) => {
-        c.addEventListener(
-          "pointermove",
-          (e) => {
-            const b = c.getBoundingClientRect();
-            c.style.setProperty(
-              "--ry",
-              `${(((e.clientX - b.left) / b.width - 0.5) * 9).toFixed(2)}deg`,
-            );
-            c.style.setProperty(
-              "--rx",
-              `${((0.5 - (e.clientY - b.top) / b.height) * 7).toFixed(2)}deg`,
-            );
-          },
-          on,
-        );
-        c.addEventListener(
-          "pointerleave",
-          () => {
-            c.style.setProperty("--rx", "0deg");
-            c.style.setProperty("--ry", "0deg");
-          },
-          on,
-        );
-      });
     }
     ask();
 
