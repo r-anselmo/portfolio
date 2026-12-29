@@ -152,7 +152,7 @@ const story: CaseStory = {
             screen: "matriz-csd",
             alt: "Quadro com três colunas: certezas, suposições e dúvidas sobre o app, com um cartão para cada hipótese.",
             caption:
-              "O que era certeza, suposição ou dúvida antes das entrevistas",
+              "O que era certeza, suposição ou dúvida, em um quadro atualizado ao longo da pesquisa",
           },
           {
             screen: "analise-cadastro",
@@ -385,7 +385,7 @@ const story: CaseStory = {
             screen: "matriz-csd",
             alt: "Board with three columns: certainties, suppositions and doubts about the app, with a card for each hypothesis.",
             caption:
-              "What was certain, assumed or in doubt before the interviews",
+              "What was certain, assumed or in doubt, on a board updated throughout the research",
           },
           {
             screen: "analise-cadastro",
@@ -618,7 +618,7 @@ const story: CaseStory = {
             screen: "matriz-csd",
             alt: "Tablero con tres columnas: certezas, suposiciones y dudas sobre la app, con una tarjeta para cada hipótesis.",
             caption:
-              "Lo que era certeza, suposición o duda antes de las entrevistas",
+              "Lo que era certeza, suposición o duda, en un tablero actualizado a lo largo de la investigación",
           },
           {
             screen: "analise-cadastro",
