@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { Consent } from "@/components/Consent";
 import { isLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/context";
@@ -26,6 +27,7 @@ function LangLayout() {
 
   return (
     <I18nProvider locale={locale as Locale} dictionary={dictionary}>
+      <Consent locale={locale as Locale} />
       <Outlet />
     </I18nProvider>
   );

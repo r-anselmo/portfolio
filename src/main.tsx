@@ -1,8 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
+import { setUpAnalytics } from "./lib/analytics";
 import { getRouter } from "./router";
 import "./styles.css";
+
+setUpAnalytics();
 
 const router = getRouter();
 const container = document.getElementById("root")!;

@@ -8,6 +8,7 @@ import type { StoryChart, StoryContent } from "@/data/cases/stories/types";
 import type { Locale } from "@/i18n/config";
 import { useI18n, useLocale } from "@/i18n/context";
 import { homeCopy } from "@/i18n/home";
+import { track, whenMeasuring } from "@/lib/analytics";
 import {
   Arrow,
   Bar,
@@ -297,6 +298,26 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
   useDarkRoot();
   useStoryMotion(root);
 
+  const end = useRef<HTMLElement>(null);
+  useEffect(
+    () => whenMeasuring(() => track("case_open", story.slug)),
+    [story.slug],
+  );
+  // Chegou ao fim: o convite para o próximo case apareceu na tela.
+  useEffect(() => {
+    let cancel = () => {};
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      cancel = whenMeasuring(() => track("case_end", story.slug));
+    });
+    seen.observe(end.current!);
+    return () => {
+      seen.disconnect();
+      cancel();
+    };
+  }, [story.slug]);
+
   useEffect(() => {
     document.title = `${c.product} | Rodrigo Anselmo`;
     return () => {
@@ -463,11 +484,12 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
           </Section>
         )}
 
-        <nav className="nx" aria-label={t.case.nextCaseLabel}>
+        <nav className="nx" ref={end} aria-label={t.case.nextCaseLabel}>
           <Link
             to="/$lang/cases/$slug"
             params={{ lang, slug: next.slug }}
             viewTransition
+            data-ev={`next_case:${next.slug}`}
             style={css({
               "--c": CASE_COLORS[next.slug],
               "--t": inkOn(next.slug),

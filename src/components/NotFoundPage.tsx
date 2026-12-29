@@ -11,6 +11,7 @@ import {
 import type { Locale } from "@/i18n/config";
 import { homeCopy } from "@/i18n/home";
 import { notFoundCopy } from "@/i18n/not-found";
+import { track, whenMeasuring } from "@/lib/analytics";
 import { Arrow, css, useDarkRoot } from "@/routes/$lang/-components/parts";
 import "@/routes/$lang/-components/home.css";
 import "./not-found.css";
@@ -99,6 +100,11 @@ export default function NotFoundPage() {
     document.title = t.docTitle;
   }, [locale, t.docTitle]);
 
+  useEffect(
+    () => whenMeasuring(() => track("not_found", pathname)),
+    [pathname],
+  );
+
   return (
     <div className="hm nf">
       <header className="nf-top">
@@ -112,6 +118,7 @@ export default function NotFoundPage() {
               type="button"
               lang={l}
               aria-current={l === locale ? "true" : undefined}
+              data-ev={`language_change:${l}`}
               onClick={() => setLocale(l)}
             >
               {LOCALE_LABELS[l]}
@@ -160,8 +167,9 @@ export default function NotFoundPage() {
 
         <details
           onToggle={(e) => {
-            if (e.currentTarget.open)
-              notes.current?.scrollIntoView({ block: "nearest" });
+            if (!e.currentTarget.open) return;
+            track("backstage_open", "404");
+            notes.current?.scrollIntoView({ block: "nearest" });
           }}
         >
           <summary>

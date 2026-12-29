@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LangRouteRouteImport } from './routes/$lang/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangPrivacyRouteImport } from './routes/$lang/privacy'
 import { Route as LangCasesSlugRouteImport } from './routes/$lang/cases/$slug'
 
 const LangRouteRoute = LangRouteRouteImport.update({
@@ -29,6 +30,11 @@ const LangIndexRoute = LangIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LangRouteRoute,
 } as any)
+const LangPrivacyRoute = LangPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LangRouteRoute,
+} as any)
 const LangCasesSlugRoute = LangCasesSlugRouteImport.update({
   id: '/cases/$slug',
   path: '/cases/$slug',
@@ -38,11 +44,13 @@ const LangCasesSlugRoute = LangCasesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/cases/$slug': typeof LangCasesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang': typeof LangIndexRoute
   '/$lang/cases/$slug': typeof LangCasesSlugRoute
 }
@@ -50,15 +58,27 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/privacy': typeof LangPrivacyRoute
   '/$lang/': typeof LangIndexRoute
   '/$lang/cases/$slug': typeof LangCasesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$lang' | '/$lang/' | '/$lang/cases/$slug'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/$lang/privacy'
+    | '/$lang/'
+    | '/$lang/cases/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang' | '/$lang/cases/$slug'
-  id: '__root__' | '/' | '/$lang' | '/$lang/' | '/$lang/cases/$slug'
+  to: '/' | '/$lang/privacy' | '/$lang' | '/$lang/cases/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/$lang/privacy'
+    | '/$lang/'
+    | '/$lang/cases/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -89,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRouteRoute
     }
+    '/$lang/privacy': {
+      id: '/$lang/privacy'
+      path: '/privacy'
+      fullPath: '/$lang/privacy'
+      preLoaderRoute: typeof LangPrivacyRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
     '/$lang/cases/$slug': {
       id: '/$lang/cases/$slug'
       path: '/cases/$slug'
@@ -100,11 +127,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface LangRouteRouteChildren {
+  LangPrivacyRoute: typeof LangPrivacyRoute
   LangIndexRoute: typeof LangIndexRoute
   LangCasesSlugRoute: typeof LangCasesSlugRoute
 }
 
 const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangPrivacyRoute: LangPrivacyRoute,
   LangIndexRoute: LangIndexRoute,
   LangCasesSlugRoute: LangCasesSlugRoute,
 }
