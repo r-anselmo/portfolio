@@ -65,7 +65,8 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       observers.push(middle);
     }
 
-    // Luz do retrato: acende na chegada e depois segue o cursor ou a rolagem.
+    // Luz do retrato: acende na chegada e depois segue o cursor. No toque ela
+    // para onde chegou: movê-la redesenha a foto inteira a cada quadro.
     const face = one(".face");
     const light = { x: 88, y: 2, r: 0 };
     const rest = () => ({ x: innerWidth < 900 ? 38 : 30, y: 40, r: 1 });
@@ -76,6 +77,7 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       face.style.setProperty("--lr", light.r.toFixed(3));
     };
     paintFace();
+    let settled = false;
 
     const run = one(".run");
     const runs = all(".run div");
@@ -94,7 +96,8 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       const y = scrollY;
       setProgress();
 
-      if (y < h) {
+      if (y < h) face.style.transform = `translateY(${y * 0.12}px)`;
+      if (y < h && !settled) {
         let far = 0;
         for (const k of ["x", "y"] as const) {
           light[k] += (aim[k] - light[k]) * 0.055;
@@ -103,8 +106,8 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
         light.r += (aim.r - light.r) * 0.035;
         far += Math.abs(aim.r - light.r) * 40;
         paintFace();
-        face.style.transform = `translateY(${y * 0.12}px)`;
         if (far > 0.4) ask();
+        else settled = true;
       }
 
       const t = (h - run.getBoundingClientRect().top) / h;
@@ -143,6 +146,8 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       );
 
       // Uma luz só, vista por cada cartão do grupo (a ideia vem da Norn).
+      // No toque ela fica parada, no CSS.
+      if (!mouse) return;
       const at = spot ?? {
         x: w * (0.5 + 0.42 * Math.sin(y / 170)),
         y: h * 0.5,
@@ -161,45 +166,36 @@ export function useHomeMotion(ref: RefObject<HTMLDivElement | null>) {
       if (!frame) frame = requestAnimationFrame(draw);
     };
 
-    addEventListener(
-      "scroll",
-      () => {
-        if (!mouse) {
-          const k = clamp(scrollY / innerHeight);
-          aim = { ...rest(), x: rest().x + k * 40, y: 40 + k * 20 };
-        }
-        ask();
-      },
-      on,
-    );
+    const aimAt = (to: typeof aim) => {
+      aim = to;
+      settled = false;
+      ask();
+    };
+    addEventListener("scroll", ask, on);
     addEventListener("resize", ask, on);
+    if (!mouse)
+      matchMedia("(min-width: 900px)").addEventListener(
+        "change",
+        () => aimAt(rest()),
+        on,
+      );
     const hero = one(".hero");
-    hero.addEventListener(
-      "pointermove",
-      (e) => {
-        const b = face.getBoundingClientRect();
-        aim = {
-          x: Math.min(
-            105,
-            Math.max(-5, ((e.clientX - b.left) / b.width) * 100),
-          ),
-          y: Math.min(95, Math.max(-5, ((e.clientY - b.top) / b.height) * 100)),
-          r: 1,
-        };
-        ask();
-      },
-      on,
-    );
-    hero.addEventListener(
-      "pointerleave",
-      () => {
-        aim = rest();
-        ask();
-      },
-      on,
-    );
-
     if (mouse) {
+      hero.addEventListener(
+        "pointermove",
+        (e) => {
+          const b = face.getBoundingClientRect();
+          const x = ((e.clientX - b.left) / b.width) * 100;
+          const y = ((e.clientY - b.top) / b.height) * 100;
+          aimAt({
+            x: Math.min(105, Math.max(-5, x)),
+            y: Math.min(95, Math.max(-5, y)),
+            r: 1,
+          });
+        },
+        on,
+      );
+      hero.addEventListener("pointerleave", () => aimAt(rest()), on);
       addEventListener(
         "pointermove",
         (e) => {
