@@ -17,48 +17,44 @@ import {
 } from "./parts";
 import { StepGlyph } from "./StepGlyph";
 import { useHomeMotion } from "./useHomeMotion";
+import { CaseCover } from "./CaseCover";
 import "./home.css";
 
 const BASE = import.meta.env.BASE_URL;
-const shot = (slug: string, file: string) => `${BASE}cases/${slug}/${file}`;
 
 const CARDS = [
   {
     slug: "mydose-dose-scale",
     by: "MyDOSE",
     name: "Dose Scale",
-    phones: ["pilha.jpg", "vitrine.jpg"],
   },
   {
     slug: "mydose-dose-habits",
     by: "MyDOSE",
     name: "Dose Habits",
-    wide: "modelo.webp",
   },
   {
     slug: "mercado-farma",
     by: "Grupo NC",
     name: "Mercado Farma",
-    phones: ["vespera.webp", "aquecimento.webp"],
   },
   {
     slug: "pier-x",
     by: "Pieracciani",
     name: "Pier X",
-    wide: "horas.webp",
   },
 ] as const;
 
 const OTHERS = [
-  ["vitamine-se", "Vitamine-se", "produto"],
-  ["pieracciani", "Pieracciani", "inicio"],
-  ["radar-da-inovacao", "Radar da Inovação", "editais"],
-  ["moodbe", "MoodBe", "encontros"],
-  ["sara", "Sara", "inicio"],
-  ["georgiapro", "GeorgiaPro", "produto"],
-  ["aion-solution", "Aion Solution", "painel"],
-  ["eadtech", "EaD Tech", "torneios"],
-  ["portal-de-licitacoes", "Portal de Licitações", "portal"],
+  ["vitamine-se", "Vitamine-se"],
+  ["pieracciani", "Pieracciani"],
+  ["radar-da-inovacao", "Radar da Inovação"],
+  ["moodbe", "MoodBe"],
+  ["sara", "Sara"],
+  ["georgiapro", "GeorgiaPro"],
+  ["aion-solution", "Aion Solution"],
+  ["eadtech", "EaD Tech"],
+  ["portal-de-licitacoes", "Portal de Licitações"],
 ] as const;
 
 const SEP = " · ";
@@ -256,18 +252,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </span>
               </div>
               <div className="pic">
-                {"phones" in c ? (
-                  c.phones.map((f, k) => (
-                    <img
-                      key={f}
-                      className={`ph a${k + 1}`}
-                      src={shot(c.slug, f)}
-                      alt=""
-                    />
-                  ))
-                ) : (
-                  <img className="wide" src={shot(c.slug, c.wide)} alt="" />
-                )}
+                <CaseCover slug={c.slug} />
               </div>
             </CaseLink>
           ))}
@@ -276,7 +261,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="more" aria-labelledby="h-more">
           <Title id="h-more" parts={t.more} />
           <ul>
-            {OTHERS.map(([slug, name, img], i) => (
+            {OTHERS.map(([slug, name], i) => (
               <li
                 key={slug}
                 id={`case-${slug}`}
@@ -289,11 +274,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     <p>{t.others[slug]}</p>
                   </div>
                   <span className="th">
-                    <img
-                      src={shot(slug, `${img}.webp`)}
-                      alt=""
-                      loading="lazy"
-                    />
+                    <CaseCover slug={slug} />
                   </span>
                 </CaseLink>
               </li>

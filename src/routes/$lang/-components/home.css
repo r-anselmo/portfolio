@@ -374,8 +374,6 @@
 }
 .hm .card {
   --p: 1;
-  --rx: 0deg;
-  --ry: 0deg;
   position: sticky;
   top: calc(12px + var(--i) * 12px);
   display: grid;
@@ -415,47 +413,161 @@
   margin-top: 8px;
   font-weight: 700;
 }
+.hm .txt {
+  position: relative;
+  z-index: 1;
+}
 .hm .pic {
   position: relative;
   margin-top: 16px;
   min-height: 0;
-  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.5s var(--out);
-}
-.hm .pic img {
-  position: absolute;
-  box-shadow: 0 24px 60px #0005;
-  transition: rotate 0.7s var(--spring);
-}
-.hm .ph {
-  width: min(50%, 280px);
-  border-radius: 24px;
-  border: 4px solid var(--ink);
-  background: #fff;
-}
-.hm .a1 {
-  left: 24px;
-  top: 0;
-  rotate: -3deg;
   transform: translateY(calc((1 - var(--p)) * 90px));
 }
-.hm .a2 {
-  right: 16px;
-  top: 48px;
-  rotate: 4deg;
-  transform: translateY(calc((1 - var(--p)) * 190px));
+
+/* Capa: o mesmo aparelho em todo case. As medidas seguem o tamanho da cena
+   (.rig, sempre 4:3), então ela é igual no cartão grande e no pequeno. */
+.hm .mock {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  --on: 0;
 }
-.hm .wide {
-  left: 24px;
-  top: 0;
-  height: 112%;
-  width: auto;
-  max-width: none;
-  border-radius: 16px 0 0;
+.hm .mock.live {
+  --on: 1;
+}
+.hm .rig {
+  position: relative;
+  width: min(100cqw, 133.33cqh);
+  aspect-ratio: 4/3;
+  container-type: size;
+  perspective: 270cqw;
+}
+.hm .rig span {
+  display: block;
+}
+.hm .glow {
+  position: absolute;
+  inset: -20% -5%;
+  background: radial-gradient(closest-side, #fff8, #fff0);
+  translate: calc(var(--mx) * 12%) calc(var(--my) * 12%);
+  transition: translate 0.5s var(--out);
+}
+.hm .dev {
+  position: absolute;
+  transition: transform 0.5s var(--out);
+}
+.hm .scr {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+.hm .scr img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  translate: 0 100%;
+}
+.hm .scr :is(.now, .old, .out) {
+  transition: translate 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.hm .scr .now {
+  z-index: 1;
+  translate: 0 0;
+}
+.hm .scr .still {
+  transition: none;
+}
+.hm .scr .old {
+  translate: 0 -30%;
+}
+.hm .scr .out {
+  z-index: 2;
+}
+.hm .lap {
+  left: 11%;
+  top: 15%;
+  width: 78%;
+  transform: translateY(calc(var(--on) * -2%)) rotateX(calc(var(--my) * -7deg))
+    rotateY(calc(var(--mx) * 10deg)) scale(calc(1 + var(--on) * 0.04));
+}
+.hm .lid {
+  aspect-ratio: 16/10.2;
+  padding: 2.2%;
+  border-radius: 3.4cqw 3.4cqw 1cqw 1cqw;
+  background: #101013;
+  box-shadow:
+    inset 0 0 0 1px #45454d,
+    0 7cqw 12cqw -3cqw #0006;
+}
+.hm .lid .scr {
+  border-radius: 1.5cqw 1.5cqw 0.5cqw 0.5cqw;
+}
+.hm .base {
+  position: relative;
+  height: 2.9cqw;
+  margin: 0 -7%;
+  border-radius: 0.7cqw 0.7cqw 3.4cqw 3.4cqw;
+  background: linear-gradient(#f4f4f6, #b9b9c1 45%, #7e7e88);
+  box-shadow: 0 5cqw 6cqw -2cqw #0007;
+}
+.hm .base::after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  width: 14%;
+  height: 40%;
+  border-radius: 0 0 1.5cqw 1.5cqw;
+  background: #9a9aa4;
+}
+.hm .pho {
+  width: 32%;
+  aspect-ratio: 780/1688;
+  padding: 1.2cqw;
+  border-radius: 6.3cqw;
+  background: #101013;
+  box-shadow:
+    inset 0 0 0 1px #55555e,
+    0 6cqw 11cqw -2cqw #0006;
+}
+.hm .pho .scr {
+  border-radius: 5.1cqw;
+}
+.hm .pho::after {
+  content: "";
+  position: absolute;
+  right: -0.6cqw;
+  top: 24%;
+  width: 0.7cqw;
+  height: 11%;
+  border-radius: 0 0.5cqw 0.5cqw 0;
+  background: #2a2a30;
+}
+.hm .front {
+  left: 22%;
+  top: 9%;
   transform: translate(
-    calc((1 - var(--p)) * 80px),
-    calc((1 - var(--p)) * 60px)
-  );
+      calc(var(--mx) * 5%),
+      calc(var(--my) * 2% - var(--on) * 2%)
+    )
+    rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 12deg))
+    scale(calc(1 + var(--on) * 0.04));
+}
+.hm .back {
+  left: 52%;
+  top: 22%;
+  transform: translate(
+      calc(var(--mx) * -4% + var(--on) * 7%),
+      calc(var(--on) * -4%)
+    )
+    rotateX(calc(var(--my) * -5deg)) rotateY(calc(var(--mx) * 9deg));
 }
 .hm .card:focus-visible {
   outline-offset: -8px;
@@ -470,14 +582,11 @@
 }
 .hm .more a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px;
   gap: 16px;
-  align-items: center;
-  padding: 16px 16px 16px 20px;
+  padding: 16px 16px 24px;
   background: var(--p);
   border-radius: 24px;
   text-decoration: none;
-  min-height: 128px;
   transition:
     background 0.35s,
     color 0.35s,
@@ -497,27 +606,15 @@
   transition: color 0.35s;
 }
 .hm .th {
+  position: relative;
+  grid-row: 1;
   overflow: hidden;
   border-radius: 14px;
-  aspect-ratio: 1;
-}
-.hm .th img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 0 0;
-  transform-origin: 0 0;
-  transition: scale 0.8s var(--out);
+  aspect-ratio: 4/3;
+  background: linear-gradient(#0000 55%, #0003) var(--k);
 }
 .hm .more :is(li.on a, a:hover, a:focus-visible) {
-  background: var(--k);
-  color: var(--ink);
-}
-.hm .more :is(li.on a, a:hover, a:focus-visible) p {
-  color: var(--ink);
-}
-.hm .more :is(li.on a, a:hover, a:focus-visible) img {
-  scale: 1.12;
+  background: #26262b;
 }
 .hm.mo li[data-in] {
   opacity: 0;
@@ -1000,12 +1097,6 @@
     background: #fff;
     color: var(--ink);
   }
-  .hm .card:hover .a1 {
-    rotate: -7deg;
-  }
-  .hm .card:hover .a2 {
-    rotate: 8deg;
-  }
 }
 @media (max-width: 359px) {
   .hm .bar a {
@@ -1086,22 +1177,6 @@
   .hm .pic {
     margin: 0;
   }
-  .hm .ph {
-    width: min(38%, 280px);
-  }
-  .hm .a1 {
-    left: 12%;
-    top: 12%;
-  }
-  .hm .a2 {
-    right: 10%;
-    top: 22%;
-  }
-  .hm .wide {
-    left: 8%;
-    top: 14%;
-    height: 100%;
-  }
   .hm .more ul {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
@@ -1111,10 +1186,6 @@
     padding: 16px 16px 28px;
     height: 100%;
     align-items: start;
-  }
-  .hm .th {
-    grid-row: 1;
-    aspect-ratio: 16/10;
   }
   .hm .more a > div {
     padding: 0 8px;
