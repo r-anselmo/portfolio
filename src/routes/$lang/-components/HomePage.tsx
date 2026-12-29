@@ -61,7 +61,11 @@ const OTHERS = [
   ["portal-de-licitacoes", "Portal de Licitações", "licitacoes"],
 ] as const;
 
+const SEP = " · ";
+
 function Role({ t }: { t: HomeCopy }) {
+  // Cada cargo é um bloco: a quebra de linha é a mesma do início ao fim.
+  const roles = t.role.split(SEP);
   const [size, setSize] = useState(t.role.length);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -78,9 +82,26 @@ function Role({ t }: { t: HomeCopy }) {
     <p className="role">
       <span className="sr">{t.role}</span>
       <span aria-hidden="true">
-        {t.role.slice(0, size)}
-        {size < t.role.length && <i />}
-        <span className="rest">{t.role.slice(size)}</span>
+        {roles.map((role, n) => {
+          const from =
+            roles.slice(0, n).join(SEP).length + (n ? SEP.length : 0);
+          const typed = Math.min(Math.max(size - from, 0), role.length);
+          const here = size >= from && size < from + role.length + SEP.length;
+          return (
+            <span className="job" key={role}>
+              {role.slice(0, typed)}
+              {here && size < t.role.length && <i />}
+              <span className="rest">{role.slice(typed)}</span>
+              {n < roles.length - 1 && (
+                <span
+                  className={size > from + role.length + 1 ? "dot" : "dot rest"}
+                >
+                  ·
+                </span>
+              )}
+            </span>
+          );
+        })}
       </span>
     </p>
   );
