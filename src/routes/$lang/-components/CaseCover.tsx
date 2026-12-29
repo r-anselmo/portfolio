@@ -7,6 +7,8 @@ const BASE = import.meta.env.BASE_URL;
  * As telas de cada capa, em public/cases/<slug>/. A primeira é a que fica à
  * vista; as outras passam dentro do aparelho quando a capa está em destaque.
  * Só telas cheias: imagem que já é mockup vira um aparelho dentro do outro.
+ * A largura aparece sempre inteira e a sobra sai por baixo, como numa página
+ * aberta. Para não faltar altura, no notebook a imagem vai até 1,83:1.
  */
 const COVERS: Record<
   string,
@@ -31,7 +33,7 @@ const COVERS: Record<
   },
   pieracciani: {
     device: "laptop",
-    screens: ["inicio.webp", "consultoria.webp", "quiz.webp"],
+    screens: ["inicio.webp", "consultoria.webp"],
   },
   "radar-da-inovacao": {
     device: "laptop",
@@ -186,7 +188,10 @@ export function CaseCover({ slug }: { slug: string }) {
         <span className="glow" />
         {device === "laptop" ? (
           <span className="dev lap">
-            <span className="lid">{screen(0)}</span>
+            <span className="lid">
+              <span className="tabs" />
+              {screen(0)}
+            </span>
             <span className="base" />
           </span>
         ) : (
