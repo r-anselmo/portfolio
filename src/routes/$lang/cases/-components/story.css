@@ -206,6 +206,11 @@
   border-top: 2px solid #fff;
   padding-top: 16px;
 }
+@media (min-width: 900px) {
+  .st .stats:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .st .stats dt {
   max-width: 32ch;
   margin-top: 8px;
