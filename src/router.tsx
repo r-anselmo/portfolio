@@ -15,6 +15,8 @@ export const getRouter = (
     context: { queryClient },
     defaultNotFoundComponent: NotFoundComponent,
     scrollRestoration: true,
+    // Sem isto a página nova chega no meio e desliza até o topo.
+    scrollRestorationBehavior: "instant",
     defaultPreloadStaleTime: 0,
   });
 

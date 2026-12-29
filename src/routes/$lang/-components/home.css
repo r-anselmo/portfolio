@@ -2,6 +2,12 @@
   background: #0a0a0b;
   scroll-behavior: smooth;
 }
+.hm-root::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+.hm-root::-webkit-scrollbar-thumb {
+  background: #6a6972;
+}
 .hm {
   --y: #ffd21f;
   --bg: #0a0a0b;
@@ -866,6 +872,14 @@
   color: #fff;
 }
 
+/* Quem sai de um case volta ao cartão dele. */
+.hm .card {
+  scroll-margin-top: calc(12px + var(--i) * 12px);
+}
+.hm .more li {
+  scroll-margin-top: 88px;
+}
+
 /* Menu */
 .hm .bar {
   position: fixed;
@@ -893,13 +907,66 @@
   border-radius: 99px;
   transition: color 0.3s;
 }
-.hm .bar a[aria-current] {
+.hm .tabs a[aria-current] {
   color: var(--ink);
+}
+.hm .tabs {
+  position: relative;
+  display: flex;
+}
+.hm :is(.bar .out, .totop) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.hm :is(.bar .out, .totop) svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.hm .bar ~ .totop {
+  position: fixed;
+  z-index: 15;
+  right: 12px;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  background: #161618f2;
+  border: 1px solid #6a6972;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition:
+    opacity 0.25s,
+    translate 0.4s var(--out),
+    visibility 0.25s,
+    background 0.2s,
+    color 0.2s;
+}
+.hm .bar ~ .totop.far.rising {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+/* O aviso de cookies ocupa este lugar até a pessoa responder. */
+@media (max-width: 899px) {
+  .hm.ask ~ .hm .bar ~ .totop {
+    display: none;
+  }
 }
 .hm .pill {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 0;
+  bottom: 0;
   border-radius: 99px;
   background: #fff;
   transition:
@@ -925,6 +992,10 @@
     background: #fff;
     color: var(--ink);
   }
+  .hm :is(.bar .out, .totop):hover {
+    background: #fff;
+    color: var(--ink);
+  }
   .hm .card:hover .a1 {
     rotate: -7deg;
   }
@@ -945,6 +1016,23 @@
   }
 }
 @media (min-width: 900px) {
+  .hm .card {
+    scroll-margin-top: calc(88px + var(--i) * 14px);
+  }
+  /* No computador ele cabe na margem, então fica sempre à vista. */
+  .hm .bar ~ .totop {
+    right: 24px;
+    bottom: 24px;
+  }
+  .hm .bar ~ .totop.far {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+  /* Ao lado do aviso de cookies, que tem 400px. */
+  .hm.ask ~ .hm .bar ~ .totop {
+    right: 440px;
+  }
   .hm .top {
     top: 14px;
   }

@@ -147,6 +147,7 @@ function CaseLink({
   lang: Locale;
   slug: string;
   children: ReactNode;
+  id?: string;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -237,6 +238,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               key={c.slug}
               lang={locale}
               slug={c.slug}
+              id={`case-${c.slug}`}
               className="card"
               style={css({
                 "--i": i,
@@ -277,6 +279,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {OTHERS.map(([slug, name, img], i) => (
               <li
                 key={slug}
+                id={`case-${slug}`}
                 data-in
                 style={css({ "--n": i % 3, "--k": CASE_COLORS[slug] })}
               >
@@ -360,6 +363,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       </main>
       <Bar
         label={t.nav.label}
+        toTop={t.toTop}
         items={[
           { id: "cases", label: t.nav.cases },
           { id: "sobre", label: t.nav.about },

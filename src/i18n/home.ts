@@ -42,6 +42,11 @@ export interface HomeCopy {
   copied: string;
   now: string;
   story: { context: string; changes: string; results: string };
+  toTop: string;
+  allCases: string;
+  opening: string;
+  imageFailed: string;
+  retry: string;
 }
 
 export const homeCopy: Record<Locale, HomeCopy> = {
@@ -223,6 +228,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     copied: "Copiado",
     now: "agora em Florianópolis, Brasil",
     story: { context: "Contexto", changes: "Mudanças", results: "Resultado" },
+    toTop: "Voltar ao topo",
+    allCases: "Ver todos os cases",
+    opening: "Abrindo a página",
+    imageFailed: "A imagem não carregou.",
+    retry: "Tentar de novo",
   },
   en: {
     skip: "Skip to case studies",
@@ -397,6 +407,11 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     copied: "Copied",
     now: "right now in Florianópolis, Brazil",
     story: { context: "Context", changes: "Changes", results: "Results" },
+    toTop: "Back to top",
+    allCases: "See all case studies",
+    opening: "Opening the page",
+    imageFailed: "The image didn't load.",
+    retry: "Try again",
   },
   es: {
     skip: "Ir a los casos",
@@ -577,5 +592,10 @@ export const homeCopy: Record<Locale, HomeCopy> = {
     copied: "Copiado",
     now: "ahora en Florianópolis, Brasil",
     story: { context: "Contexto", changes: "Cambios", results: "Resultado" },
+    toTop: "Volver arriba",
+    allCases: "Ver todos los casos",
+    opening: "Abriendo la página",
+    imageFailed: "La imagen no se cargó.",
+    retry: "Intentar de nuevo",
   },
 };

@@ -1,0 +1,34 @@
+.opening {
+  position: fixed;
+  z-index: 21;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #0a0a0b;
+}
+.opening i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 0;
+  /* Anda depressa e vai freando: nunca chega ao fim antes da página. */
+  animation: opening 12s cubic-bezier(0.05, 0.7, 0.2, 1) both;
+}
+.opening span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes opening {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening i {
+    animation: none;
+  }
+}
