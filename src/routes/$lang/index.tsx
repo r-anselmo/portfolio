@@ -9,7 +9,7 @@ export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => {
     const locale = isLocale(params.lang) ? (params.lang as Locale) : "pt";
     const dict = dictionaries[locale];
-    const base = `${SITE_ORIGIN}/portfolio`;
+    const base = SITE_ORIGIN;
     return {
       meta: [
         { title: dict.meta.title },
