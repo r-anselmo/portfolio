@@ -71,17 +71,7 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
     };
   },
   component: CasePage,
-  notFoundComponent: () => <CaseNotFound />,
 });
-
-function CaseNotFound() {
-  const t = useI18n();
-  return (
-    <div className="flex h-dvh items-center justify-center bg-rga-cream-light font-rga-body text-rga-navy/50">
-      {t.case.notFound}
-    </div>
-  );
-}
 
 function CasePage() {
   const data = Route.useLoaderData();

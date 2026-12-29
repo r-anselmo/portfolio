@@ -80,6 +80,17 @@ async function write(file, html) {
   await writeFile(target, html);
 }
 
+// Any other address: GitHub Pages serves this with status 404 and the app
+// shows its own "not found" page, in the language of the address.
+await write(
+  "404.html",
+  template.replace(
+    "</head>",
+    () =>
+      `  <title>Página não encontrada | Rodrigo Anselmo</title>\n    <meta name="robots" content="noindex" />\n  </head>`,
+  ),
+);
+
 let count = 0;
 for (const locale of LOCALES) {
   const { title, description } = dictionaries[locale].meta;
