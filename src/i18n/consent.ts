@@ -14,8 +14,8 @@ export interface ConsentCopy {
 export const consentCopy: Record<Locale, ConsentCopy> = {
   pt: {
     label: "Medição de uso",
-    title: "Posso medir sua visita?",
-    text: "Uso Google Analytics e Microsoft Clarity para entender o que funciona aqui. Eles só ligam se você aceitar.",
+    title: "Coloco no ar, meço e melhoro.",
+    text: "É assim que faço Growth Design, e este site segue a mesma regra. Posso medir sua visita com Google Analytics e Microsoft Clarity? Só começa se você aceitar.",
     privacy: "Privacidade",
     accept: "Aceitar",
     refuse: "Recusar",
@@ -27,8 +27,8 @@ export const consentCopy: Record<Locale, ConsentCopy> = {
   },
   en: {
     label: "Usage measurement",
-    title: "May I measure your visit?",
-    text: "I use Google Analytics and Microsoft Clarity to understand what works here. They only turn on if you accept.",
+    title: "I ship, measure and improve.",
+    text: "That's how I do Growth Design, and this site follows the same rule. May I measure your visit with Google Analytics and Microsoft Clarity? It only starts if you accept.",
     privacy: "Privacy",
     accept: "Accept",
     refuse: "Decline",
@@ -40,8 +40,8 @@ export const consentCopy: Record<Locale, ConsentCopy> = {
   },
   es: {
     label: "Medición de uso",
-    title: "¿Puedo medir tu visita?",
-    text: "Uso Google Analytics y Microsoft Clarity para entender qué funciona aquí. Solo se activan si aceptas.",
+    title: "Pongo en marcha, mido y mejoro.",
+    text: "Así hago Growth Design, y este sitio sigue la misma regla. ¿Puedo medir tu visita con Google Analytics y Microsoft Clarity? Solo empieza si aceptas.",
     privacy: "Privacidad",
     accept: "Aceptar",
     refuse: "Rechazar",
