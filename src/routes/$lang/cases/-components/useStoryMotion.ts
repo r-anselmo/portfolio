@@ -73,7 +73,34 @@ export function useStoryMotion(ref: RefObject<HTMLDivElement | null>) {
     };
     addEventListener("scroll", ask, on);
     addEventListener("resize", ask, on);
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches)
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (mouse && !still && panel) {
+      const aim = (x: number, y: number) => {
+        panel.style.setProperty("--mx", x.toFixed(3));
+        panel.style.setProperty("--my", y.toFixed(3));
+      };
+      panel.addEventListener(
+        "pointermove",
+        (e) => {
+          const b = panel.getBoundingClientRect();
+          panel.classList.add("live");
+          aim(
+            ((e.clientX - b.left) / b.width) * 2 - 1,
+            ((e.clientY - b.top) / b.height) * 2 - 1,
+          );
+        },
+        on,
+      );
+      panel.addEventListener(
+        "pointerleave",
+        () => {
+          panel.classList.remove("live");
+          aim(0, 0);
+        },
+        on,
+      );
+    }
+    if (mouse)
       addEventListener(
         "pointermove",
         (e) => {

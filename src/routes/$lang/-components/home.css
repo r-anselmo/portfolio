@@ -91,6 +91,16 @@
   z-index: 20;
 }
 
+/* O Safari do iPhone pinta a faixa do relógio com a cor do que está preso no
+   topo da tela. Sem isto, ela fica com a cor do último cartão de case. */
+.hm .cap {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: #0a0a0b;
+  z-index: 19;
+}
+
 .hm .top {
   position: absolute;
   inset: calc(12px + env(safe-area-inset-top)) var(--gx) auto;
@@ -425,8 +435,8 @@
 }
 
 /* Capa: o mesmo aparelho em todo case. As medidas seguem o tamanho da cena
-   (.rig, sempre 4:3), então ela é igual no cartão grande e no pequeno. */
-.hm .mock {
+   (.mk-rig, sempre 4:3), então ela é igual no cartão grande e no pequeno. */
+.hm .mk-mock {
   position: absolute;
   inset: 0;
   container-type: size;
@@ -434,39 +444,41 @@
   place-items: center;
   isolation: isolate;
   --on: 0;
+  /* A unidade dos aparelhos: 1% da largura da cena. */
+  --u: 1cqw;
 }
-.hm .mock.live {
+.hm .mk-mock.live {
   --on: 1;
 }
-.hm .rig {
+.hm .mk-rig {
   position: relative;
   width: min(100cqw, 133.33cqh);
   aspect-ratio: 4/3;
   container-type: size;
-  perspective: 270cqw;
+  perspective: calc(var(--u) * 270);
 }
-.hm .rig span {
+.hm .mk-rig span {
   display: block;
 }
-.hm .glow {
+.hm .mk-glow {
   position: absolute;
   inset: -20% -5%;
   background: radial-gradient(closest-side, #fff8, #fff0);
   translate: calc(var(--mx) * 12%) calc(var(--my) * 12%);
   transition: translate 0.5s var(--out);
 }
-.hm .dev {
+.hm .mk-dev {
   position: absolute;
   transition: transform 0.5s var(--out);
 }
-.hm .scr {
+.hm .mk-scr {
   position: relative;
   overflow: hidden;
   width: 100%;
   height: 100%;
   background: #fff;
 }
-.hm .scr img {
+.hm .mk-scr img {
   position: absolute;
   top: 0;
   left: 0;
@@ -474,97 +486,111 @@
   height: auto;
   translate: 0 100%;
 }
-.hm .scr :is(.now, .old, .out) {
+.hm .mk-scr :is(.now, .old, .out) {
   transition: translate 0.7s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.hm .scr .now {
+.hm .mk-scr .now {
   z-index: 1;
   translate: 0 0;
 }
-.hm .scr .still {
+.hm .mk-scr .still {
   transition: none;
 }
-.hm .scr .old {
+.hm .mk-scr .old {
   translate: 0 -30%;
 }
-.hm .scr .out {
+.hm .mk-scr .out {
   z-index: 2;
 }
-.hm .lap {
+.hm .mk-lap {
   left: 11%;
   top: 15%;
   width: 78%;
   transform: translateY(calc(var(--on) * -2%)) rotateX(calc(var(--my) * -7deg))
     rotateY(calc(var(--mx) * 10deg)) scale(calc(1 + var(--on) * 0.04));
 }
-.hm .lid {
-  padding: 1.7cqw;
-  border-radius: 3.4cqw 3.4cqw 1cqw 1cqw;
+.hm .mk-lid {
+  padding: calc(var(--u) * 1.7);
+  border-radius: calc(var(--u) * 3.4) calc(var(--u) * 3.4) calc(var(--u) * 1)
+    calc(var(--u) * 1);
   background: #101013;
   box-shadow:
     inset 0 0 0 1px #45454d,
-    0 7cqw 12cqw -3cqw #0006;
+    0 calc(var(--u) * 7) calc(var(--u) * 12) calc(var(--u) * -3) #0006;
 }
 /* A barra do navegador ocupa a altura que sobra da tela. */
-.hm .tabs {
-  height: 2.8cqw;
-  border-radius: 1.5cqw 1.5cqw 0 0;
+.hm .mk-tabs {
+  height: calc(var(--u) * 2.8);
+  border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) 0 0;
   background:
-    radial-gradient(circle, #a5a4ad 0.42cqw, #0000 0.47cqw) 0.8cqw 0 / 1.5cqw
-      100% no-repeat,
-    radial-gradient(circle, #a5a4ad 0.42cqw, #0000 0.47cqw) 2.3cqw 0 / 1.5cqw
-      100% no-repeat,
-    radial-gradient(circle, #a5a4ad 0.42cqw, #0000 0.47cqw) 3.8cqw 0 / 1.5cqw
-      100% no-repeat,
+    radial-gradient(
+        circle,
+        #a5a4ad calc(var(--u) * 0.42),
+        #0000 calc(var(--u) * 0.47)
+      )
+      calc(var(--u) * 0.8) 0 / calc(var(--u) * 1.5) 100% no-repeat,
+    radial-gradient(
+        circle,
+        #a5a4ad calc(var(--u) * 0.42),
+        #0000 calc(var(--u) * 0.47)
+      )
+      calc(var(--u) * 2.3) 0 / calc(var(--u) * 1.5) 100% no-repeat,
+    radial-gradient(
+        circle,
+        #a5a4ad calc(var(--u) * 0.42),
+        #0000 calc(var(--u) * 0.47)
+      )
+      calc(var(--u) * 3.8) 0 / calc(var(--u) * 1.5) 100% no-repeat,
     #e4e3e8;
 }
-.hm .lid .scr {
+.hm .mk-lid .mk-scr {
   height: auto;
   aspect-ratio: 1.83;
-  border-radius: 0 0 0.5cqw 0.5cqw;
+  border-radius: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.5);
 }
-.hm .base {
+.hm .mk-base {
   position: relative;
-  height: 2.9cqw;
+  height: calc(var(--u) * 2.9);
   margin: 0 -7%;
-  border-radius: 0.7cqw 0.7cqw 3.4cqw 3.4cqw;
+  border-radius: calc(var(--u) * 0.7) calc(var(--u) * 0.7) calc(var(--u) * 3.4)
+    calc(var(--u) * 3.4);
   background: linear-gradient(#f4f4f6, #b9b9c1 45%, #7e7e88);
-  box-shadow: 0 5cqw 6cqw -2cqw #0007;
+  box-shadow: 0 calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * -2) #0007;
 }
-.hm .base::after {
+.hm .mk-base::after {
   content: "";
   position: absolute;
   left: 43%;
   width: 14%;
   height: 40%;
-  border-radius: 0 0 1.5cqw 1.5cqw;
+  border-radius: 0 0 calc(var(--u) * 1.5) calc(var(--u) * 1.5);
   background: #9a9aa4;
 }
-.hm .pho {
+.hm .mk-pho {
   width: 28%;
-  padding: 1.2cqw;
-  border-radius: 5.6cqw;
+  padding: calc(var(--u) * 1.2);
+  border-radius: calc(var(--u) * 5.6);
   background: #101013;
   box-shadow:
     inset 0 0 0 1px #55555e,
-    0 6cqw 11cqw -2cqw #0006;
+    0 calc(var(--u) * 6) calc(var(--u) * 11) calc(var(--u) * -2) #0006;
 }
-.hm .pho .scr {
+.hm .mk-pho .mk-scr {
   height: auto;
   aspect-ratio: 728/1550;
-  border-radius: 4.4cqw;
+  border-radius: calc(var(--u) * 4.4);
 }
-.hm .pho::after {
+.hm .mk-pho::after {
   content: "";
   position: absolute;
-  right: -0.6cqw;
+  right: calc(var(--u) * -0.6);
   top: 24%;
-  width: 0.7cqw;
+  width: calc(var(--u) * 0.7);
   height: 11%;
-  border-radius: 0 0.5cqw 0.5cqw 0;
+  border-radius: 0 calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0;
   background: #2a2a30;
 }
-.hm .front {
+.hm .mk-front {
   left: 20%;
   top: 8%;
   transform: translate(
@@ -574,7 +600,7 @@
     rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 12deg))
     scale(calc(1 + var(--on) * 0.04));
 }
-.hm .back {
+.hm .mk-back {
   left: 52%;
   top: 16%;
   transform: translate(
