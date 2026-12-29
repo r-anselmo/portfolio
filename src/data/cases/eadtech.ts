@@ -3,7 +3,7 @@ import type { LocalizedCaseData } from "./types";
 const eadtech: LocalizedCaseData = {
   slug: "eadtech",
   n: "04",
-  cover: "cover.png",
+  cover: "interesses.webp",
   client: "EaD Tech",
   tools: ["Figma", "Hotjar"],
   year: "2024",
