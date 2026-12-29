@@ -4,6 +4,25 @@ const story: CaseStory = {
   slug: "vitamine-se",
   cover: "catalogo.webp",
   screens: {
+    especialista: {
+      file: "especialista.webp",
+      width: 670,
+      height: 314,
+      frame: "desktop",
+    },
+    "especialista-proposta": {
+      file: "especialista-proposta.webp",
+      width: 2000,
+      height: 936,
+      frame: "desktop",
+    },
+    salvar: { file: "salvar.webp", width: 540, height: 199, frame: "desktop" },
+    "salvar-proposta": {
+      file: "salvar-proposta.webp",
+      width: 1520,
+      height: 560,
+      frame: "desktop",
+    },
     "produto-proposta": {
       file: "produto-proposta.webp",
       width: 2548,
@@ -196,6 +215,10 @@ const story: CaseStory = {
       changes: {
         title: "O que propus",
         whyLabel: "Por quê",
+        lead: {
+          text: "Mapeei 28 pontos. Aqui detalho os principais, reunidos em oito frentes.",
+          link: "Ver os 28 pontos",
+        },
         items: [
           {
             title: "A página de produto responde antes de pedir",
@@ -277,6 +300,50 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "A especialista entra na jornada",
+            body: [
+              "A loja oferecia conversa com uma nutricionista, mas ela ficava atrás de um ícone de chat no canto da página. Quem estava em dúvida não descobria que podia pedir ajuda.",
+              "Propus dar nome ao botão e levar o convite para a página de produto e o carrinho, com a pergunta “Não sabe qual escolher?”. Uma seção apresentaria a profissional, como ela ajuda e o horário de atendimento.",
+            ],
+            why: "Em saúde, a dúvida trava a compra. Falar com quem entende traz a segurança que o anúncio não dá.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "especialista",
+                alt: "Página de produto com o balão de chat pequeno no canto esquerdo.",
+                caption: "Antes: a ajuda em um balão no canto da página",
+              },
+              {
+                screen: "especialista-proposta",
+                alt: "Simulação da página de produto com um convite para falar com a nutricionista logo abaixo da compra.",
+                caption:
+                  "Simulação da proposta: o convite aparece junto da decisão",
+              },
+            ],
+          },
+          {
+            title: "Salvar hoje, comprar depois",
+            body: [
+              "Quem tocava em “Salvar” sem ter conta recebia um aviso genérico, sem um motivo para se cadastrar. O interesse se perdia ali.",
+              "Propus explicar a vantagem, levar ao cadastro e mostrar o produto já salvo na volta. A partir daí, um lembrete por e-mail ou WhatsApp retoma a conversa, inclusive com quem deixou o carrinho pela metade.",
+            ],
+            why: "Suplemento pede comparação. Guardar o produto dá um motivo para criar a conta e outro para voltar.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "salvar",
+                alt: "Aviso cinza dizendo que é preciso entrar antes de adicionar um produto à lista, coberto em parte pelo balão de chat.",
+                caption: "Antes: um aviso genérico, coberto pelo chat",
+              },
+              {
+                screen: "salvar-proposta",
+                alt: "Simulação da janela para salvar o Triplo Magnésio, com campo de e-mail e opção de lembrete.",
+                caption:
+                  "Simulação da proposta: a vantagem vem antes do cadastro",
+              },
+            ],
+          },
+          {
             title: "Um checkout sem surpresa",
             body: [
               "Menos etapas, compra como convidado, resumo de frete e desconto já no carrinho, e as políticas de troca e segurança visíveis na hora de pagar.",
@@ -295,6 +362,83 @@ const story: CaseStory = {
             figures: [],
           },
         ],
+        all: {
+          title: "Os 28 pontos, um a um",
+          note: "16 correções e 12 inovações, pela etapa da jornada.",
+          groups: [
+            {
+              label: "Aquisição",
+              kinds: [
+                {
+                  label: "Correções",
+                  items: [
+                    "Carregamento lento no celular",
+                    "Design visual e experiência",
+                    "Acesso à nutricionista",
+                    "Quiz escondido e pouco usado",
+                    "Organização da loja e filtros",
+                    "Prova social e autoridade",
+                    "Clareza e confiança na comunicação",
+                    "Primeira tela sem chamada para ação",
+                    "Qualidade visual dos produtos",
+                    "Jornada guiada e personalizada",
+                  ],
+                },
+                {
+                  label: "Inovações",
+                  items: [
+                    "Design para todos os tamanhos de tela",
+                    "SEO",
+                    "Revisão visual",
+                    "Filtros por objetivo, nutriente e formato",
+                    "Sugestões que mudam com o carrinho",
+                    "Pontos visíveis ao longo da jornada",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Conversão",
+              kinds: [
+                {
+                  label: "Correções",
+                  items: [
+                    "Informações repetidas e botões apressados",
+                    "Benefícios ausentes",
+                    "Promoções e kits sem valor claro",
+                    "Carrinho fora do padrão esperado",
+                    "Pontos escondidos",
+                  ],
+                },
+                {
+                  label: "Inovações",
+                  items: [
+                    "Nova organização da primeira tela",
+                    "Produtos que se complementam",
+                    "Quiz integrado à página inicial e aos filtros",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Retenção",
+              kinds: [
+                {
+                  label: "Correções",
+                  items: ["Botão “Salvar” sem função clara"],
+                },
+                {
+                  label: "Inovações",
+                  items: [
+                    "Lista de produtos para comprar depois",
+                    "Recuperação de quem saiu sem comprar",
+                    "Personalização com a especialista",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       },
       results: {
         title: "Resultado",
@@ -451,6 +595,10 @@ const story: CaseStory = {
       changes: {
         title: "What I proposed",
         whyLabel: "Why",
+        lead: {
+          text: "I mapped 28 points. Here I detail the main ones, grouped into eight fronts.",
+          link: "See all 28 points",
+        },
         items: [
           {
             title: "The product page answers before it asks",
@@ -532,6 +680,50 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "The specialist joins the journey",
+            body: [
+              "The store offered chats with a nutritionist, but she was behind a chat icon in the corner of the page. People in doubt did not find out they could ask for help.",
+              "I proposed naming the button and bringing the invitation to the product page and the cart, with the question “Not sure which one to choose?”. A section would introduce the professional, how she helps and her hours.",
+            ],
+            why: "In health, doubt stalls the purchase. Talking to someone who knows brings the confidence an ad cannot.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "especialista",
+                alt: "Product page with a small chat bubble in the left corner.",
+                caption: "Before: help in a bubble in the corner of the page",
+              },
+              {
+                screen: "especialista-proposta",
+                alt: "Simulated product page with an invitation to talk to the nutritionist right below the purchase area.",
+                caption:
+                  "Simulation of the proposal: the invitation sits next to the decision",
+              },
+            ],
+          },
+          {
+            title: "Save today, buy later",
+            body: [
+              "People who tapped “Save” without an account got a generic notice, with no reason to sign up. Their interest was lost there.",
+              "I proposed explaining the benefit, leading to sign-up and showing the product already saved on return. From there, a reminder by email or WhatsApp picks up the conversation, including with people who left a cart halfway.",
+            ],
+            why: "Supplements call for comparison. Saving the product gives one reason to create an account and another to come back.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "salvar",
+                alt: "Gray notice saying you must sign in before adding a product to the list, partly covered by the chat bubble.",
+                caption: "Before: a generic notice, covered by the chat",
+              },
+              {
+                screen: "salvar-proposta",
+                alt: "Simulated window to save Triplo Magnésio, with an email field and a reminder option.",
+                caption:
+                  "Simulation of the proposal: the benefit comes before sign-up",
+              },
+            ],
+          },
+          {
             title: "A checkout without surprises",
             body: [
               "Fewer steps, guest checkout, a shipping and discount summary in the cart, and return and security policies visible at payment.",
@@ -550,6 +742,83 @@ const story: CaseStory = {
             figures: [],
           },
         ],
+        all: {
+          title: "All 28 points, one by one",
+          note: "16 fixes and 12 innovations, by journey stage.",
+          groups: [
+            {
+              label: "Acquisition",
+              kinds: [
+                {
+                  label: "Fixes",
+                  items: [
+                    "Slow loading on mobile",
+                    "Visual design and experience",
+                    "Access to the nutritionist",
+                    "Hidden, underused quiz",
+                    "Store organization and filters",
+                    "Social proof and authority",
+                    "Clarity and trust in communication",
+                    "First screen without a call to action",
+                    "Visual quality of products",
+                    "Guided, personalized journey",
+                  ],
+                },
+                {
+                  label: "Innovations",
+                  items: [
+                    "Design for every screen size",
+                    "SEO",
+                    "Visual review",
+                    "Filters by goal, nutrient and format",
+                    "Suggestions that change with the cart",
+                    "Points visible along the journey",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Conversion",
+              kinds: [
+                {
+                  label: "Fixes",
+                  items: [
+                    "Repeated information and rushed buttons",
+                    "Missing benefits",
+                    "Promotions and kits without clear value",
+                    "Cart outside the expected pattern",
+                    "Hidden points",
+                  ],
+                },
+                {
+                  label: "Innovations",
+                  items: [
+                    "New first screen layout",
+                    "Products that complement each other",
+                    "Quiz integrated with the home page and filters",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Retention",
+              kinds: [
+                {
+                  label: "Fixes",
+                  items: ["“Save” button without a clear purpose"],
+                },
+                {
+                  label: "Innovations",
+                  items: [
+                    "List of products to buy later",
+                    "Recovery of people who left without buying",
+                    "Personalization with the specialist",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       },
       results: {
         title: "Outcome",
@@ -709,6 +978,10 @@ const story: CaseStory = {
       changes: {
         title: "Lo que propuse",
         whyLabel: "Por qué",
+        lead: {
+          text: "Mapeé 28 puntos. Aquí detallo los principales, reunidos en ocho frentes.",
+          link: "Ver los 28 puntos",
+        },
         items: [
           {
             title: "La página de producto responde antes de pedir",
@@ -791,6 +1064,51 @@ const story: CaseStory = {
             ],
           },
           {
+            title: "La especialista entra en el recorrido",
+            body: [
+              "La tienda ofrecía conversar con una nutricionista, pero ella quedaba detrás de un ícono de chat en la esquina de la página. Quien tenía dudas no descubría que podía pedir ayuda.",
+              "Propuse ponerle nombre al botón y llevar la invitación a la página de producto y al carrito, con la pregunta “¿No sabes cuál elegir?”. Una sección presentaría a la profesional, cómo ayuda y su horario de atención.",
+            ],
+            why: "En salud, la duda frena la compra. Hablar con quien sabe da la seguridad que el anuncio no da.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "especialista",
+                alt: "Página de producto con el globo de chat pequeño en la esquina izquierda.",
+                caption:
+                  "Antes: la ayuda en un globo en la esquina de la página",
+              },
+              {
+                screen: "especialista-proposta",
+                alt: "Simulación de la página de producto con una invitación a hablar con la nutricionista justo debajo de la compra.",
+                caption:
+                  "Simulación de la propuesta: la invitación aparece junto a la decisión",
+              },
+            ],
+          },
+          {
+            title: "Guardar hoy, comprar después",
+            body: [
+              "Quien tocaba “Guardar” sin tener cuenta recibía un aviso genérico, sin un motivo para registrarse. El interés se perdía ahí.",
+              "Propuse explicar la ventaja, llevar al registro y mostrar el producto ya guardado al volver. A partir de ahí, un recordatorio por correo o WhatsApp retoma la conversación, incluso con quien dejó el carrito a medias.",
+            ],
+            why: "Un suplemento pide comparación. Guardar el producto da un motivo para crear la cuenta y otro para volver.",
+            layout: "duo",
+            figures: [
+              {
+                screen: "salvar",
+                alt: "Aviso gris que dice que hay que iniciar sesión antes de agregar un producto a la lista, cubierto en parte por el globo de chat.",
+                caption: "Antes: un aviso genérico, cubierto por el chat",
+              },
+              {
+                screen: "salvar-proposta",
+                alt: "Simulación de la ventana para guardar Triplo Magnésio, con campo de correo y opción de recordatorio.",
+                caption:
+                  "Simulación de la propuesta: la ventaja viene antes del registro",
+              },
+            ],
+          },
+          {
             title: "Un checkout sin sorpresas",
             body: [
               "Menos etapas, compra como invitado, resumen de envío y descuento ya en el carrito, y las políticas de cambio y seguridad visibles al pagar.",
@@ -809,6 +1127,83 @@ const story: CaseStory = {
             figures: [],
           },
         ],
+        all: {
+          title: "Los 28 puntos, uno a uno",
+          note: "16 correcciones y 12 innovaciones, por etapa del recorrido.",
+          groups: [
+            {
+              label: "Adquisición",
+              kinds: [
+                {
+                  label: "Correcciones",
+                  items: [
+                    "Carga lenta en el celular",
+                    "Diseño visual y experiencia",
+                    "Acceso a la nutricionista",
+                    "Quiz escondido y poco usado",
+                    "Organización de la tienda y filtros",
+                    "Prueba social y autoridad",
+                    "Claridad y confianza en la comunicación",
+                    "Primera pantalla sin llamada a la acción",
+                    "Calidad visual de los productos",
+                    "Recorrido guiado y personalizado",
+                  ],
+                },
+                {
+                  label: "Innovaciones",
+                  items: [
+                    "Diseño para todos los tamaños de pantalla",
+                    "SEO",
+                    "Revisión visual",
+                    "Filtros por objetivo, nutriente y formato",
+                    "Sugerencias que cambian con el carrito",
+                    "Puntos visibles a lo largo del recorrido",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Conversión",
+              kinds: [
+                {
+                  label: "Correcciones",
+                  items: [
+                    "Información repetida y botones apresurados",
+                    "Beneficios ausentes",
+                    "Promociones y kits sin valor claro",
+                    "Carrito fuera del patrón esperado",
+                    "Puntos escondidos",
+                  ],
+                },
+                {
+                  label: "Innovaciones",
+                  items: [
+                    "Nueva organización de la primera pantalla",
+                    "Productos que se complementan",
+                    "Quiz integrado a la página de inicio y a los filtros",
+                  ],
+                },
+              ],
+            },
+            {
+              label: "Retención",
+              kinds: [
+                {
+                  label: "Correcciones",
+                  items: ["Botón “Guardar” sin función clara"],
+                },
+                {
+                  label: "Innovaciones",
+                  items: [
+                    "Lista de productos para comprar después",
+                    "Recuperación de quien salió sin comprar",
+                    "Personalización con la especialista",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       },
       results: {
         title: "Resultado",

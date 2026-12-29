@@ -57,7 +57,19 @@ export interface StoryContent {
     /** Recortes dos quadros de trabalho: pesquisa, mapas e análises. */
     figures?: StoryFigure[];
   };
-  changes: { title: string; whyLabel: string; items: StoryChange[] };
+  changes: {
+    title: string;
+    whyLabel: string;
+    /** Quando os itens são só uma parte do trabalho, diz isso logo no início. */
+    lead?: { text: string; link: string };
+    items: StoryChange[];
+    /** Lista completa, em texto, depois dos itens detalhados. */
+    all?: {
+      title: string;
+      note: string;
+      groups: { label: string; kinds: { label: string; items: string[] }[] }[];
+    };
+  };
   results: {
     title: string;
     items: { date: string; text: string }[];

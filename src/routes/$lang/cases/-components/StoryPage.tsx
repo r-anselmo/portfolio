@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { CASE_COLORS } from "@/data/cases/colors";
 import { nextHomeCase } from "@/data/cases/home";
 import type { CaseStory, StoryChange, StoryFigure } from "@/data/cases/stories";
-import type { StoryChart } from "@/data/cases/stories/types";
+import type { StoryChart, StoryContent } from "@/data/cases/stories/types";
 import type { Locale } from "@/i18n/config";
 import { useI18n, useLocale } from "@/i18n/context";
 import { homeCopy } from "@/i18n/home";
@@ -235,6 +235,33 @@ function Items({ items }: { items: { title: string; body: string }[] }) {
   ));
 }
 
+function Points({ all }: { all: NonNullable<StoryContent["changes"]["all"]> }) {
+  return (
+    <div className="points" id="lista" tabIndex={-1}>
+      <h3>{all.title}</h3>
+      <p>{all.note}</p>
+      {all.groups.map((group) => (
+        <div className="stage" key={group.label}>
+          <h4>
+            {group.label}{" "}
+            <span>{group.kinds.reduce((n, k) => n + k.items.length, 0)}</span>
+          </h4>
+          {group.kinds.map((kind) => (
+            <div key={kind.label}>
+              <h5>{kind.label}</h5>
+              <ul>
+                {kind.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Section({
   id,
   title,
@@ -396,6 +423,11 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
         )}
 
         <Section id="mudancas" title={c.changes.title} className="changes">
+          {c.changes.lead && (
+            <p className="lead">
+              {c.changes.lead.text} <a href="#lista">{c.changes.lead.link}</a>
+            </p>
+          )}
           {c.changes.items.map((change, i) => (
             <Change
               key={change.title}
@@ -405,6 +437,7 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
               whyLabel={c.changes.whyLabel}
             />
           ))}
+          {c.changes.all && <Points all={c.changes.all} />}
         </Section>
 
         <Section id="resultado" title={c.results.title}>

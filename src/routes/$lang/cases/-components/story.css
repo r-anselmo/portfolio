@@ -326,6 +326,72 @@
 }
 
 /* Mudanças */
+.st .lead {
+  max-width: 40em;
+  margin-bottom: clamp(40px, 5vw, 72px);
+  font-size: clamp(20px, 5.4vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.st .lead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--y);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.st .points {
+  scroll-margin-top: 80px;
+  margin-top: clamp(48px, 7vw, 104px);
+  background: var(--p);
+  border-radius: 24px;
+  padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 56px);
+}
+.st .points > p {
+  margin-top: 12px;
+  color: var(--mut);
+}
+.st .stage {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+  border-top: 1px solid #45444c;
+  padding-top: 24px;
+}
+.st .stage :is(h4, h5) {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+.st .stage h4 {
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.2;
+}
+.st .stage h4 span {
+  color: var(--y);
+}
+.st .stage h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mut);
+}
+.st .stage ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.st .stage li {
+  line-height: 1.45;
+  color: #e9e8ec;
+}
+@media (min-width: 900px) {
+  .st .stage {
+    grid-template-columns: 1fr 1.5fr 1.5fr;
+    gap: 40px;
+  }
+}
 .st .change {
   display: grid;
   gap: 32px;
