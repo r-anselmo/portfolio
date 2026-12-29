@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { closestCase } from "@/data/cases/closest";
+import { whatWasWanted } from "@/data/cases/closest";
 import {
   DEFAULT_LOCALE,
   isLocale,
@@ -27,14 +28,69 @@ function localeFor(pathname: string): Locale {
 }
 
 export default function NotFoundPage() {
-  const { pathname } = useLocation();
+  const { pathname, searchStr } = useLocation();
   const [locale, setLocale] = useState(() => localeFor(pathname));
   const t = notFoundCopy[locale];
   const h = homeCopy[locale];
-  const guess = closestCase(pathname);
-  const pick = guess ?? FALLBACK;
+  const wanted = whatWasWanted(pathname, searchStr);
+  const pick = wanted && "slug" in wanted ? wanted : FALLBACK;
   const line =
     (h.cards as Record<string, string>)[pick.slug] ?? h.others[pick.slug];
+
+  const paths = [
+    {
+      kind: "case",
+      title:
+        wanted?.kind === "case"
+          ? t.guess(pick.title)
+          : wanted?.kind === "topic"
+            ? t.topic(wanted.label[locale], pick.title)
+            : t.seeCase(pick.title),
+      text: line,
+      link: (body: ReactNode) => (
+        <Link
+          to="/$lang/cases/$slug"
+          params={{ lang: locale, slug: pick.slug }}
+        >
+          {body}
+        </Link>
+      ),
+    },
+    // Quem procurava o currículo recebe o currículo.
+    wanted?.kind === "resume"
+      ? {
+          kind: "resume",
+          title: h.resume,
+          text: t.resumeText,
+          link: (body: ReactNode) => (
+            <a href={`${import.meta.env.BASE_URL}${h.resumeFile}`} download>
+              {body}
+            </a>
+          ),
+        }
+      : {
+          kind: "about",
+          title: t.about,
+          text: t.aboutText,
+          link: (body: ReactNode) => (
+            <Link to="/$lang" params={{ lang: locale }} hash="sobre">
+              {body}
+            </Link>
+          ),
+        },
+    {
+      kind: "talk",
+      title: t.talk,
+      text: t.talkText,
+      link: (body: ReactNode) => (
+        <a href="https://wa.me/5548991304511">{body}</a>
+      ),
+    },
+  ];
+  // O caminho mais provável vem primeiro, em amarelo.
+  const first = paths.findIndex((p) => p.kind === wanted?.kind);
+  if (first > 0) paths.unshift(...paths.splice(first, 1));
+
   const notes = useRef<HTMLDivElement>(null);
   useDarkRoot();
 
@@ -86,36 +142,19 @@ export default function NotFoundPage() {
             <p className="node">{t.error}</p>
           </div>
           <ul aria-label={t.paths}>
-            <li>
-              <Link
-                to="/$lang/cases/$slug"
-                params={{ lang: locale, slug: pick.slug }}
-              >
-                <span>
-                  <b>{guess ? t.guess(pick.title) : t.seeCase(pick.title)}</b>
-                  <small>{line}</small>
-                </span>
-                <Arrow />
-              </Link>
-            </li>
-            <li>
-              <Link to="/$lang" params={{ lang: locale }} hash="sobre">
-                <span>
-                  <b>{t.about}</b>
-                  <small>{t.aboutText}</small>
-                </span>
-                <Arrow />
-              </Link>
-            </li>
-            <li>
-              <a href="https://wa.me/5548991304511">
-                <span>
-                  <b>{t.talk}</b>
-                  <small>{t.talkText}</small>
-                </span>
-                <Arrow />
-              </a>
-            </li>
+            {paths.map((p) => (
+              <li key={p.kind}>
+                {p.link(
+                  <>
+                    <span>
+                      <b>{p.title}</b>
+                      <small>{p.text}</small>
+                    </span>
+                    <Arrow down={p.kind === "resume"} />
+                  </>,
+                )}
+              </li>
+            ))}
           </ul>
         </div>
 
