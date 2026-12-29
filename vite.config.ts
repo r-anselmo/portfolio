@@ -6,6 +6,8 @@ import tsConfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   base: "/",
+  // Diz a generate-static-pages.mjs quais arquivos cada rota usa.
+  build: { manifest: true },
   plugins: [
     TanStackRouterVite({ target: "react", autoCodeSplitting: true }),
     react(),
