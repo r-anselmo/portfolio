@@ -37,7 +37,7 @@ export const Route = createFileRoute("/$lang/cases/$slug")({
   },
   head: ({ loaderData, params }) => {
     const locale = isLocale(params.lang) ? (params.lang as Locale) : "pt";
-    const base = `${SITE_ORIGIN}/portfolio`;
+    const base = SITE_ORIGIN;
     const slug = params.slug;
     if (!loaderData) return { meta: [], links: [] };
     return {

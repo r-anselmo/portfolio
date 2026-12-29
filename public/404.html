@@ -5,7 +5,7 @@
     <script>
       // Redirect unknown paths back to the SPA entry, preserving the path as ?p=
       var l = window.location;
-      var base = "/portfolio/";
+      var base = "/";
       var path = l.pathname.slice(base.length);
       l.replace(
         l.protocol + "//" + l.host + base +
