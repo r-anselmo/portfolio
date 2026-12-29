@@ -28,6 +28,8 @@ export interface StoryChange {
   body: string[];
   why: string;
   trade?: { label: string; text: string };
+  /** duo: peças na mesma altura. strip: linha do tempo, que desliza no celular. */
+  layout?: "duo" | "strip";
   figures: StoryFigure[];
 }
 

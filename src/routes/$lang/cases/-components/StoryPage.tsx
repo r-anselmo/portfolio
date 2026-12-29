@@ -130,6 +130,33 @@ function Chart({ chart }: { chart: StoryChart }) {
   );
 }
 
+/** Peças de formatos diferentes na mesma altura: a largura segue a proporção. */
+function EvenFigures({
+  story,
+  change,
+}: {
+  story: CaseStory;
+  change: StoryChange;
+}) {
+  const strip = change.layout === "strip";
+  return (
+    <ul
+      aria-label={change.title}
+      // A faixa rola no celular, então também precisa receber o teclado.
+      tabIndex={strip ? 0 : undefined}
+    >
+      {change.figures.map((figure) => {
+        const { width, height } = story.screens[figure.screen];
+        return (
+          <li key={figure.screen} style={css({ "--ratio": width / height })}>
+            <Figure story={story} figure={figure} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Change({
   story,
   change,
@@ -142,7 +169,7 @@ function Change({
   whyLabel: string;
 }) {
   const wide = change.figures.some((figure) => isWide(story, figure));
-  const stacked = wide || change.figures.length === 0;
+  const stacked = wide || Boolean(change.layout) || change.figures.length === 0;
   const cards = change.figures.some((f) => frameOf(story, f) === "card");
   // Uma imagem larga com um cartão: lado a lado no desktop.
   const mixed = wide && cards && change.figures.length === 2;
@@ -154,13 +181,15 @@ function Change({
     { label: whyLabel, text: change.why },
     ...(change.trade ? [change.trade] : []),
   ];
-  const kind = [
-    "figs",
-    wide ? "large" : "small",
-    mixed && "mixed",
-    change.figures.length > 1 && !wide && "pair",
-    cards && squarish && "square",
-  ];
+  const kind = change.layout
+    ? ["figs", "even", change.layout]
+    : [
+        "figs",
+        wide ? "large" : "small",
+        mixed && "mixed",
+        change.figures.length > 1 && !wide && "pair",
+        cards && squarish && "square",
+      ];
   return (
     <article
       className={`change ${stacked ? "stacked" : index % 2 ? "flip" : ""}`}
@@ -184,9 +213,13 @@ function Change({
       </div>
       {change.figures.length > 0 && (
         <div className={kind.filter(Boolean).join(" ")} data-in>
-          {change.figures.map((figure) => (
-            <Figure key={figure.screen} story={story} figure={figure} />
-          ))}
+          {change.layout ? (
+            <EvenFigures story={story} change={change} />
+          ) : (
+            change.figures.map((figure) => (
+              <Figure key={figure.screen} story={story} figure={figure} />
+            ))
+          )}
         </div>
       )}
     </article>

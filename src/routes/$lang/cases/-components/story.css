@@ -399,6 +399,59 @@
   gap: 16px;
   align-items: start;
 }
+.st .even ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 32px;
+}
+.st .even :is(.sc, picture, img) {
+  display: block;
+  width: 100%;
+}
+.st .even img {
+  height: auto;
+}
+.st .strip {
+  padding-inline: 0;
+}
+.st .strip ul {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(20px, 4vw, 56px);
+  padding: 4px clamp(20px, 4vw, 56px) 12px;
+  scrollbar-color: currentColor transparent;
+  scrollbar-width: thin;
+}
+.st .strip ul:focus-visible {
+  outline: 3px solid var(--t);
+  outline-offset: -4px;
+}
+.st .strip li {
+  flex: none;
+  width: calc(var(--ratio) * min(380px, 105vw));
+  scroll-snap-align: start;
+}
+.st .strip figcaption {
+  position: relative;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid;
+}
+.st .strip figcaption::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
 .st.mo .say {
   opacity: 0;
   translate: 0 32px;
@@ -614,6 +667,18 @@
   .st .figs.mixed {
     grid-template-columns: 1.95fr 1fr;
     align-items: start;
+  }
+  .st .even ul {
+    display: flex;
+    gap: clamp(16px, 2vw, 28px);
+  }
+  .st .even li {
+    flex: var(--ratio) 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .st .strip ul {
+    overflow: visible;
   }
   .st .nx a {
     grid-template-columns: 1fr auto;

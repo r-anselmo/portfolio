@@ -201,20 +201,41 @@
 }
 .hm .role {
   margin-top: 16px;
-  font-size: clamp(19px, 5vw, 32px);
+  font-size: clamp(16px, 4.3vw, 32px);
   font-stretch: 115%;
   font-weight: 600;
   color: var(--y);
-  line-height: 1.2;
-  max-width: 22em;
-  text-wrap: balance;
+  line-height: 1.25;
 }
+/* Dois cargos na primeira linha e o terceiro na segunda, sem ponto solto. */
+.hm .role .job {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hm .role .dot {
+  margin: 0 0.35em;
+}
+.hm .role .job:last-child {
+  display: block;
+}
+.hm .role .job:nth-last-child(2) .dot {
+  display: none;
+}
+@media (max-width: 379px) {
+  .hm .role .job {
+    display: block;
+  }
+  .hm .role .dot {
+    display: none;
+  }
+}
+/* O cursor não ocupa espaço: não empurra as letras. */
 .hm .role i {
   display: inline-block;
   width: 3px;
   height: 0.95em;
   background: currentColor;
-  margin-left: 4px;
+  margin: 0 -7px 0 4px;
   vertical-align: -0.1em;
 }
 .hm .lead {
