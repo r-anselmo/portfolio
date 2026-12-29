@@ -43,7 +43,7 @@ try {
   await server.close();
 }
 
-const { DEFAULT_LOCALE, LOCALES, OG_LOCALES, SITE_ORIGIN } = config;
+const { DEFAULT_LOCALE, LOCALES, OG_LOCALES, SITE_ORIGIN, shareImage } = config;
 const htmlLang = (locale) => (locale === "pt" ? "pt-BR" : locale);
 
 const escape = (text) =>
@@ -117,6 +117,8 @@ async function render({
   title,
   description,
   type,
+  image = shareImage(locale),
+  imageAlt = title,
   assets,
   graph,
 }) {
@@ -140,9 +142,11 @@ async function render({
     `<meta property="og:type" content="${type}" />`,
     `<meta property="og:url" content="${url(locale)}" />`,
     `<meta property="og:locale" content="${OG_LOCALES[locale]}" />`,
-    `<meta property="og:image" content="${SITE_ORIGIN}/og.jpg" />`,
+    `<meta property="og:image" content="${SITE_ORIGIN}/${image}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escape(imageAlt)}" />`,
     `<link rel="canonical" href="${url(locale)}" />`,
     ...LOCALES.map(
       (l) =>
@@ -229,6 +233,8 @@ for (const locale of LOCALES) {
         title: `${product} | Rodrigo Anselmo`,
         description: summary,
         type: "article",
+        image: shareImage(locale, story.slug),
+        imageAlt: `${product}: ${headline}`,
         assets: CASE_ASSETS,
         graph: [
           {
@@ -239,7 +245,7 @@ for (const locale of LOCALES) {
             url,
             image: story.cover
               ? `${SITE_ORIGIN}/cases/${story.slug}/${story.cover}`
-              : `${SITE_ORIGIN}/og.jpg`,
+              : `${SITE_ORIGIN}/${shareImage(locale)}`,
             inLanguage: htmlLang(locale),
             author: { "@id": PERSON_ID },
           },
