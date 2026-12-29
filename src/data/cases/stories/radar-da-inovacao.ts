@@ -4,6 +4,24 @@ const story: CaseStory = {
   slug: "radar-da-inovacao",
   cover: "editais.webp",
   screens: {
+    "mapa-de-calor": {
+      file: "mapa-de-calor.webp",
+      width: 3600,
+      height: 1300,
+      frame: "plain",
+      mobile: { file: "mapa-de-calor-m.webp", width: 1080, height: 1260 },
+    },
+    "nota-de-compatibilidade": {
+      file: "nota-de-compatibilidade.webp",
+      width: 2110,
+      height: 440,
+      frame: "plain",
+      mobile: {
+        file: "nota-de-compatibilidade-m.webp",
+        width: 600,
+        height: 310,
+      },
+    },
     editais: {
       file: "editais.webp",
       width: 2400,
@@ -94,6 +112,18 @@ const story: CaseStory = {
           {
             title: "Testar várias vezes",
             body: "Fizemos muitos testes, com protótipos no Figma e o Maze. Em um deles, 13 das 14 pessoas clicaram fora do lugar na primeira tela do cadastro de projeto.",
+          },
+        ],
+        figures: [
+          {
+            screen: "mapa-de-calor",
+            alt: "Três telas do cadastro de projeto com o mapa de calor dos cliques e as anotações do teste.",
+            caption: "Onde as pessoas clicaram no teste do Maze, tela a tela",
+          },
+          {
+            screen: "nota-de-compatibilidade",
+            alt: "Diagrama com os pontos de cada critério: tema, tipo de empresa e endereço.",
+            caption: "Como a nota de compatibilidade é calculada",
           },
         ],
       },
@@ -256,6 +286,18 @@ const story: CaseStory = {
             body: "We ran many tests, with Figma prototypes and Maze. In one of them, 13 of 14 people clicked in the wrong place on the first screen of the project form.",
           },
         ],
+        figures: [
+          {
+            screen: "mapa-de-calor",
+            alt: "Three screens of the project sign-up with the click heat map and the test notes.",
+            caption: "Where people clicked in the Maze test, screen by screen",
+          },
+          {
+            screen: "nota-de-compatibilidade",
+            alt: "Diagram with the points for each criterion: topic, company type and address.",
+            caption: "How the match score is calculated",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -414,6 +456,19 @@ const story: CaseStory = {
           {
             title: "Probar muchas veces",
             body: "Hicimos muchas pruebas, con prototipos en Figma y Maze. En una de ellas, 13 de 14 personas hicieron clic en el lugar equivocado en la primera pantalla del registro de proyecto.",
+          },
+        ],
+        figures: [
+          {
+            screen: "mapa-de-calor",
+            alt: "Tres pantallas del registro de proyecto con el mapa de calor de los clics y las notas de la prueba.",
+            caption:
+              "Dónde hicieron clic las personas en la prueba de Maze, pantalla a pantalla",
+          },
+          {
+            screen: "nota-de-compatibilidade",
+            alt: "Diagrama con los puntos de cada criterio: tema, tipo de empresa y dirección.",
+            caption: "Cómo se calcula la nota de compatibilidad",
           },
         ],
       },

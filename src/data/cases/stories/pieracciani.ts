@@ -4,6 +4,20 @@ const story: CaseStory = {
   slug: "pieracciani",
   cover: "inicio.webp",
   screens: {
+    "jornada-antiga": {
+      file: "jornada-antiga.webp",
+      width: 2784,
+      height: 1368,
+      frame: "plain",
+      mobile: { file: "jornada-antiga-m.webp", width: 1272, height: 312 },
+    },
+    personas: {
+      file: "personas.webp",
+      width: 2352,
+      height: 1273,
+      frame: "plain",
+      mobile: { file: "personas-m.webp", width: 1152, height: 648 },
+    },
     inicio: {
       file: "inicio.webp",
       width: 2400,
@@ -86,6 +100,19 @@ const story: CaseStory = {
           {
             title: "Dar um rosto a quem chega",
             body: "Quatro personas guiaram a estrutura: a diretora de inovação, a gerente de projetos, o analista de RH e o CEO de empresa familiar.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-antiga",
+            alt: "Parte do mapa do site antigo: o clique em Consultoria não leva a lugar nenhum, e os cursos saem para outros endereços.",
+            caption:
+              "O site antigo, clique a clique: Consultoria não levava a lugar nenhum",
+          },
+          {
+            screen: "personas",
+            alt: "Quatro personas ilustradas, com idade, setor, desafios e o que cada uma busca.",
+            caption: "As quatro personas que guiaram a estrutura do site",
           },
         ],
       },
@@ -224,6 +251,18 @@ const story: CaseStory = {
             body: "Four personas guided the structure: the innovation director, the project manager, the HR analyst and the CEO of a family business.",
           },
         ],
+        figures: [
+          {
+            screen: "jornada-antiga",
+            alt: "Part of the old site map: the click on Consulting leads nowhere, and the courses go to other addresses.",
+            caption: "The old site, click by click: Consulting led nowhere",
+          },
+          {
+            screen: "personas",
+            alt: "Four illustrated personas, with age, industry, challenges and what each one looks for.",
+            caption: "The four personas that guided the site structure",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -358,6 +397,19 @@ const story: CaseStory = {
           {
             title: "Ponerle rostro a quien llega",
             body: "Cuatro personas guiaron la estructura: la directora de innovación, la gerente de proyectos, el analista de RR. HH. y el CEO de una empresa familiar.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-antiga",
+            alt: "Parte del mapa del sitio antiguo: el clic en Consultoría no lleva a ningún lugar, y los cursos salen a otras direcciones.",
+            caption:
+              "El sitio antiguo, clic a clic: Consultoría no llevaba a ningún lugar",
+          },
+          {
+            screen: "personas",
+            alt: "Cuatro personas ilustradas, con edad, sector, desafíos y lo que busca cada una.",
+            caption: "Las cuatro personas que guiaron la estructura del sitio",
           },
         ],
       },

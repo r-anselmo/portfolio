@@ -310,6 +310,16 @@
   color: var(--mut);
 }
 
+/* Quadros do processo: grandes o bastante para ler, sem passar da altura da janela. */
+.st .board {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+@media (min-width: 768px) {
+  .st .board {
+    max-width: max(640px, calc(var(--ratio) * 96svh));
+  }
+}
+
 /* Mudanças */
 .st .change {
   display: grid;

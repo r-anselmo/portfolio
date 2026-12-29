@@ -4,6 +4,20 @@ const story: CaseStory = {
   slug: "mydose-dose-habits",
   cover: "prontuario.webp",
   screens: {
+    "jornada-consulta": {
+      file: "jornada-consulta.webp",
+      width: 2514,
+      height: 1992,
+      frame: "plain",
+      mobile: { file: "jornada-consulta-m.webp", width: 1231, height: 949 },
+    },
+    "jornada-prontuario": {
+      file: "jornada-prontuario.webp",
+      width: 2458,
+      height: 799,
+      frame: "plain",
+      mobile: { file: "jornada-prontuario-m.webp", width: 1573, height: 561 },
+    },
     prontuario: {
       file: "prontuario.webp",
       width: 2400,
@@ -226,6 +240,19 @@ const story: CaseStory = {
           {
             title: "A implantação",
             body: "Colocamos no ar por partes e acompanhei os clientes de perto, pelo WhatsApp, ajustando o produto com o que aparecia na rotina.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-consulta",
+            alt: "Mapa da consulta: ações, pensamentos, curva de emoção, dificuldades e oportunidades para uma médica.",
+            caption:
+              "A consulta vista por uma médica: da dificuldade à oportunidade",
+          },
+          {
+            screen: "jornada-prontuario",
+            alt: "Etapas da consulta no prontuário: abertura pelo médico, anamnese e evolução, diagnóstico.",
+            caption: "Um trecho do mapa do prontuário, passo a passo",
           },
         ],
       },
@@ -531,6 +558,19 @@ const story: CaseStory = {
             body: "We shipped in parts and I stayed close to clients over WhatsApp, adjusting the product to what came up in their routine.",
           },
         ],
+        figures: [
+          {
+            screen: "jornada-consulta",
+            alt: "Appointment map: actions, thoughts, emotion curve, pain points and opportunities for a doctor.",
+            caption:
+              "The appointment through a doctor's eyes: from pain point to opportunity",
+          },
+          {
+            screen: "jornada-prontuario",
+            alt: "Steps of the appointment in the health record: opened by the doctor, history and progress notes, diagnosis.",
+            caption: "Part of the health record map, step by step",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -831,6 +871,19 @@ const story: CaseStory = {
           {
             title: "La implantación",
             body: "Lo lanzamos por partes y acompañé de cerca a los clientes, por WhatsApp, ajustando el producto con lo que aparecía en la rutina.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-consulta",
+            alt: "Mapa de la consulta: acciones, pensamientos, curva de emoción, dificultades y oportunidades para una médica.",
+            caption:
+              "La consulta vista por una médica: de la dificultad a la oportunidad",
+          },
+          {
+            screen: "jornada-prontuario",
+            alt: "Etapas de la consulta en la historia clínica: apertura por el médico, anamnesis y evolución, diagnóstico.",
+            caption: "Una parte del mapa de la historia clínica, paso a paso",
           },
         ],
       },

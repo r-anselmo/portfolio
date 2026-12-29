@@ -49,7 +49,12 @@ export interface StoryContent {
     closing?: string;
   };
   bet?: { title: string; statement: string; note?: string };
-  path?: { title: string; steps: { title: string; body: string }[] };
+  path?: {
+    title: string;
+    steps: { title: string; body: string }[];
+    /** Recortes dos quadros de trabalho: pesquisa, mapas e análises. */
+    figures?: StoryFigure[];
+  };
   changes: { title: string; whyLabel: string; items: StoryChange[] };
   results: {
     title: string;

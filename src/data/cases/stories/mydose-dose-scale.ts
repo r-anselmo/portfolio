@@ -4,6 +4,13 @@ const story: CaseStory = {
   slug: "mydose-dose-scale",
   cover: "exemplo.jpg",
   screens: {
+    "jornada-de-entrada": {
+      file: "jornada-de-entrada.webp",
+      width: 2848,
+      height: 920,
+      frame: "plain",
+      mobile: { file: "jornada-de-entrada-m.webp", width: 920, height: 264 },
+    },
     "sono-antes": {
       file: "sono-antes.webp",
       width: 2400,
@@ -156,6 +163,13 @@ const story: CaseStory = {
           {
             title: "Dezembro: no ar",
             body: "O protótipo virou a referência do código. Entregamos por partes, com teste em celular e computador e revisão antes de cada publicação.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-de-entrada",
+            alt: "Fluxograma do anúncio ao primeiro resultado: Instagram, cadastro, quatro perguntas e os primeiros posts.",
+            caption: "A entrada que desenhamos, do anúncio aos primeiros posts",
           },
         ],
       },
@@ -426,6 +440,14 @@ const story: CaseStory = {
             body: "The prototype became the reference for the code. We shipped in parts, testing on phone and desktop and reviewing before each release.",
           },
         ],
+        figures: [
+          {
+            screen: "jornada-de-entrada",
+            alt: "Flowchart from the ad to the first result: Instagram, sign-up, four questions and the first posts.",
+            caption:
+              "The entry flow we designed, from the ad to the first posts",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -692,6 +714,14 @@ const story: CaseStory = {
           {
             title: "Diciembre: en producción",
             body: "El prototipo se volvió la referencia del código. Entregamos por partes, con pruebas en móvil y ordenador y revisión antes de cada publicación.",
+          },
+        ],
+        figures: [
+          {
+            screen: "jornada-de-entrada",
+            alt: "Diagrama de flujo del anuncio al primer resultado: Instagram, registro, cuatro preguntas y los primeros posts.",
+            caption:
+              "La entrada que diseñamos, del anuncio a los primeros posts",
           },
         ],
       },

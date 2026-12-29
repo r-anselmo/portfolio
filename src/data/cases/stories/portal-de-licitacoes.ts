@@ -4,6 +4,13 @@ const story: CaseStory = {
   slug: "portal-de-licitacoes",
   cover: "portal.webp",
   screens: {
+    perfis: {
+      file: "perfis.webp",
+      width: 2415,
+      height: 665,
+      frame: "plain",
+      mobile: { file: "perfis-m.webp", width: 840, height: 650 },
+    },
     portal: {
       file: "portal.webp",
       width: 2400,
@@ -83,6 +90,13 @@ const story: CaseStory = {
           {
             title: "Testar antes de construir",
             body: "Levamos protótipos navegáveis para testes no Maze. A nova arquitetura se confirmou, e os ajustes que fizemos foram principalmente de navegação.",
+          },
+        ],
+        figures: [
+          {
+            screen: "perfis",
+            alt: "Quadro com o que o fornecedor e o revendedor ainda não qualificados precisam fazer no portal.",
+            caption: "O que cada perfil precisa fazer antes de se qualificar",
           },
         ],
       },
@@ -223,6 +237,13 @@ const story: CaseStory = {
             body: "We took clickable prototypes to tests on Maze. The new architecture held up, and the adjustments we made were mostly about navigation.",
           },
         ],
+        figures: [
+          {
+            screen: "perfis",
+            alt: "Board with what suppliers and resellers who are not yet qualified need to do on the portal.",
+            caption: "What each profile needs to do before qualifying",
+          },
+        ],
       },
       changes: {
         title: "What changed",
@@ -360,6 +381,13 @@ const story: CaseStory = {
           {
             title: "Probar antes de construir",
             body: "Llevamos prototipos navegables a pruebas en Maze. La nueva arquitectura se confirmó, y los ajustes que hicimos fueron sobre todo de navegación.",
+          },
+        ],
+        figures: [
+          {
+            screen: "perfis",
+            alt: "Tablero con lo que el proveedor y el revendedor aún no calificados necesitan hacer en el portal.",
+            caption: "Lo que cada perfil necesita hacer antes de calificarse",
           },
         ],
       },

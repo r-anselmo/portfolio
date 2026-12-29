@@ -4,6 +4,12 @@ const story: CaseStory = {
   slug: "vitamine-se",
   cover: "catalogo.webp",
   screens: {
+    "analise-do-card": {
+      file: "analise-do-card.webp",
+      width: 1232,
+      height: 1200,
+      frame: "plain",
+    },
     catalogo: {
       file: "catalogo.webp",
       width: 1290,
@@ -108,6 +114,13 @@ const story: CaseStory = {
           {
             title: "Do achado ao teste",
             body: "Cada problema virou uma hipótese com a forma de investigar: mapa de calor, teste de usabilidade ou simulação.",
+          },
+        ],
+        figures: [
+          {
+            screen: "analise-do-card",
+            alt: "Cartão de produto com setas e anotações sobre a categoria repetida, o número sem explicação e o botão Comprar.",
+            caption: "A análise do cartão de produto, ponto a ponto",
           },
         ],
       },
@@ -279,6 +292,13 @@ const story: CaseStory = {
             body: "Each problem became a hypothesis with a way to investigate it: heatmap, usability test or simulation.",
           },
         ],
+        figures: [
+          {
+            screen: "analise-do-card",
+            alt: "Product card with arrows and notes about the repeated category, the unexplained number and the Buy button.",
+            caption: "The product card analysis, point by point",
+          },
+        ],
       },
       changes: {
         title: "What I proposed",
@@ -446,6 +466,13 @@ const story: CaseStory = {
           {
             title: "Del hallazgo a la prueba",
             body: "Cada problema se volvió una hipótesis con su forma de investigar: mapa de calor, prueba de usabilidad o simulación.",
+          },
+        ],
+        figures: [
+          {
+            screen: "analise-do-card",
+            alt: "Tarjeta de producto con flechas y notas sobre la categoría repetida, el número sin explicación y el botón Comprar.",
+            caption: "El análisis de la tarjeta de producto, punto por punto",
           },
         ],
       },

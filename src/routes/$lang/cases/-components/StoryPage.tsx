@@ -346,6 +346,19 @@ function StoryBody({ story, lang }: { story: CaseStory; lang: Locale }) {
             <ol className="steps spot">
               <Items items={c.path.steps} />
             </ol>
+            {c.path.figures?.map((figure) => {
+              const { width, height } = story.screens[figure.screen];
+              return (
+                <div
+                  key={figure.screen}
+                  className="board"
+                  style={css({ "--ratio": width / height })}
+                  data-in
+                >
+                  <Figure story={story} figure={figure} />
+                </div>
+              );
+            })}
           </Section>
         )}
 
